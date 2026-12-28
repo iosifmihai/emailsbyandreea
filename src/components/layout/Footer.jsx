@@ -1,3 +1,5 @@
+/* global __BUILD_YEAR__ */
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { legalNav, site, social } from "../../data/site";
 import { services } from "../../data/services";
@@ -14,7 +16,10 @@ const discover = [
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // Starts from the year in the prerendered HTML, which a page built last
+  // December still carries in January, then moves to the current one.
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="ftr on-dark">

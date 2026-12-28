@@ -93,22 +93,26 @@ let failed = 0;
 
 for (const route of routes) {
   try {
-    const { html, head, preload } = await render(route.path);
+    const { html, head, preload, copy } = await render(route.path);
 
-    /* Hands the page's own CMS data to the browser so React's first render
-       matches the HTML it mounts over, instead of blanking a finished article
-       back to a spinner while it fetches what it already has. */
-    const preloadTag = preload?.length
-      ? `    <script>window.__PRELOAD__=${JSON.stringify(preload).replace(/</g, "\\u003c")}</script>\n`
-      : "";
+    /* Hands the page's own CMS data, and the saved wording it was built with,
+       to the browser so React's first render matches the HTML it hydrates,
+       instead of blanking a finished article back to a spinner while it
+       fetches what it already has. */
+    const dataTag = (name, data) =>
+      `    <script>window.${name}=${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n`;
+    const preloadTag =
+      (preload?.length ? dataTag("__PRELOAD__", preload) : "") +
+      (Object.keys(copy).length ? dataTag("__COPY__", copy) : "");
 
     let page = template
       // the shell's own title and description are the fallback; each page
       // states its own
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(head[0]?.fullTitle ?? "")}</title>`)
       .replace(/\s*<meta\s+name="description"[\s\S]*?\/>/, "")
-      .replace("</head>", `${headTags(head[0])}\n${preloadTag}  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+      // functions, because a "$" in the text of a plain replacement is special
+      .replace("</head>", () => `${headTags(head[0])}\n${preloadTag}  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
 
     const target =
       route.path === "/" ? join(DIST, "index.html") : join(DIST, route.path, "index.html");

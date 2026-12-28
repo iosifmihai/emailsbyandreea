@@ -7,8 +7,8 @@
  * crawlers behind AI answers — sees the shell and nothing else.
  *
  * So each route is rendered to real HTML at build time. The result is a normal
- * static page with its words and its head tags already in it; React then takes
- * over in the browser exactly as before.
+ * static page with its words and its head tags already in it; React then
+ * hydrates it in the browser (see main.jsx).
  *
  * `prerender` rather than `renderToString`: every route but the homepage is a
  * lazily loaded chunk, and only prerender waits for those to resolve instead
@@ -17,7 +17,7 @@
 import { prerender } from "react-dom/static";
 import { StaticRouter } from "react-router";
 import App from "./App";
-import { loadCopy } from "./lib/copy";
+import { getOverrides, loadCopy } from "./lib/copy";
 import {
   QUERIES,
   isSanityConfigured,
@@ -67,6 +67,10 @@ export async function render(path) {
     <StaticRouter location={path}>
       <App />
     </StaticRouter>,
+    /* Above 12.8 kB React would write the loading placeholder in place and the
+       page itself in a hidden block at the end, swapped in by a script. These
+       are finished files, so the content always goes where it belongs. */
+    { progressiveChunkSize: Infinity },
   );
 
   let html = "";
@@ -74,5 +78,10 @@ export async function render(path) {
   for await (const chunk of prelude) html += decoder.decode(chunk, { stream: true });
   html += decoder.decode();
 
-  return { html, head: collectHead(), preload: takePreloadsUsed() };
+  return {
+    html,
+    head: collectHead(),
+    preload: takePreloadsUsed(),
+    copy: Object.fromEntries(getOverrides()),
+  };
 }

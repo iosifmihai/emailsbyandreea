@@ -14,6 +14,7 @@ const formatDate = (iso) =>
         day: "numeric",
         month: "long",
         year: "numeric",
+        timeZone: "UTC", // the same day at build time and in every browser
       })
     : null;
 

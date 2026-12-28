@@ -1,0 +1,45 @@
+import { lazy } from "react";
+import { matchPath } from "react-router-dom";
+import Home from "./pages/Home";
+// Only the four paths are needed to declare routes — importing the full policy
+// text here would drag every word of it into the initial bundle.
+import { legalNav } from "./data/site";
+
+/**
+ * A page that loads on demand, unless `preload` fetched it before the first
+ * render. React.lazy suspends once even when its module is already here, so a
+ * preloaded page is rendered directly instead.
+ */
+function page(load) {
+  let Page = lazy(load);
+  const RoutePage = (props) => <Page {...props} />;
+  RoutePage.preload = async () => {
+    Page = (await load()).default;
+  };
+  return RoutePage;
+}
+
+const Legal = page(() => import("./pages/Legal"));
+
+// Home ships in the initial bundle; every other route — and the long policy
+// text that comes with it — loads on demand.
+export const routes = [
+  { path: "/", Page: Home },
+  { path: "/services", Page: page(() => import("./pages/ServicesIndex")) },
+  { path: "/services/:slug", Page: page(() => import("./pages/ServiceDetail")) },
+  { path: "/about", Page: page(() => import("./pages/About")) },
+  { path: "/reviews", Page: page(() => import("./pages/Reviews")) },
+  { path: "/contact", Page: page(() => import("./pages/Contact")) },
+  { path: "/blog", Page: page(() => import("./pages/Blog")) },
+  { path: "/blog/:slug", Page: page(() => import("./pages/BlogPost")) },
+  { path: "/mini-audit-black-friday", Page: page(() => import("./pages/MiniAudit")) },
+  ...legalNav.map((p) => ({
+    path: p.to,
+    Page: Legal,
+    props: { slug: p.to.replace(/^\//, "") },
+  })),
+  { path: "*", Page: page(() => import("./pages/NotFound")) },
+];
+
+/** The route an address belongs to; the last one catches everything else. */
+export const matchRoute = (pathname) => routes.find((r) => matchPath(r.path, pathname));

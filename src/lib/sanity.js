@@ -204,6 +204,7 @@ export function useReviews(fallback, { onlyHome = false } = {}) {
           day: "numeric",
           month: "long",
           year: "numeric",
+          timeZone: "UTC", // the same day at build time and in every browser
         })
       : null,
     showOnHome: Boolean(r.showOnHome),

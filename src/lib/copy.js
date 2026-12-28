@@ -129,7 +129,16 @@ async function fetchOverrides(signal, fresh) {
 }
 
 /**
- * Loads saved text before the app mounts.
+ * Applies the saved text this page was built with, which the build leaves in
+ * window.__COPY__, so that hydration renders the very words in the HTML.
+ */
+export function applyBuiltCopy() {
+  overrides = new Map(Object.entries(window.__COPY__ ?? {}));
+  applyCopy();
+}
+
+/**
+ * Loads saved text before the app mounts, or right after it hydrates.
  *
  * The cache is applied straight away so a returning visitor renders the edited
  * words on the first frame. The network then gets a short window to supply

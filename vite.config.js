@@ -69,7 +69,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), apiRoutes()],
+    // read by the footer, whose first render must match the prerendered HTML
+    define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
     build: {
+      // One stylesheet, linked from every page. Split per route, a prerendered
+      // page would paint without its own styles until its script had loaded,
+      // and then shift.
+      cssCodeSplit: false,
       rollupOptions: {
         output: {
           // Router + React move on a different cadence to page code; splitting

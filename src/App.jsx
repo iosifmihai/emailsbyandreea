@@ -1,26 +1,10 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import CookieConsent from "./components/layout/CookieConsent";
-import Home from "./pages/Home";
-// Only the four paths are needed to declare routes — importing the full policy
-// text here would drag every word of it into the initial bundle.
-import { legalNav } from "./data/site";
 import { ui } from "./data/ui";
-
-// Home ships in the initial bundle; every other route — and the long policy
-// text that comes with it — loads on demand.
-const ServicesIndex = lazy(() => import("./pages/ServicesIndex"));
-const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
-const About = lazy(() => import("./pages/About"));
-const Reviews = lazy(() => import("./pages/Reviews"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const Legal = lazy(() => import("./pages/Legal"));
-const MiniAudit = lazy(() => import("./pages/MiniAudit"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+import { routes } from "./routes";
 
 /** Sends every navigation back to the top, unless it targets an anchor. */
 function ScrollToTop() {
@@ -32,7 +16,16 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+/** Reports that the page inside the Suspense boundary is mounted: React
+ *  hydrates a boundary after the header and footer around it. */
+function PageReady({ onReady }) {
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+  return null;
+}
+
+export default function App({ onReady }) {
   return (
     <>
       <a href="#main" className="skip-link">
@@ -47,24 +40,11 @@ export default function App() {
             the header and footer don't jump together. */}
         <Suspense fallback={<div className="route-pending" aria-busy="true" />}>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<ServicesIndex />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/reviews" element={<Reviews />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/mini-audit-black-friday" element={<MiniAudit />} />
-            {legalNav.map((p) => (
-              <Route
-                key={p.to}
-                path={p.to}
-                element={<Legal slug={p.to.replace(/^\//, "")} />}
-              />
+            {routes.map(({ path, Page, props }) => (
+              <Route key={path} path={path} element={<Page {...props} />} />
             ))}
-            <Route path="*" element={<NotFound />} />
           </Routes>
+          <PageReady onReady={onReady} />
         </Suspense>
       </main>
 
