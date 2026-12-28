@@ -48,7 +48,12 @@ export default function MiniAudit() {
 
   return (
     <div className="mna-dark">
-      <Seo title={page.metaTitle} description={page.metaDescription} path={page.path} />
+      <Seo
+        title={page.metaTitle}
+        description={page.metaDescription}
+        path={page.path}
+        noindex={!page.open}
+      />
 
       <PageHero
         eyebrow={page.eyebrow}
@@ -59,7 +64,7 @@ export default function MiniAudit() {
           <dl className="mna__facts">
             <div>
               <dt>Înscrieri</dt>
-              <dd>până pe {page.deadline}</dd>
+              <dd>{page.open ? `până pe ${page.deadline}` : "încheiate"}</dd>
             </div>
             <div>
               <dt>Livrare</dt>
@@ -67,7 +72,7 @@ export default function MiniAudit() {
             </div>
             <div>
               <dt>Cost</dt>
-              <dd>gratuit, locuri limitate</dd>
+              <dd>{page.open ? "gratuit, locuri limitate" : "gratuit"}</dd>
             </div>
           </dl>
         }
@@ -167,6 +172,7 @@ export default function MiniAudit() {
           <div className="sec-head__body">
             <h2 id="mna-rules-h" className="mna__rulesh">{page.rulesHeading}</h2>
             <p className="mna__rulesupd">{page.rulesUpdated}</p>
+            {!page.open && <p className="mna__closed">{page.closedNote}</p>}
             <div className="mna__rules">
               {page.rules.map((r) => (
                 <section key={r.title} className="mna__rule">

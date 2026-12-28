@@ -3,30 +3,31 @@
  *
  * Romanian, unlike the rest of the site: the campaign is for Romanian online
  * stores. Sign-ups go to a Google Form, so `formUrl` must be filled in before
- * the page is linked anywhere. Set `open` to false once sign-ups close and the
- * page swaps its buttons for a closed notice.
+ * the page is linked anywhere. While `open` is false the page swaps its buttons
+ * for a closed notice, is served noindex and is left out of the sitemap. The
+ * copy below is worded for the closed campaign: rewrite it before reopening.
  */
 export const miniAudit = {
   path: "/mini-audit-black-friday",
-  open: true,
+  open: false,
   formUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSeqjlXe0tYhryaOGSUuCmvZera4WVlB5GmAgk6cAY_02m8toQ/viewform",
   showRules: true,
   deadline: "5 noiembrie 2026",
 
-  metaTitle: "Mini-audit email gratuit pre-Black Friday",
+  metaTitle: "Mini-audit email pre-Black Friday: înscrieri încheiate",
   metaDescription:
-    "Pregătim împreună emailurile tale pentru Black Friday. Mini-audit gratuit al contului de email marketing, cu raport PDF. Înscrieri până pe 5 noiembrie 2026, locuri limitate.",
+    "Înscrierile pentru mini-auditul gratuit de email marketing pre-Black Friday s-au încheiat. Pe pagină găsești ce cuprindea campania și regulamentul ei.",
 
-  eyebrow: "Mini-audit gratuit · până pe 5 noiembrie",
-  heading: "Auditez contul tău de email marketing înainte de Black Friday",
+  eyebrow: "Mini-audit gratuit · campanie încheiată",
+  heading: "Mini-auditul de email marketing dinainte de Black Friday",
   lead:
-    "Îți analizez gratuit contul de email marketing și primești un raport cu tot ce ai nevoie înainte de cele mai importante trimiteri ale anului.",
+    "Campania oferea magazinelor online o analiză gratuită a contului de email marketing și un raport PDF, înainte de cele mai importante trimiteri ale anului.",
   cta: "Vreau mini-auditul",
   ctaNote: "Gratuit. Locuri limitate.",
   closedNote: "Înscrierile pentru mini-audit s-au încheiat. Mulțumesc tuturor celor care s-au înscris!",
 
-  areasLabel: "Ce analizez",
+  areasLabel: "Ce cuprindea",
   areasHeading: "Cinci zone, verificate înainte de vârful de trafic",
   areas: [
     {
@@ -39,7 +40,7 @@ export const miniAudit = {
     },
     {
       title: "Campanii",
-      copy: "Analizez doar campaniile pe care plănuiești să le trimiți de Black Friday: frecvența, subiectele, designul și mesajul. Ce merită schimbat înainte de trimiterile mari.",
+      copy: "Doar campaniile planificate pentru Black Friday: frecvența, subiectele, designul și mesajul. Ce merită schimbat înainte de trimiterile mari.",
     },
     {
       title: "Baza de date",
@@ -51,33 +52,32 @@ export const miniAudit = {
     },
   ],
 
-  stepsLabel: "Cum funcționează",
+  stepsLabel: "Cum funcționa",
   stepsHeading: "De la înscriere la raport, în trei pași",
   steps: [
     {
-      title: "Te înscrii",
-      copy: "Completezi formularul cu câteva detalii despre magazin și contul de email. Durează cam trei minute.",
+      title: "Înscrierea",
+      copy: "Un formular cu câteva detalii despre magazin și contul de email.",
     },
     {
-      title: "Îți confirm locul",
-      copy: "În maximum 24 de ore îți scriu pe email și îți trimit pașii prin care îmi dai acces la cont, ca utilizator invitat. Auditul se face doar cu acces direct în cont.",
+      title: "Confirmarea",
+      copy: "Un email cu pașii pentru accesul la cont, ca utilizator invitat. Auditul se făcea doar cu acces direct în cont.",
     },
     {
-      title: "Primești raportul PDF",
-      copy: "În cel mult 3 zile lucrătoare primești constatările pe fiecare zonă, problemele prioritare și recomandările de aplicat înainte de Black Friday.",
+      title: "Raportul PDF",
+      copy: "Constatările pe fiecare zonă, problemele prioritare și recomandările de aplicat înainte de Black Friday, în cel mult 3 zile lucrătoare de la primirea accesului.",
     },
   ],
 
-  fitLabel: "Pentru cine e",
-  fitHeading: "E potrivit dacă…",
+  fitLabel: "Pentru cine era",
+  fitHeading: "Era pentru magazinele online care…",
   fit: [
-    "ai un magazin online",
-    "folosești deja o platformă de email marketing (theMarketer, Klaviyo, Omnisend, Mailchimp sau alta)",
-    "ai cel puțin 1.000 de abonați în listă",
-    "îmi poți da acces direct în contul de email marketing",
-    "vrei să intri în Black Friday cu contul verificat",
+    "foloseau deja o platformă de email marketing (theMarketer, Klaviyo, Omnisend, Mailchimp sau alta)",
+    "aveau cel puțin 1.000 de abonați în listă",
+    "puteau da acces direct în contul de email marketing",
+    "voiau să intre în Black Friday cu contul verificat",
   ],
-  notIncludedHeading: "Ce nu include",
+  notIncludedHeading: "Ce nu includea",
   notIncluded: [
     "implementarea recomandărilor",
     "crearea sau modificarea de emailuri, automatizări, segmente sau pop-up-uri",
@@ -265,6 +265,6 @@ export const miniAudit = {
     },
   ],
 
-  closingHeading: "Intră în Black Friday cu emailurile verificate.",
-  closingCopy: "Înscrierile se încheie pe 5 noiembrie 2026 sau mai devreme, dacă se ocupă locurile.",
+  closingHeading: "Campania de Black Friday s-a încheiat.",
+  closingCopy: "Regulamentul rămâne disponibil pe această pagină.",
 };

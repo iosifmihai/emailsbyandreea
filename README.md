@@ -149,7 +149,8 @@ words and the head tags in the response rather than an empty `<div>`.
   about page, Review with the aggregate rating, and a BreadcrumbList wherever
   `PageHero` draws a trail
 - **Sitemap**: `scripts/gen-sitemap.mjs` builds it from the same route list the
-  prerenderer uses, articles included, so the two cannot disagree
+  prerenderer uses, articles included, so the two cannot disagree; a route
+  marked `sitemap: false` is prerendered but not listed
 - **Redirects**: the WordPress addresses that changed are 301'd in
   `vercel.json`, so the links pointing at them keep their value
 - **Previews stay out of the index**: any `*.vercel.app` host is served with

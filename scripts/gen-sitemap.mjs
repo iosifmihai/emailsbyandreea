@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { ORIGIN, allRoutes } from "./routes.mjs";
 
 const today = new Date().toISOString().slice(0, 10);
-const routes = await allRoutes();
+const routes = (await allRoutes()).filter((r) => r.sitemap !== false);
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

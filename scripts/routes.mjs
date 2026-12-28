@@ -2,10 +2,13 @@
  * The one list of the site's addresses.
  *
  * Both the sitemap and the prerenderer read it, so a new service or a new
- * article cannot end up in one and be missing from the other.
+ * article cannot end up in one and be missing from the other. The exception is
+ * a route marked `sitemap: false`, which is prerendered but not listed: use it
+ * for a page that renders noindex.
  */
 import { services } from "../src/data/services.js";
 import { legalPages } from "../src/data/legal.js";
+import { miniAudit } from "../src/data/miniAudit.js";
 
 export const ORIGIN = "https://emailsbyandreea.com";
 
@@ -32,7 +35,7 @@ export const staticRoutes = [
   { path: "/blog", priority: "0.8", changefreq: "weekly" },
   { path: "/reviews", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.8", changefreq: "yearly" },
-  { path: "/mini-audit-black-friday", priority: "0.7", changefreq: "weekly" },
+  { path: miniAudit.path, priority: "0.7", changefreq: "weekly", sitemap: miniAudit.open },
   ...legalPages.map((p) => ({
     path: `/${p.slug}`,
     priority: "0.3",
