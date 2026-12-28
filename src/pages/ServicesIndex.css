@@ -171,6 +171,9 @@
 .svcidx__card:hover .svcidx__cardgo {
   transform: translateX(5px);
 }
+.svcidx__more {
+  margin-top: clamp(24px, 3vw, 36px);
+}
 
 @media (max-width: 980px) {
   .svcidx__grid {

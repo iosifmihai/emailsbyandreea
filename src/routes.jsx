@@ -34,6 +34,7 @@ const pages = [
   { path: "/blog", Page: page(() => import("./pages/Blog")) },
   { path: "/blog/:slug", Page: page(() => import("./pages/BlogPost")) },
   { path: "/mini-audit-black-friday", Page: page(() => import("./pages/MiniAudit")) },
+  { path: "/ro/specialist-themarketer", Page: page(() => import("./pages/Specialist")) },
   ...legalNav.map((p) => ({
     path: p.to,
     Page: Legal,

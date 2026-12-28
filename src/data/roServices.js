@@ -65,6 +65,11 @@ export const servicesPage = {
     heading: "Cei patru piloni ai unei comunicări profitabile",
     copy: "Serviciile mele sunt organizate în patru zone esențiale și acoperă tot drumul, de la corectitudinea datelor până la atribuirea veniturilor.",
   },
+  // Romanian only: the page it leads to has no English version.
+  specialist: {
+    label: "Folosești theMarketer? Vezi cum te pot ajuta",
+    to: "/ro/specialist-themarketer",
+  },
   faqs: [
     {
       q: "Ce este email marketingul?",

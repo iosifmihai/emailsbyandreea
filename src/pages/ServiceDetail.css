@@ -90,6 +90,9 @@
   line-height: 1.66;
   color: var(--muted);
 }
+.svc__delivlist h3 {
+  color: var(--ink);
+}
 .svc__delivn {
   font-family: var(--font-mono);
   font-size: 0.64rem;

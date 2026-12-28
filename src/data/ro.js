@@ -1,6 +1,7 @@
 import { legal } from "./roLegal.js";
 import { aboutPage, contactPage, reviewsPage } from "./roPages.js";
 import { commercialTerms, pillars, services, servicesPage } from "./roServices.js";
+import { specialistPage } from "./roSpecialist.js";
 
 /**
  * The Romanian words: the homepage and the layout around every Romanian page.
@@ -115,6 +116,7 @@ export const ro = {
       colPolicies: "Politici",
       colElsewhere: "Mă găsești și pe",
       discover: [
+        { label: "Specialistă theMarketer", to: "/ro/specialist-themarketer" },
         { label: "Jurnal", to: "/blog" },
         { label: "Despre mine", to: "/about" },
         { label: "Recenzii", to: "/reviews" },
@@ -309,6 +311,7 @@ export const ro = {
   pillars,
   servicesPage,
   commercialTerms,
+  specialistPage,
 
   aboutPage,
   reviewsPage,

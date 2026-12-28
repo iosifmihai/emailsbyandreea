@@ -127,6 +127,14 @@ export default function ServicesIndex() {
               </Reveal>
             ))}
           </ol>
+          {servicesPage.specialist && (
+            <p className="svcidx__more">
+              <Link to={path(servicesPage.specialist.to)} className="arrow-link">
+                <span>{servicesPage.specialist.label}</span>
+                <Arrow />
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

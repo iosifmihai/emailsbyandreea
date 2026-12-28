@@ -37,6 +37,7 @@ const pages = [
   { path: "/reviews", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.8", changefreq: "yearly" },
   { path: miniAudit.path, priority: "0.7", changefreq: "weekly", sitemap: miniAudit.open },
+  { path: "/ro/specialist-themarketer", priority: "0.8", changefreq: "monthly" },
   ...legalPages.map((p) => ({
     path: `/${p.slug}`,
     priority: "0.3",

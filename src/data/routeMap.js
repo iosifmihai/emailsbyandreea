@@ -49,8 +49,9 @@ export const routeMap = [
   { en: "/disclaimer", ro: "/ro/limitarea-raspunderii", published: true },
   { en: "/terms-and-conditions", ro: "/ro/termeni-si-conditii", published: true },
 
-  // Written in Romanian only, at an address that predates /ro.
+  // Written in Romanian only; the first address predates /ro.
   { en: null, ro: "/mini-audit-black-friday", published: true },
+  { en: null, ro: "/ro/specialist-themarketer", published: true },
 ];
 
 /** The pages that exist in both languages. */
