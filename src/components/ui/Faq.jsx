@@ -1,12 +1,13 @@
 import { Reveal } from "./Reveal";
 import "./Faq.css";
-import { ui } from "../../data/ui";
+import { useI18n } from "../../lib/i18n";
 
 /**
  * FAQ list built on native <details>, so it is keyboard- and
  * screen-reader-accessible without any ARIA of our own.
  */
 export default function Faq({ items, title = "Frequently asked" }) {
+  const { ui } = useI18n().copy;
   if (!items?.length) return null;
 
   return (

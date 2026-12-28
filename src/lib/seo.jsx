@@ -248,24 +248,35 @@ export const homeSchema = {
   "@graph": [businessNode, personNode, websiteNode],
 };
 
-export function serviceSchema(service) {
+const AREA_SERVED = {
+  en: businessNode.areaServed,
+  ro: ["Statele Unite", "Regatul Unit", "Uniunea Europeană"],
+};
+
+/** `path` is the address of the page in the language it is written in. */
+export function serviceSchema(service, path) {
+  const lang = languageOf(path);
+  const url = `${site.origin}${path}`;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.headline,
     serviceType: service.name,
-    url: `${site.origin}/services/${service.slug}`,
+    url,
     description: service.metaDescription,
     provider: businessRef,
-    areaServed: ["United States", "United Kingdom", "European Union"],
+    areaServed: AREA_SERVED[lang],
+    // A Service has no inLanguage of its own; the page about it does.
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, inLanguage: lang },
   };
 }
 
-export function faqSchema(faqs) {
+export function faqSchema(faqs, lang) {
   if (!faqs?.length) return null;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: lang,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

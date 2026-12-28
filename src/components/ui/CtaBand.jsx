@@ -3,7 +3,7 @@ import { site } from "../../data/site";
 import { Reveal } from "./Reveal";
 import { Arrow } from "./Arrow";
 import "./CtaBand.css";
-import { ui } from "../../data/ui";
+import { useI18n } from "../../lib/i18n";
 
 /**
  * The closing invitation used at the foot of interior pages. `tone` lets a
@@ -16,6 +16,7 @@ export default function CtaBand({
   cta = { label: "Contact Me", to: "/contact" },
   tone = "navy",
 }) {
+  const { copy: words, path } = useI18n();
   const dark = tone === "navy" || tone === "deep";
   return (
     <section className={`ctab ctab--${tone}${dark ? " on-dark" : ""}`}>
@@ -25,12 +26,12 @@ export default function CtaBand({
           {copy && <p className="ctab__copy">{copy}</p>}
         </Reveal>
         <Reveal className="ctab__actions" delay={110}>
-          <Link to={cta.to} className={`btn ${dark ? "btn--solid" : "btn--solid"}`}>
+          <Link to={path(cta.to)} className={`btn ${dark ? "btn--solid" : "btn--solid"}`}>
             <span>{cta.label}</span>
             <Arrow className="btn__arrow" />
           </Link>
           <a href={`mailto:${site.email}`} className="arrow-link">
-            <span>{ui.global.sendEmail}</span>
+            <span>{words.ui.global.sendEmail}</span>
             <Arrow />
           </a>
         </Reveal>

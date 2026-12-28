@@ -42,11 +42,16 @@ const pages = [
 ];
 
 /* A Romanian address renders the same page component as its English pair; the
-   component picks its words from the address (see lib/i18n.js). */
-const romanianPages = publishedPairs.map(({ en, ro }) => ({
-  ...pages.find((r) => matchPath(r.path, en)),
-  path: ro,
-}));
+   component picks its words from the address (see lib/i18n.js). What the
+   English address carries as a parameter, the slug, arrives as a prop. */
+const romanianPages = publishedPairs.map(({ en, ro }) => {
+  const english = pages.find((r) => matchPath(r.path, en));
+  return {
+    ...english,
+    path: ro,
+    props: { ...english.props, ...matchPath(english.path, en).params },
+  };
+});
 
 export const routes = [
   ...pages,

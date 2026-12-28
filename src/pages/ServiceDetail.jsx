@@ -6,40 +6,48 @@ import JournalLinks from "../components/ui/JournalLinks";
 import NotFound from "./NotFound";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
-import { commercialTerms } from "../data/content";
-import { getService, pillars, serviceBySlug } from "../data/services";
+import { useI18n } from "../lib/i18n";
 import { Seo, faqSchema, serviceSchema } from "../lib/seo";
 import "./ServiceDetail.css";
-import { ui } from "../data/ui";
 
-export default function ServiceDetail() {
-  const { slug } = useParams();
-  const service = getService(slug);
+/**
+ * A service in either language. The English address carries the slug; a
+ * Romanian one has its own words, so its route passes the slug in.
+ */
+export default function ServiceDetail({ slug: routeSlug }) {
+  const params = useParams();
+  const { lang, copy, path } = useI18n();
+  const { commercialTerms, pillars, services, ui } = copy;
+  const slug = routeSlug ?? params.slug;
+  const service = services.find((s) => s.slug === slug);
 
   if (!service) return <NotFound />;
 
-  const pillar = pillars.find((p) => p.n === service.pillar);
-  const related = (service.related ?? []).map((s) => serviceBySlug[s]).filter(Boolean);
+  const here = path(`/services/${slug}`);
+  const pillar = pillars.find((p) => p.slugs.includes(slug));
+  const related = (service.related ?? [])
+    .map((r) => services.find((s) => s.slug === r))
+    .filter(Boolean);
 
   return (
     <>
       <Seo
         title={service.metaTitle}
         description={service.metaDescription}
-        path={`/services/${service.slug}`}
+        path={here}
         type="article"
-        jsonLd={[serviceSchema(service), faqSchema(service.faqs)].filter(Boolean)}
+        jsonLd={[serviceSchema(service, here), faqSchema(service.faqs, lang)].filter(Boolean)}
       />
 
       <PageHero
         eyebrow={service.name}
         title={service.headline}
         lead={service.intro}
-        crumbs={[{ label: "Services", to: "/services" }, { label: service.name }]}
+        crumbs={[{ label: ui.services.crumb, to: path("/services") }, { label: service.name }]}
         meta={
           pillar && (
             <p className="svc__pillar">
-              <span className="svc__pillar-k">Pillar</span>
+              <span className="svc__pillar-k">{ui.services.pillarLabel}</span>
               <span className="svc__pillar-v">{pillar.title}</span>
             </p>
           )
@@ -181,7 +189,7 @@ export default function ServiceDetail() {
 
       <Faq
         items={service.faqs}
-        title={`${service.name}, answered`}
+        title={`${service.name}, ${ui.services.answered}`}
       />
 
       {/* related */}
@@ -196,7 +204,7 @@ export default function ServiceDetail() {
             <ul className="svc__relgrid">
               {related.map((r, i) => (
                 <Reveal as="li" key={r.slug} delay={i * 70}>
-                  <Link to={`/services/${r.slug}`} className="svc__relcard">
+                  <Link to={path(`/services/${r.slug}`)} className="svc__relcard">
                     <h3>{r.name}</h3>
                     <p>{r.summary}</p>
                     <span className="svc__relgo" aria-hidden="true">

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
 import { Arrow } from "./Arrow";
 import { QUERIES, useSanity } from "../../lib/sanity";
-import { ui } from "../../data/ui";
+import { useI18n } from "../../lib/i18n";
 import "../../pages/ServiceDetail.css"; // the .svc__rel* cards
 
 /**
@@ -11,6 +11,7 @@ import "../../pages/ServiceDetail.css"; // the .svc__rel* cards
  * to the full list, so the one here is left out.
  */
 export default function JournalLinks({ title, exclude }) {
+  const { copy, path } = useI18n();
   const { data } = useSanity(QUERIES.postList);
   const posts = (data ?? []).filter((p) => p.slug && p.slug !== exclude).slice(0, 3);
 
@@ -38,8 +39,8 @@ export default function JournalLinks({ title, exclude }) {
         </ul>
         {!exclude && (
           <div className="svc__relall">
-            <Link to="/blog" className="arrow-link">
-              <span>{ui.blog.allArticles}</span>
+            <Link to={path("/blog")} className="arrow-link">
+              <span>{copy.ui.blog.allArticles}</span>
               <Arrow />
             </Link>
           </div>

@@ -32,6 +32,8 @@ const SKIP_PROPS = new Set([
   "logo",
   "image",
   "slug",
+  "slugs",
+  "related",
   "icon",
   "origin",
   "portrait",

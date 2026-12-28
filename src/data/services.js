@@ -621,7 +621,3 @@ export const services = [
 ];
 
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
-
-export function getService(slug) {
-  return serviceBySlug[slug] ?? null;
-}

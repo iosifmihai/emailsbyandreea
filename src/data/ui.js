@@ -130,6 +130,8 @@ export const ui = {
 
   /* ------------------------------------------------------- services ----- */
   services: {
+    crumb: "Services",
+    pillarLabel: "Pillar",
     whoLabel: "Who this is for",
     structureLabel: "Structure",
     coreLabel: "Core services",
@@ -139,6 +141,8 @@ export const ui = {
     scopeLabel: "Scope",
     deliverablesLabel: "Deliverables",
     nextLabel: "Where this leads next",
+    answered: "answered", // follows the service's name: "Audit, answered"
+    indexFaqTitle: "Email marketing, answered",
   },
 
   /* ---------------------------------------------------------- about ----- */

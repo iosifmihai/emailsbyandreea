@@ -4,27 +4,29 @@ import Faq from "../components/ui/Faq";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
-import { commercialTerms, servicesPage } from "../data/content";
-import { pillars, serviceBySlug, services } from "../data/services";
+import { useI18n } from "../lib/i18n";
 import { Seo, faqSchema } from "../lib/seo";
 import "./ServicesIndex.css";
-import { ui } from "../data/ui";
 
+/** The services overview in either language. */
 export default function ServicesIndex() {
+  const { lang, copy, path } = useI18n();
+  const { commercialTerms, pillars, services, servicesPage, ui } = copy;
+
   return (
     <>
       <Seo
         title={servicesPage.metaTitle}
         description={servicesPage.metaDescription}
-        path="/services"
-        jsonLd={faqSchema(servicesPage.faqs)}
+        path={path("/services")}
+        jsonLd={faqSchema(servicesPage.faqs, lang)}
       />
 
       <PageHero
-        eyebrow="Email services"
+        eyebrow={ui.global.emailServices}
         title={servicesPage.heading}
         lead={servicesPage.intro}
-        crumbs={[{ label: "Services" }]}
+        crumbs={[{ label: ui.services.crumb }]}
       />
 
       {/* positioning */}
@@ -83,10 +85,10 @@ export default function ServicesIndex() {
                   <p className="pillar__copy">{p.copy}</p>
                   <ul className="pillar__services">
                     {p.slugs.map((slug) => {
-                      const s = serviceBySlug[slug];
+                      const s = services.find((item) => item.slug === slug);
                       return (
                         <li key={slug}>
-                          <Link to={`/services/${slug}`} className="pillar__link">
+                          <Link to={path(`/services/${slug}`)} className="pillar__link">
                             <span className="pillar__linkname">{s.name}</span>
                             <Arrow size={13} />
                           </Link>
@@ -115,7 +117,7 @@ export default function ServicesIndex() {
           <ol className="svcidx__grid">
             {services.map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 45}>
-                <Link to={`/services/${s.slug}`} className="svcidx__card">
+                <Link to={path(`/services/${s.slug}`)} className="svcidx__card">
                   <h3 className="svcidx__cardname">{s.name}</h3>
                   <p className="svcidx__cardsum">{s.summary}</p>
                   <span className="svcidx__cardgo" aria-hidden="true">
@@ -154,7 +156,7 @@ export default function ServicesIndex() {
         </div>
       </section>
 
-      <Faq items={servicesPage.faqs} title="Email marketing, answered" />
+      <Faq items={servicesPage.faqs} title={ui.services.indexFaqTitle} />
 
       <CtaBand
         title={servicesPage.closing.heading}

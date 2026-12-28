@@ -1,5 +1,8 @@
+import { commercialTerms, pillars, services, servicesPage } from "./roServices.js";
+
 /**
  * The Romanian words: the homepage and the layout around every Romanian page.
+ * The service pages are in roServices.js and join the rest here.
  *
  * Same names and shapes as the English modules, so a component reads either
  * without knowing which. Every fact mirrors the English copy: change a claim
@@ -35,6 +38,8 @@ export const ro = {
       allServices: "Toate serviciile",
       emailServices: "Servicii de email",
       home: "Acasă",
+      sendEmail: "Trimite-mi un email",
+      questions: "Întrebări",
       breadcrumb: "Fir de navigare",
       language: "Limba",
     },
@@ -140,6 +145,28 @@ export const ro = {
       decline: "Refuz",
       accept: "Accept",
     },
+
+    services: {
+      crumb: "Servicii",
+      pillarLabel: "Pilon",
+      whoLabel: "Pentru cine este",
+      structureLabel: "Structură",
+      coreLabel: "Servicii de bază",
+      allLabel: "Toate cele nouă servicii",
+      caseLabel: "De ce contează",
+      detailLabel: "În detaliu",
+      scopeLabel: "Ce acoperă",
+      deliverablesLabel: "Livrabile",
+      nextLabel: "Ce urmează de aici",
+      answered: "întrebări și răspunsuri",
+      indexFaqTitle: "Email marketing, întrebări și răspunsuri",
+    },
+
+    // The articles themselves are written in English.
+    blog: {
+      allArticles: "Toate articolele",
+      fromJournal: "Din jurnal (articole în engleză)",
+    },
   },
 
   hero: {
@@ -171,62 +198,10 @@ export const ro = {
     cta: { label: "Descoperă serviciile de email", to: "/services" },
   },
 
-  services: [
-    {
-      slug: "audit",
-      name: "Audit",
-      summary:
-        "O analiză completă a livrabilității, a flow-urilor, a segmentării și a conținutului, care arată exact unde pierzi venituri.",
-    },
-    {
-      slug: "strategy",
-      name: "Strategie",
-      summary:
-        "Un plan la nivel de management care ghidează ecosistemul tău de retenție în următoarele 6-12 luni, legat direct de KPI-urile afacerii tale.",
-    },
-    {
-      slug: "account-setup",
-      name: "Configurare cont",
-      summary:
-        "Arhitectura tehnică a platformei tale de email, configurată pentru livrabilitate maximă și date corecte încă de la prima trimitere.",
-    },
-    {
-      slug: "automation-setup",
-      name: "Configurare automatizări",
-      summary:
-        "Flow-uri gândite ca un sistem pentru tot ciclul de viață al clientului: Welcome, Abandoned Cart, Post-Purchase și Winback, construite ca să consolideze retenția în timp.",
-    },
-    {
-      slug: "flow-optimization",
-      name: "Optimizare flow-uri",
-      summary:
-        "Refac secvențele active, de la timing și filtre logice la textele pentru clienții cu intenție mare de cumpărare, ca să crească Revenue Per Recipient și rata de conversie.",
-    },
-    {
-      slug: "newsletters",
-      name: "Newslettere",
-      summary:
-        "Motorul editorial: calendar, segmentare, texte, testare și verificare pentru 4-8 trimiteri cu impact mare pe lună.",
-    },
-    {
-      slug: "pop-up-implementation",
-      name: "Configurare pop-up-uri",
-      summary:
-        "Captare bazată pe comportament, gândită să treacă de nivelul de bază de 3-8% spre 10-15% și conectată direct la flow-urile de onboarding.",
-    },
-    {
-      slug: "sms-marketing",
-      name: "SMS marketing",
-      summary:
-        "Un canal SMS conform cu regulile și care aduce venituri, coordonat cu emailul, adesea cu ~10-20% din veniturile totale din lifecycle.",
-    },
-    {
-      slug: "reporting",
-      name: "Raportare",
-      summary:
-        "Rapoarte pe baza cărora poți lua decizii despre venituri, creștere și sănătatea contului. Fiecare ciclu se încheie cu un plan clar pe 90 de zile.",
-    },
-  ],
+  services,
+  pillars,
+  servicesPage,
+  commercialTerms,
 
   newsletter: {
     label: "Abonează-te la newsletter",

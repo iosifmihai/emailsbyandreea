@@ -50,8 +50,8 @@ EN / RO switcher all follow it. The address alone decides the language: nobody
 is redirected by browser language.
 
 Components take their words from `useI18n()` (`src/lib/i18n.js`). Romanian copy
-is in `src/data/ro.js` and is edited on the site like the rest, under keys that
-start with `ro.`. To publish another Romanian page: make the page read its words
+is in `src/data/ro.js` (the service pages in `roServices.js`) and is edited on
+the site like the rest, under keys that start with `ro.`. To publish another Romanian page: make the page read its words
 through `useI18n()`, add them to `ro.js`, then set `published: true` in the map.
 
 ## Design system

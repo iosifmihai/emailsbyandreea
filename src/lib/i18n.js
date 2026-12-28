@@ -12,7 +12,7 @@ import * as content from "../data/content";
 import { metrics } from "../data/credentials";
 import { ro } from "../data/ro";
 import { languageOf, localizedPath } from "../data/routeMap";
-import { services } from "../data/services";
+import { pillars, services } from "../data/services";
 import { legalNav, primaryNav, site } from "../data/site";
 import { ui } from "../data/ui";
 
@@ -23,6 +23,9 @@ const COPY = {
     primaryNav,
     legalNav,
     services,
+    pillars,
+    servicesPage: content.servicesPage,
+    commercialTerms: content.commercialTerms,
     metrics,
     hero: content.hero,
     meetMe: content.meetMe,
