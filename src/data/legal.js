@@ -227,15 +227,15 @@ export const legalPages = [
         ],
       },
       {
-        title: "Mandatory Audit Fee and Contractual Onboarding",
+        title: "Audit Fee and Contractual Onboarding",
         paragraphs: [
-          "A non-refundable audit fee of one hundred euros (€100) is due prior to this analysis, serving as a prerequisite for the delivery of the initial strategic roadmap. No further implementation or strategic work will be executed by Emails by Andreea Team until a formal Collaboration Contract has been signed by both parties, ensuring a clear legal framework for the partnership. This initial phase is designed to ensure that all subsequent actions are rooted in technical precision rather than general assumptions.",
+          "If the Client chooses the advanced audit, a non-refundable audit fee of two hundred euros (€200) is due prior to this analysis. The paid audit is not a prerequisite for the collaboration, as a simpler audit is also available free of charge. No further implementation or strategic work will be executed by Emails by Andreea Team until a formal Collaboration Contract has been signed by both parties, ensuring a clear legal framework for the partnership. This initial phase is designed to ensure that all subsequent actions are rooted in technical precision rather than general assumptions.",
         ],
       },
       {
         title: "Minimum Commitment Period and Performance Rationale",
         paragraphs: [
-          "To ensure the successful engineering of a self-sustaining revenue engine and to allow for the observation of compounding performance results, a mandatory minimum collaboration period of three (3) months is required for all new clients. This timeframe is essential for the stabilization of owned channels, the deployment of advanced lifecycle flows, and the execution of rigorous A/B testing cycles by Emails by Andreea Team necessary to optimize conversion rates and secure long-term account health. Short-term engagements are insufficient for the structural depth required to significantly reduce reliance on volatile paid media performance.",
+          "A mandatory minimum collaboration period of one (1) month is required for all new clients. The stabilization of owned channels, the deployment of advanced lifecycle flows, and the execution of rigorous A/B testing cycles by Emails by Andreea Team necessary to optimize conversion rates and secure long-term account health may extend beyond this minimum period.",
         ],
       },
       {
@@ -259,7 +259,7 @@ export const legalPages = [
       {
         title: "Confidentiality and Termination Protocols",
         paragraphs: [
-          "Both parties agree to maintain strict confidentiality regarding proprietary business data, including revenue metrics, list sizes, and unique strategic frameworks developed by Emails by Andreea Team during the collaboration. After the initial three-month commitment is met, either party may terminate the agreement by providing a written notice of thirty (30) days, provided that all outstanding fees for work performed by Emails by Andreea Team up to the termination date are settled in full.",
+          "Both parties agree to maintain strict confidentiality regarding proprietary business data, including revenue metrics, list sizes, and unique strategic frameworks developed by Emails by Andreea Team during the collaboration. After the initial one-month commitment is met, either party may terminate the agreement by providing a written notice of thirty (30) days, provided that all outstanding fees for work performed by Emails by Andreea Team up to the termination date are settled in full.",
         ],
       },
       {

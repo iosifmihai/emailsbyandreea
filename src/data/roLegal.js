@@ -229,15 +229,15 @@ export const legal = [
         ],
       },
       {
-        title: "Taxa obligatorie de audit și începerea contractului",
+        title: "Taxa de audit și începerea contractului",
         paragraphs: [
-          "Înainte de această analiză se datorează o taxă de audit nerambursabilă de o sută de euro (100 €), care constituie o condiție prealabilă pentru livrarea planului strategic inițial. Echipa Emails by Andreea nu va executa nicio altă lucrare de implementare sau de strategie până la semnarea de către ambele părți a unui Contract de colaborare formal, care asigură un cadru juridic clar pentru colaborare. Această etapă inițială este concepută pentru ca toate acțiunile ulterioare să se bazeze pe precizie tehnică, nu pe presupuneri generale.",
+          "În cazul în care Clientul alege auditul avansat, înainte de această analiză se datorează o taxă de audit nerambursabilă de două sute de euro (200 €). Auditul plătit nu este o condiție prealabilă pentru colaborare, deoarece există și un audit mai simplu, gratuit. Echipa Emails by Andreea nu va executa nicio altă lucrare de implementare sau de strategie până la semnarea de către ambele părți a unui Contract de colaborare formal, care asigură un cadru juridic clar pentru colaborare. Această etapă inițială este concepută pentru ca toate acțiunile ulterioare să se bazeze pe precizie tehnică, nu pe presupuneri generale.",
         ],
       },
       {
         title: "Perioada minimă de colaborare și motivele ei",
         paragraphs: [
-          "Pentru a construi cu succes un sistem de generare a veniturilor care se susține singur și pentru a putea observa rezultatele cumulate ale performanței, toți clienții noi au o perioadă minimă obligatorie de colaborare de trei (3) luni. Acest interval este esențial pentru stabilizarea canalelor proprii, pentru punerea în funcțiune a flow-urilor avansate de lifecycle și pentru ca Echipa Emails by Andreea să realizeze ciclurile riguroase de testare A/B necesare pentru optimizarea ratelor de conversie și asigurarea sănătății contului pe termen lung. Colaborările pe termen scurt nu sunt suficiente pentru profunzimea structurală necesară reducerii semnificative a dependenței de performanța volatilă a reclamelor plătite.",
+          "Toți clienții noi au o perioadă minimă obligatorie de colaborare de o (1) lună. Stabilizarea canalelor proprii, punerea în funcțiune a flow-urilor avansate de lifecycle și realizarea de către Echipa Emails by Andreea a ciclurilor riguroase de testare A/B necesare pentru optimizarea ratelor de conversie și asigurarea sănătății contului pe termen lung se pot extinde dincolo de această perioadă minimă.",
         ],
       },
       {
@@ -261,7 +261,7 @@ export const legal = [
       {
         title: "Confidențialitatea și încetarea colaborării",
         paragraphs: [
-          "Ambele părți sunt de acord să păstreze stricta confidențialitate a datelor comerciale interne, inclusiv a indicatorilor de venituri, a dimensiunii listelor și a cadrelor strategice proprii dezvoltate de Echipa Emails by Andreea pe durata colaborării. După îndeplinirea angajamentului inițial de trei luni, oricare dintre părți poate înceta acordul printr-o notificare scrisă transmisă cu treizeci (30) de zile înainte, cu condiția ca toate sumele datorate pentru activitatea desfășurată de Echipa Emails by Andreea până la data încetării să fie achitate integral.",
+          "Ambele părți sunt de acord să păstreze stricta confidențialitate a datelor comerciale interne, inclusiv a indicatorilor de venituri, a dimensiunii listelor și a cadrelor strategice proprii dezvoltate de Echipa Emails by Andreea pe durata colaborării. După îndeplinirea angajamentului inițial de o lună, oricare dintre părți poate înceta acordul printr-o notificare scrisă transmisă cu treizeci (30) de zile înainte, cu condiția ca toate sumele datorate pentru activitatea desfășurată de Echipa Emails by Andreea până la data încetării să fie achitate integral.",
         ],
       },
       {
