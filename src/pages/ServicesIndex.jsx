@@ -4,7 +4,7 @@ import Faq from "../components/ui/Faq";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
-import { servicesPage } from "../data/content";
+import { commercialTerms, servicesPage } from "../data/content";
 import { pillars, serviceBySlug, services } from "../data/services";
 import { Seo, faqSchema } from "../lib/seo";
 import "./ServicesIndex.css";
@@ -125,6 +125,32 @@ export default function ServicesIndex() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* prices and conditions */}
+      <section className="section--tight" aria-labelledby="terms-h">
+        <div className="shell sec-head">
+          <Reveal>
+            <p className="label">
+              <span>{commercialTerms.label}</span>
+            </p>
+          </Reveal>
+          <div className="sec-head__body">
+            <Reveal>
+              <h2 id="terms-h" className="svcidx__posh">
+                {commercialTerms.heading}
+              </h2>
+            </Reveal>
+            <div className="svcidx__posgrid svcidx__posgrid--terms">
+              {commercialTerms.points.map((p, i) => (
+                <Reveal key={p.title} className="svcidx__pospoint" delay={90 + i * 90}>
+                  <h3>{p.title}</h3>
+                  <p>{p.copy}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

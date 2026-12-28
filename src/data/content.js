@@ -178,7 +178,11 @@ export const servicesPage = {
     },
     {
       q: "How long does it take to see results?",
-      a: "While every business is different, optimizations to automated flows (like Abandoned Cart) often produce immediate revenue lifts within the first 30 days. Full strategic implementation and list warming typically show significant, consistent growth within 3–6 months.",
+      a: "While every business is different, optimizations to automated flows (like Abandoned Cart) often produce immediate revenue lifts within the first 30 days. Full strategic implementation and list warming typically show significant, consistent growth within 3–6 months. These are typical timelines, not a required commitment: the minimum duration for ongoing work is 1 month.",
+    },
+    {
+      q: "How much does an audit cost, and is there a minimum duration?",
+      a: "The advanced audit costs €200. There is also a simpler audit, free of charge, which you can apply for through the contact form. If we continue with ongoing work, the minimum duration is 1 month.",
     },
   ],
   closing: {
@@ -186,6 +190,33 @@ export const servicesPage = {
     copy: "Partner with me and put your customer data to work across email and SMS.",
     cta: { label: "Work With Me", to: "/contact" },
   },
+};
+
+/* ================================================== commercial terms === */
+
+/* Confirmed by the owner. Shown on /services, /services/audit and /contact;
+   the FAQs on the two service pages repeat these values. */
+export const commercialTerms = {
+  label: "Good to know",
+  heading: "Prices and conditions, in plain words",
+  points: [
+    {
+      title: "Advanced audit: €200",
+      copy: "The full-spectrum audit of your email program, with a detailed account report and a prioritized roadmap.",
+    },
+    {
+      title: "Simpler audit: free",
+      copy: "Not ready for the advanced audit? You can apply for a simpler one, free of charge. Choose “Free audit” in the contact form and tell me about your email account.",
+    },
+    {
+      title: "Working together: from 1 month",
+      copy: "If we continue with ongoing work, the minimum duration is 1 month.",
+    },
+  ],
+  contact: [
+    "The advanced audit costs €200. For the simpler, free one, choose “Free audit” in the form.",
+    "For ongoing work, the minimum duration is 1 month.",
+  ],
 };
 
 /* ============================================================= about === */
@@ -310,5 +341,7 @@ export const contactPage = {
     "Pop-Up Implementation",
     "SMS Marketing",
     "Reporting",
+    // Last on purpose: saved edits are keyed by position in this list.
+    "Free audit",
   ],
 };

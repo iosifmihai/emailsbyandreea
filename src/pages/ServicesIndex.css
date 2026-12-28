@@ -10,6 +10,9 @@
   gap: clamp(24px, 3vw, 48px);
   margin-top: clamp(28px, 3.4vw, 44px);
 }
+.svcidx__posgrid--terms {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
 .svcidx__pospoint {
   border-top: 1px solid var(--rule-mid);
   padding-top: 20px;

@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import PageHero from "../components/layout/PageHero";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
-import { contactPage } from "../data/content";
+import { commercialTerms, contactPage } from "../data/content";
 import { mailto, site, social } from "../data/site";
 import { Seo, professionalService } from "../lib/seo";
 import { submitForm } from "../lib/submitForm";
@@ -185,6 +185,13 @@ export default function Contact() {
                 address you give, usually with a question or two about where your
                 email channel is now.
               </p>
+            </Reveal>
+
+            <Reveal delay={230} className="ctc__block ctc__how">
+              <p className="label">{commercialTerms.label}</p>
+              {commercialTerms.contact.map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
             </Reveal>
           </aside>
 

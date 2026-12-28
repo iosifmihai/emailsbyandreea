@@ -70,8 +70,13 @@ export const services = [
       "A detailed account report summarizing current state, risks, opportunities, and baseline KPIs with relevant benchmarks.",
       "Strategic recommendations for the next 3–6 months: a prioritized roadmap with effort-vs-impact, sequencing, test hypotheses, and clear measurement guardrails.",
     ],
+    showTerms: true,
     ctaLabel: "Request an Audit",
     faqs: [
+      {
+        q: "How much does the Audit cost?",
+        a: "The advanced audit described on this page costs €200. If you would like to start with something simpler, you can apply for a free audit: choose “Free audit” in the contact form.",
+      },
       {
         q: "What is the Email Performance Audit?",
         a: "The Full-Spectrum Audit is a comprehensive, data-driven analysis of your entire email program, including deliverability, automated flows, segmentation, and content strategy. It functions as a precise diagnostic to identify revenue leaks and growth bottlenecks.",
@@ -98,7 +103,7 @@ export const services = [
       },
       {
         q: "Does the Audit include implementing the fixes?",
-        a: "The Audit provides the detailed diagnosis and the strategic roadmap for implementation. It is a separate service from ongoing management. However, the roadmap serves as the foundational agreement for any future engagement for full-service implementation and management.",
+        a: "The Audit provides the detailed diagnosis and the strategic roadmap for implementation. It is a separate service from ongoing management. If you would like me to carry out the implementation and management afterwards, the roadmap is our starting point and the minimum duration is 1 month.",
       },
       {
         q: "What data access is required for the Audit?",

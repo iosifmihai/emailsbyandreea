@@ -5,6 +5,7 @@ import CtaBand from "../components/ui/CtaBand";
 import NotFound from "./NotFound";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { commercialTerms } from "../data/content";
 import { getService, pillars, serviceBySlug } from "../data/services";
 import { Seo, faqSchema, serviceSchema } from "../lib/seo";
 import "./ServiceDetail.css";
@@ -141,6 +142,37 @@ export default function ServiceDetail() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* Prices and conditions, on the services that publish them */}
+        {service.showTerms && (
+          <section className="section band-paper-deep" aria-labelledby="terms-h">
+            <div className="shell">
+              <div className="sec-head svc__inclhead">
+                <Reveal>
+                  <p className="label">
+                    <span>{commercialTerms.label}</span>
+                  </p>
+                </Reveal>
+                <div className="sec-head__body">
+                  <Reveal>
+                    <h2 id="terms-h" className="svc__h2">
+                      {commercialTerms.heading}
+                    </h2>
+                  </Reveal>
+                </div>
+              </div>
+
+              <ul className="svc__incl">
+                {commercialTerms.points.map((p, i) => (
+                  <Reveal as="li" key={p.title} className="svc__inclitem" delay={i * 55}>
+                    <h3 className="svc__incltitle">{p.title}</h3>
+                    <p className="svc__inclcopy">{p.copy}</p>
+                  </Reveal>
+                ))}
+              </ul>
             </div>
           </section>
         )}

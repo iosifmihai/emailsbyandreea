@@ -53,6 +53,7 @@ const ROOTS = {
   strategic: content.strategic,
   finalCta: content.finalCta,
   servicesPage: content.servicesPage,
+  commercialTerms: content.commercialTerms,
   aboutPage: content.aboutPage,
   reviewsPage: content.reviewsPage,
   contactPage: content.contactPage,
