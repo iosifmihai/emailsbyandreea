@@ -78,7 +78,7 @@ export const services = [
       },
       {
         q: "Why is the Audit important for established brands?",
-        a: "It's vital because it provides an objective, external perspective on performance that internal teams often miss. The audit ensures that you stop spending time on low-impact tasks and start executing a clear, prioritized roadmap that guarantees the highest possible ROI.",
+        a: "It gives you an objective, external perspective on performance that internal teams often miss. You receive a detailed account report covering risks, opportunities, and baseline KPIs, plus a prioritized roadmap that shows your team what to work on first and what can wait.",
       },
       {
         q: "Who needs the Email Performance Audit?",
@@ -94,7 +94,7 @@ export const services = [
       },
       {
         q: "What is the most valuable part of the Audit Deliverable?",
-        a: "The most valuable asset is the Prioritized 90-Day Roadmap. This isn't just a list of problems; it is a sequential, actionable plan detailing the exact flows, tests, and technical fixes required to execute for maximum, measurable ROI in the short term.",
+        a: "The most valuable asset is the Prioritized 90-Day Roadmap. This isn't just a list of problems; it is a sequential, actionable plan detailing the exact flows, tests, and technical fixes to work through, and the order to tackle them in.",
       },
       {
         q: "Does the Audit include implementing the fixes?",
@@ -125,7 +125,7 @@ export const services = [
       "A custom 6–12 month email strategy roadmap for e-commerce brands: segmentation, attribution and automation architecture aligned to your core business KPIs.",
     headline: "Strategic Email Growth Roadmap",
     intro:
-      "Email remains the highest-yielding ROI channel in e-commerce, consistently outperforming paid media. By applying a system-first methodology, I transform your subscriber list into a predictable profit center through intelligent segmentation, precise attribution, and automation built to scale.",
+      "Email remains the highest-yielding ROI channel in e-commerce, consistently outperforming paid media. Using a system-first methodology, I build you a custom roadmap that covers intelligent segmentation, precise attribution, and automation built to scale.",
     rationale: {
       title: "Translating Data into Actionable Growth",
       copy: "Every brand is unique, so generic recommendations have no place here. I architect proprietary Strategic Roadmaps that align your email ecosystem directly with your core business KPIs. This ensures every campaign and automated sequence serves a defined, profitable objective, tailored specifically to your brand's scale and trajectory.",
@@ -134,7 +134,7 @@ export const services = [
     faqs: [
       {
         q: "What is the Email Strategy Roadmap?",
-        a: "This is a custom, executive-level blueprint that governs your entire retention ecosystem for the next 6–12 months. Built on rigorous historical data and behavioral analysis, it provides a sequential, high-impact execution plan designed to hit specific revenue milestones and secure long-term channel profitability.",
+        a: "This is a custom, executive-level blueprint that governs your entire retention ecosystem for the next 6–12 months. Built on rigorous historical data and behavioral analysis, it provides a sequential, high-impact execution plan designed around your specific revenue milestones.",
       },
       {
         q: "Why is strategy important if I already have flows set up?",
@@ -142,7 +142,7 @@ export const services = [
       },
       {
         q: "Who needs the Email Strategy Roadmap service?",
-        a: "This service is designed for established e-commerce brands that have outgrown basic setups and require a sophisticated framework to scale. It is ideal for those feeling stagnant or lacking a clear roadmap for their next growth phase. I provide the strategic oversight needed to transition from fragmented automations to a cohesive, high-yielding ecosystem that maximizes every marketing dollar spent.",
+        a: "This service is designed for established e-commerce brands that have outgrown basic setups and require a sophisticated framework to scale. It is ideal for those feeling stagnant or lacking a clear roadmap for their next growth phase. I provide the strategic oversight needed to transition from fragmented automations to a cohesive ecosystem with a clear plan behind it.",
       },
       {
         q: "How is this different from an Audit?",
@@ -179,7 +179,7 @@ export const services = [
     intro:
       "Secure a high-performing foundation for your e-commerce brand. I provide the strategic architecture for your Email Service Provider (ESP), eliminating technical risks and ensuring your system is configured for peak deliverability and data fidelity from day one.",
     body: [
-      "Don't let technical debt undermine your growth. I design the high-integrity framework your brand needs to ensure every automated message reaches its destination with surgical precision. By establishing rigorous sending protocols and data standards, I provide your team with the technical blueprint required to transform your ESP into a secure, revenue-generating powerhouse.",
+      "Don't let technical debt undermine your growth. I design the high-integrity framework your brand needs to send automated messages from a sound technical base. By establishing rigorous sending protocols and data standards, I provide your team with the technical blueprint required to transform your ESP into a secure, revenue-generating powerhouse.",
     ],
     ctaLabel: "Set up my email account",
     faqs: [
@@ -189,7 +189,7 @@ export const services = [
       },
       {
         q: "Why is a professional setup important for established brands?",
-        a: "A professional setup is the only way to safeguard your brand against costly technical debt and deliverability failures. I ensure your infrastructure is built on a reliable technical base, preventing critical errors like spam placement or flawed data triggers. This architectural precision guarantees that your email channel yields an immediate, measurable ROI from a perfectly optimized starting point.",
+        a: "A professional setup reduces the risk of costly technical debt, spam placement, and flawed data triggers. You receive a fully tested, ready-to-use account, strategic technical documentation, the Automated Flow Framework, and a debriefing session that walks your team through the configuration.",
       },
       {
         q: "Who needs the Email Marketing Account Setup service?",
@@ -235,7 +235,7 @@ export const services = [
       "Automations are the backbone of a high-growth e-commerce brand, typically driving 30–60% of total email revenue. I design a system-first architecture that covers the essential lifecycle stages, from Welcome and Abandoned Cart to Post-Purchase and Winback, engineered specifically to compound retention and protect your deliverability.",
     rationale: {
       title: "Why this works",
-      copy: "Multi-step sequences target high-intent behaviors with surgical precision, operating 24/7 to capture revenue that would otherwise be lost. By architecting these flows to be continuously optimized, I ensure your brand achieves a higher Customer Lifetime Value (CLV) and a faster payback on acquisition costs. The result is a dependable, automated share of revenue that stabilizes your retention channel.",
+      copy: "Multi-step sequences target high-intent behaviors with surgical precision, operating 24/7 to capture revenue that would otherwise be lost. You receive flows that are mapped to your customer journey, tested before launch, and built to be continuously optimized, with repeat purchases and Customer Lifetime Value (CLV) as the goals they are designed around.",
     },
     ctaLabel: "Automate my email & SMS",
     faqs: [
@@ -274,7 +274,7 @@ export const services = [
     ],
     closing: {
       title: "Is your automation engine built to sell?",
-      copy: "A basic setup is a leaky bucket. I build high-integrity automation engines designed to capture every conversion opportunity and compound your profit margins 24/7. Let's architect a framework that turns your retention channel into your most predictable asset.",
+      copy: "A basic setup is a leaky bucket. I build high-integrity automation engines designed to respond to high-intent behavior 24/7. Let's architect a framework that fits your customer journey.",
     },
     related: ["flow-optimization", "sms-marketing", "strategy"],
   },
@@ -292,7 +292,7 @@ export const services = [
       "Data-driven optimization of existing email flows: behavioural analysis, filter logic, timing and copy testing to increase Revenue Per Recipient and accelerate Customer Lifetime Value.",
     headline: "Advanced Email Flow Optimization",
     intro:
-      "A basic automation setup is just the starting point; strategic optimization is what separates surviving brands from those that scale. I systematically audit and re-engineer your existing flows to eliminate performance bottlenecks, transforming your automated sequences into hyper-efficient, 24/7 profit drivers that capture a significantly higher percentage of passive revenue.",
+      "A basic automation setup is just the starting point; strategic optimization is what separates surviving brands from those that scale. I systematically audit and re-engineer your existing flows to address performance bottlenecks, so you receive automated sequences with refined timing, filter logic, and copy, tested against live data.",
     body: [
       "Whether I built your automation engine from scratch or you're looking to upgrade an existing setup, my optimization service is designed to bridge the gap between “functional” and “high-performance.”",
       "I specialize in the rigorous, data-driven refinement of your flows to maximize Revenue Per Recipient, boost conversion rates, and accelerate Customer Lifetime Value.",
@@ -309,20 +309,20 @@ export const services = [
       },
       {
         q: "How does this differ from the Automation Setup service?",
-        a: "Automation Setup is about engineering the infrastructure, building the core logic and technical foundation from the ground up. Optimization assumes the flows are active and focuses on performance tuning. It's the shift from construction to high-performance management, where I use live data to refine triggers and content, ensuring your existing sequences consistently scale their revenue contribution.",
+        a: "Automation Setup is about engineering the infrastructure, building the core logic and technical foundation from the ground up. Optimization assumes the flows are active and focuses on performance tuning. It's the shift from construction to high-performance management, where I use live data to refine the triggers and content of your existing sequences.",
       },
       {
         q: "Can you optimize flows built on any of the platforms I use?",
-        a: "Yes. I specialize in applying advanced optimization frameworks across all major retention ecosystems, including Klaviyo, Mailchimp, theMarketer, Omnisend, AWeber, Beehiiv, HubSpot. My focus is on the underlying behavioral logic and strategic triggers, ensuring peak performance regardless of the specific technical stack you currently employ.",
+        a: "Yes. I specialize in applying advanced optimization frameworks across all major retention ecosystems, including Klaviyo, Mailchimp, theMarketer, Omnisend, AWeber, Beehiiv, HubSpot. My focus is on the underlying behavioral logic and strategic triggers, regardless of the specific technical stack you currently employ.",
       },
       {
         q: "What are the key results I should expect from optimization?",
-        a: "Optimization is designed to deliver a measurable uplift in your Conversion Rate and a significant increase in Revenue Per Recipient. By implementing more precise filtering and behavioral segmentation, I reduce wasted sends and fatigue, ensuring your email channel operates at a higher profit margin with every automated touchpoint.",
+        a: "Results depend on your list, your offer, and how your flows perform today, so I don't promise a specific figure. You receive re-engineered timing, filters, and behavioral segmentation, tested against live data, with Conversion Rate and Revenue Per Recipient as the metrics I work to improve. More precise filtering also aims to reduce wasted sends and subscriber fatigue.",
       },
     ],
     closing: {
       title: "Don't let revenue stall on stagnant logic",
-      copy: "I'll help you bridge the gap between “functional” and “high-performance” by re-engineering your flows into a high-yield asset. Let's audit your infrastructure and secure your next phase of growth.",
+      copy: "I'll help you bridge the gap between “functional” and “high-performance” by re-engineering your flows. Let's audit your infrastructure and plan your next phase of growth.",
     },
     related: ["automation-setup", "audit", "reporting"],
   },
@@ -340,7 +340,7 @@ export const services = [
       "End-to-end newsletter and campaign management for e-commerce brands: editorial calendar, segmentation, copywriting, A/B testing and deployment QA that build authority without list fatigue.",
     headline: "Strategic Newsletter & Campaign Management",
     intro:
-      "While automations run 24/7, high-impact campaigns are the pulse of your brand's revenue, typically driving 40–70% of total email income. I manage your entire editorial ecosystem, from segmentation and disciplined testing to full calendar execution, ensuring every send is a strategic touchpoint that builds long-term authority and delivers consistent, measurable growth without list fatigue.",
+      "While automations run 24/7, high-impact campaigns are the pulse of your brand's revenue, typically driving 40–70% of total email income. I manage your entire editorial ecosystem, from segmentation and disciplined testing to full calendar execution, so every send is planned as a strategic touchpoint, with list fatigue in mind, and measured in a monthly report.",
     highlightsLabel: "What's included",
     highlights: [
       {
@@ -376,7 +376,7 @@ export const services = [
       },
       {
         q: "How often should newsletters be sent to avoid list burnout?",
-        a: "The frequency is engineered based on audience engagement levels and business objectives. Rather than a one-size-fits-all approach, a custom sending schedule is established to balance consistent brand presence with list health, ensuring high open rates are maintained over time.",
+        a: "The frequency is engineered based on audience engagement levels and business objectives. Rather than a one-size-fits-all approach, a custom sending schedule is established to balance consistent brand presence with list health.",
       },
       {
         q: "Can newsletters be personalized for different customer segments?",
@@ -401,7 +401,7 @@ export const services = [
     ],
     closing: {
       title: "From simple updates to strategic revenue drivers",
-      copy: "Consistency is the foundation of retention. A well-engineered newsletter strategy does more than keep your brand top-of-mind; it creates a predictable cycle of engagement and profit. Transition from sending “blasts” to deploying targeted, high-conversion campaigns that resonate with your audience and compound your growth.",
+      copy: "Consistency is the foundation of retention. A well-engineered newsletter strategy does more than keep your brand top-of-mind; it gives your subscribers a reason to stay engaged between sales. Transition from sending “blasts” to deploying targeted campaigns planned around your audience.",
     },
     related: ["sms-marketing", "pop-up-implementation", "reporting"],
   },
@@ -475,7 +475,7 @@ export const services = [
     ],
     closing: {
       title: "Ready to convert traffic into revenue?",
-      copy: "Don't let potential customers leave without a trace. Transition from basic forms to a high-performance capture system that builds your list 24/7. Let's deploy the infrastructure needed to secure immediate growth.",
+      copy: "Don't let potential customers leave without a trace. Transition from basic forms to a high-performance capture system that builds your list 24/7. Let's deploy the infrastructure your store needs.",
     },
     related: ["newsletters", "automation-setup", "account-setup"],
   },
@@ -493,7 +493,7 @@ export const services = [
       "Compliant SMS lifecycle marketing for e-commerce: consent and keyword flows, automations, campaigns, deliverability safeguards and cross-channel attribution alongside email.",
     headline: "Revenue-Positive SMS Marketing",
     intro:
-      "SMS reaches customers with unmatched speed, messages are typically viewed within minutes, maintaining read rates far above email. In mature ecosystems, SMS often contributes ~10–20% of total lifecycle revenue. This infrastructure is essential for securing immediate revenue and compounding the results of retention campaigns.",
+      "SMS reaches customers with unmatched speed, messages are typically viewed within minutes, maintaining read rates far above email. In mature ecosystems, SMS often contributes ~10–20% of total lifecycle revenue. You receive a compliant SMS setup that works alongside your email retention campaigns.",
     highlightsLabel: "What I offer",
     highlights: [
       {
@@ -544,7 +544,7 @@ export const services = [
       },
       {
         q: "What are the costs associated with SMS marketing?",
-        a: "Unlike email, SMS operates on a “pay-as-you-go” model with costs per message sent. The strategy focuses on optimizing content to remain within standard character limits and targeting high-conversion segments, ensuring the channel remains consistently revenue-positive.",
+        a: "Unlike email, SMS operates on a “pay-as-you-go” model with costs per message sent. The strategy focuses on optimizing content to remain within standard character limits and targeting high-conversion segments, to keep the cost of each campaign in proportion to what it brings in.",
       },
       {
         q: "How is consent and compliance (GDPR) managed?",
@@ -609,7 +609,7 @@ export const services = [
     ],
     closing: {
       title: "From raw data to strategic architecture",
-      copy: "Stop guessing and start scaling with a reporting system built for clarity. A decision-grade report does more than track numbers; it identifies the technical and strategic levers needed to compound your revenue. Transition from fragmented metrics to a unified 90-day roadmap that secures your account health and maximizes long-term profit.",
+      copy: "Stop guessing and start scaling with a reporting system built for clarity. A decision-grade report does more than track numbers; it identifies the technical and strategic levers needed to compound your revenue. Transition from fragmented metrics to a unified 90-day roadmap that shows what to build, optimize, and retire next.",
     },
     related: ["audit", "flow-optimization", "strategy"],
   },

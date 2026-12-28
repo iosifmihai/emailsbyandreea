@@ -25,16 +25,6 @@ export default function ServicesIndex() {
         title={servicesPage.heading}
         lead={servicesPage.intro}
         crumbs={[{ label: "Services" }]}
-        meta={
-          <ul className="svcidx__stats">
-            {servicesPage.stats.map((s) => (
-              <li key={s.figure}>
-                <span className="svcidx__fig">{s.figure}</span>
-                <span className="svcidx__statlabel">{s.label}</span>
-              </li>
-            ))}
-          </ul>
-        }
       />
 
       {/* positioning */}

@@ -57,7 +57,7 @@ export const outcomes = [
   {
     n: "03",
     title: "Strategic Automation",
-    copy: "Implement data-driven flows and segmentation for a predictable Return on Investment (ROI).",
+    copy: "Implement data-driven flows and segmentation, with reporting that shows your Return on Investment (ROI).",
   },
 ];
 
@@ -65,13 +65,13 @@ export const strategic = {
   label: "The long view",
   heading: "The Strategic Importance of Email Marketing",
   intro:
-    "In the crowded DTC landscape, high-performance email marketing is not a secondary channel; it is a primary, owned profit driver that dictates brand resilience and scaling potential. I ensure this channel operates at peak efficiency, delivering maximum return without relying on volatile ad platforms.",
+    "In the crowded DTC landscape, high-performance email marketing is not a secondary channel; it is a primary, owned profit driver that dictates brand resilience and scaling potential. I plan, build, and optimize this channel so your brand relies less on volatile ad platforms.",
   chapters: [
     {
       id: "predictability",
       n: "01",
       title: "Revenue Predictability and Control",
-      copy: "Unlike volatile paid media, an email database is a high-value asset under total brand control. Strategic, data-driven frameworks convert this asset into a stable stream of predictable, cost-effective revenue.",
+      copy: "Unlike volatile paid media, an email database is a high-value asset under total brand control. Strategic, data-driven frameworks help turn this asset into a steadier, more cost-effective source of revenue.",
       points: [
         {
           title: "Maximizing Organic Value",
@@ -79,7 +79,7 @@ export const strategic = {
         },
         {
           title: "Insulation from External Market Volatility",
-          copy: "By implementing advanced flow optimizations and granular segmentation, brands minimize reliance on rising ad costs. This architecture ensures consistent financial performance, regardless of platform algorithm shifts or budget fluctuations.",
+          copy: "By implementing advanced flow optimizations and granular segmentation, brands can reduce their reliance on rising ad costs. This architecture gives you a channel you own, whatever happens to platform algorithms or ad budgets.",
         },
       ],
     },
@@ -103,15 +103,15 @@ export const strategic = {
       id: "inbox",
       n: "03",
       title: "Achieving Flawless Inbox Placement",
-      copy: "A strategic email is only effective if it reaches the primary inbox. Professional deliverability management ensures that every communication protects the brand's digital reputation and maximizes overall campaign impact.",
+      copy: "A strategic email is only effective if it reaches the primary inbox. Professional deliverability management helps protect the brand's digital reputation and supports overall campaign impact.",
       points: [
         {
           title: "Securing Sender Reputation",
-          copy: "Advanced technical frameworks and strict hygiene protocols are implemented to safeguard domain health. This ensures high-priority placement and stable, predictable performance across all major email service providers.",
+          copy: "Advanced technical frameworks and strict hygiene protocols are implemented to safeguard domain health. This supports better inbox placement across all major email service providers.",
         },
         {
           title: "Building Measurable Trust",
-          copy: "Consistent inbox delivery is the foundation of high engagement and reliable revenue. By executing a refined deliverability strategy, brands gain the confidence that every planned campaign will execute effectively and generate a measurable return.",
+          copy: "Consistent inbox delivery is the foundation of high engagement. With a refined deliverability strategy, brands can see how their campaigns are landing and act on problems early.",
         },
       ],
     },
@@ -132,15 +132,10 @@ export const servicesPage = {
     "System-first email and SMS lifecycle services for established e-commerce brands: audit, strategy, account setup, automation, flow optimization, newsletters, pop-ups, SMS and reporting.",
   heading: "Email Marketing Services",
   intro:
-    "Industry benchmarks consistently show that email marketing delivers an average $42 ROI for every $1 invested. By architecting a system-first lifecycle program, I transform email and SMS into high-leverage growth engines through intelligent audience segmentation, precise attribution, and compounding automation, all designed to systematically elevate Customer Lifetime Value.",
-  stats: [
-    { figure: "$42", label: "Average return for every single dollar invested in email marketing." },
-    { figure: "40×", label: "More effective at acquiring new customers than social media." },
-    { figure: "59%", label: "Of consumers say marketing emails directly influence their purchase decisions." },
-  ],
+    "Email and SMS give you a direct line to customers who have chosen to hear from you. I architect system-first lifecycle programs that bring together intelligent audience segmentation, precise attribution, and automation, all designed around Customer Lifetime Value.",
   positioning: {
     heading: "Revenue-Accelerating E-mail & SMS for Established E-commerce",
-    copy: "I partner with established, fast-growing e-commerce brands to transform lifecycle channels into predictable revenue assets. By implementing a scalable, data-driven architecture, I ensure your brand delivers consistent ROI and dependable automated revenue.",
+    copy: "I partner with established, fast-growing e-commerce brands to build lifecycle channels on a scalable, data-driven architecture. You receive the strategy, the technical setup, and clear reporting on what email and SMS contribute to your revenue.",
     points: [
       {
         title: "Full-Spectrum Channel Management",
@@ -188,7 +183,7 @@ export const servicesPage = {
   ],
   closing: {
     heading: "Your next level of growth starts here.",
-    copy: "Partner with me and turn your customer data into predictable, automated revenue.",
+    copy: "Partner with me and put your customer data to work across email and SMS.",
     cta: { label: "Work With Me", to: "/contact" },
   },
 };
@@ -221,7 +216,7 @@ export const aboutPage = {
     title: "From Junior to Expert",
     paragraphs: [
       "My journey into digital marketing began during high school, where I ran my own small business creating and selling personalized gift boxes. It was there I realized that connecting with customers and meeting their needs was the most thrilling part of running a business. This passion for genuine connection, a “human-first” approach, is what drove me to become an E-mail Marketing Strategist.",
-      "I believe the email channel needs to be a source of confidence, not stress. That is why I founded “Emails by Andreea”: to build high-performance, predictable email systems for ambitious brands, ensuring stability and measurable growth.",
+      "I believe the email channel needs to be a source of confidence, not stress. That is why I founded “Emails by Andreea”: to build high-performance email systems for ambitious brands, with stability and measurable growth as the goal.",
     ],
   },
   expertise: {
@@ -236,7 +231,7 @@ export const aboutPage = {
       {
         n: "02",
         title: "I Am a Systems Builder",
-        copy: "I thrive on taking full ownership of the entire email ecosystem. I am highly proficient across leading e-commerce platforms, including Klaviyo, Mailchimp, HubSpot, Omnisend, and more. This guarantees that custom integrations and advanced data tracking are managed professionally.",
+        copy: "I thrive on taking full ownership of the entire email ecosystem. I am highly proficient across leading e-commerce platforms, including Klaviyo, Mailchimp, HubSpot, Omnisend, and more. I manage custom integrations and advanced data tracking as part of that work.",
       },
       {
         n: "03",
@@ -249,7 +244,7 @@ export const aboutPage = {
     label: "What I do",
     heading: "Systems built for sustainable growth",
     paragraphs: [
-      "I partner with established and high-growth DTC brands across sophisticated niches such as jewelry, high-end beauty, home décor, and lifestyle. My mandate is simple: to deliver stable, reliable growth and exponential Customer Lifetime Value (CLV). My systems are designed to convert your subscriber list into a revenue stream you can confidently forecast.",
+      "I partner with established and high-growth DTC brands across sophisticated niches such as jewelry, high-end beauty, home décor, and lifestyle. My mandate is simple: to build retention systems that support steady growth and Customer Lifetime Value (CLV), with reporting that shows how your subscriber list contributes to revenue.",
       "In essence, I manage the entire email ecosystem end-to-end. I provide specialized, full-service retention expertise, covering the full spectrum required for systemic performance.",
     ],
     spectrum: [
@@ -284,11 +279,11 @@ export const aboutPage = {
 export const reviewsPage = {
   metaTitle: "My Reviews",
   metaDescription:
-    "Verified client reviews for Emails by Andreea from e-commerce brands across the US, UK and EU on flow optimization, retention strategy and Customer Lifetime Value.",
+    "Client reviews for Emails by Andreea from e-commerce brands across the US, UK and EU on flow optimization, retention strategy and Customer Lifetime Value.",
   eyebrow: "Reviews",
   heading: "Trusted by ambitious e-commerce brands.",
   intro:
-    "Every review below comes from a brand I have worked with directly. Nothing here is composed, incentivised or edited.",
+    "Feedback from e-commerce brands I have worked with on email flows, automation and retention strategy.",
   closing: {
     heading: "Your brand could be the next one here.",
     copy: "Tell me where your email channel is now and what is getting in the way. I'll tell you honestly whether I can help.",
