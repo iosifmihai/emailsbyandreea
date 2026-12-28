@@ -37,9 +37,9 @@ export const certificates = [
   },
 ];
 
-/** Counter values read from the live homepage metrics. */
+/** Counter values confirmed by the owner. */
 export const metrics = [
-  { value: 20, suffix: "+", label: "Accounts Managed" },
+  { value: 30, suffix: "+", label: "Accounts Managed" },
   { value: 10, suffix: "+ mil", label: "Newsletters Sent" },
-  { value: 100, suffix: "+", label: "Campaigns Engineered" },
+  { value: 500, suffix: "+", label: "Campaigns Engineered" },
 ];

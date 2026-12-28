@@ -5,50 +5,64 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 /**
  * Counts from 0 to `target` once the element is scrolled into view.
- * Under reduced motion the final value is shown immediately.
+ *
+ * The resting state is the final value, so the prerendered HTML and the first
+ * client render both carry the real number. It drops to 0 only as the element's
+ * edge enters the viewport, and counts once enough of it is showing. An element
+ * already in view on load, or under reduced motion, keeps the final value.
  */
 export function useCountUp(target, { duration = 1600 } = {}) {
   const reduced = usePrefersReducedMotion();
   const ref = useRef(null);
-  const [value, setValue] = useState(reduced ? target : 0);
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
-    if (reduced) {
-      setValue(target);
-      return undefined;
-    }
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setValue(target);
-      return undefined;
-    }
+    if (reduced || !el || typeof IntersectionObserver === "undefined") return undefined;
 
     let raf = 0;
     let start = 0;
+    let first = true;
 
     const run = (now) => {
       if (!start) start = now;
       const t = Math.min(1, (now - start) / duration);
-      setValue(Math.round(easeOut(t) * target));
+      setProgress(easeOut(t));
       if (t < 1) raf = requestAnimationFrame(run);
     };
 
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        const entry = entries[entries.length - 1];
+        const onLoad = first;
+        first = false;
+
+        if (!entry.isIntersecting) {
+          setProgress(1);
+          return;
+        }
+        // Already on screen when the page loaded: leave the number alone.
+        if (onLoad) {
+          io.disconnect();
+          return;
+        }
+        setProgress(0);
+        // Just under the 0.4 threshold, so rounding cannot miss the crossing.
+        if (entry.intersectionRatio > 0.39) {
           io.disconnect();
           raf = requestAnimationFrame(run);
         }
       },
-      { threshold: 0.4 },
+      { threshold: [0, 0.4] },
     );
 
     io.observe(el);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      setProgress(1);
     };
-  }, [target, duration, reduced]);
+  }, [duration, reduced]);
 
-  return [ref, value];
+  return [ref, reduced ? target : Math.round(progress * target)];
 }

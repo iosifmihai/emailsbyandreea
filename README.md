@@ -36,8 +36,8 @@ scripts/
 Everything in `src/data/` is transcribed from the live site. Figures, client
 names, testimonials, certifications and platform lists are reproduced as
 published — **do not add entries without a verified source.** The metrics in
-`credentials.js` (20+ accounts, 10+ mil newsletters, 100+ campaigns) come from
-the counters on the live homepage.
+`credentials.js` (30+ accounts, 10+ mil newsletters, 500+ campaigns) were
+confirmed by the owner.
 
 Logos, certificates and portraits in `public/assets/` are the brand's own files.
 
