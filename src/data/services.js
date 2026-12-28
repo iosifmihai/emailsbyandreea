@@ -115,6 +115,11 @@ export const services = [
       copy: "If you already have an active account but aren't seeing the results you expect, a strategic audit is the best first step. Let's identify your revenue leaks before we build your new foundation.",
     },
     related: ["strategy", "flow-optimization", "reporting"],
+    // English only: the page it leads to has no Romanian version.
+    specialist: {
+      label: "Using Klaviyo? See what the Klaviyo audit checks",
+      to: "/services/klaviyo-audit",
+    },
   },
 
   /* --------------------------------------------------------- strategy -- */

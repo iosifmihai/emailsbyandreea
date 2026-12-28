@@ -27,7 +27,9 @@ const Legal = page(() => import("./pages/Legal"));
 const pages = [
   { path: "/", Page: Home },
   { path: "/services", Page: page(() => import("./pages/ServicesIndex")) },
-  { path: "/services/:slug", Page: page(() => import("./pages/ServiceDetail")) },
+  // Before the :slug route: matchRoute takes the first match.
+  { path: "/services/klaviyo-audit", Page: page(() => import("./pages/KlaviyoAudit")) },
+  { path: "/services/:slug",Page: page(() => import("./pages/ServiceDetail")) },
   { path: "/about", Page: page(() => import("./pages/About")) },
   { path: "/reviews", Page: page(() => import("./pages/Reviews")) },
   { path: "/contact", Page: page(() => import("./pages/Contact")) },

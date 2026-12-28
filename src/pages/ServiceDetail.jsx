@@ -214,6 +214,14 @@ export default function ServiceDetail({ slug: routeSlug }) {
                 </Reveal>
               ))}
             </ul>
+            {service.specialist && (
+              <p className="svc__relall">
+                <Link to={path(service.specialist.to)} className="arrow-link">
+                  <span>{service.specialist.label}</span>
+                  <Arrow />
+                </Link>
+              </p>
+            )}
           </div>
         </section>
       )}

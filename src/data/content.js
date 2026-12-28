@@ -151,6 +151,11 @@ export const servicesPage = {
     heading: "The Four Pillars of Profitable Communication",
     copy: "My services are structured across four critical areas, ensuring comprehensive management from data integrity to revenue attribution.",
   },
+  // English only: the page it leads to has no Romanian version.
+  specialist: {
+    label: "Using Klaviyo? See the Klaviyo audit",
+    to: "/services/klaviyo-audit",
+  },
   faqs: [
     {
       q: "What is email marketing?",

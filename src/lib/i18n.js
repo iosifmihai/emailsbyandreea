@@ -10,6 +10,7 @@
 import { useLocation } from "react-router-dom";
 import * as content from "../data/content";
 import { metrics } from "../data/credentials";
+import { klaviyoAuditPage } from "../data/klaviyoAudit";
 import { legalPages } from "../data/legal";
 import { ro } from "../data/ro";
 import { languageOf, localizedPath } from "../data/routeMap";
@@ -27,6 +28,7 @@ const COPY = {
     pillars,
     servicesPage: content.servicesPage,
     commercialTerms: content.commercialTerms,
+    klaviyoAuditPage,
     aboutPage: content.aboutPage,
     reviewsPage: content.reviewsPage,
     contactPage: content.contactPage,

@@ -32,6 +32,7 @@ const pages = [
     priority: "0.8",
     changefreq: "monthly",
   })),
+  { path: "/services/klaviyo-audit", priority: "0.8", changefreq: "monthly" },
   { path: "/about", priority: "0.7", changefreq: "yearly" },
   { path: "/blog", priority: "0.8", changefreq: "weekly" },
   { path: "/reviews", priority: "0.7", changefreq: "monthly" },

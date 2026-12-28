@@ -15,6 +15,7 @@
  */
 import * as content from "../data/content";
 import * as credentials from "../data/credentials";
+import { klaviyoAuditPage } from "../data/klaviyoAudit";
 import * as legal from "../data/legal";
 import { ro } from "../data/ro";
 import * as services from "../data/services";
@@ -66,6 +67,7 @@ const ROOTS = {
   metrics: credentials.metrics,
   pillars: services.pillars,
   services: services.services,
+  klaviyoAuditPage,
   legal: legal.legalPages,
   testimonials: testimonials.homeTestimonials,
   reviews: testimonials.reviewArchive,
