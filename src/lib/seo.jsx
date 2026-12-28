@@ -133,43 +133,81 @@ export function Seo({
 
 /* ------------------------------------------------- structured data ----- */
 /* Only descriptive schema is emitted: the business, its services, real
-   reviews and real FAQ content. Nothing is asserted that the site does not
-   also say in visible copy. */
+   reviews and real FAQ content. Only facts the site states or the owner
+   supplied are asserted. */
 
-export const professionalService = {
-  "@context": "https://schema.org",
+/* Stable identifiers, so every page describes the same business and person. */
+const BUSINESS_ID = `${site.origin}/#business`;
+const PERSON_ID = `${site.origin}/about#andreea`;
+
+/** Points at the business from a page that does not describe it in full. */
+export const businessRef = {
   "@type": "ProfessionalService",
+  "@id": BUSINESS_ID,
   name: site.name,
-  url: site.origin,
+  url: `${site.origin}/`,
+};
+
+/** Points at the founder from a page without the full description. */
+export const personRef = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: site.person,
+  url: `${site.origin}/about`,
+};
+
+const businessNode = {
+  ...businessRef,
   email: site.email,
   image: `${site.origin}/assets/brand/logo.png`,
-  description:
-    "High-performance email and SMS lifecycle systems for established e-commerce brands.",
-  areaServed: ["United States", "United Kingdom", "European Union"],
-  founder: {
-    "@type": "Person",
-    name: site.person,
-    jobTitle: site.role,
+  description: "Email and SMS marketing services for e-commerce brands.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Sibiu",
+    addressCountry: "RO",
   },
+  areaServed: ["United States", "United Kingdom", "European Union"],
+  founder: { "@id": PERSON_ID },
   sameAs: [
     "https://www.instagram.com/emailsby.andreea/",
     "https://www.facebook.com/profile.php?id=61569190987440",
-    "https://www.linkedin.com/in/andreea-p%C4%83curar-1a7b8924b/",
   ],
+};
+
+const personNode = {
+  ...personRef,
+  image: `${site.origin}/assets/brand/portrait-about.png`,
+  worksFor: { "@id": BUSINESS_ID },
+  hasCredential: [
+    "Klaviyo Omnichannel Strategy Certificate",
+    "Klaviyo Product Certificate",
+    "Klaviyo Deliverability Certificate",
+  ].map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
+  sameAs: ["https://www.linkedin.com/in/andreea-p%C4%83curar-1a7b8924b/"],
 };
 
 /**
  * Names the site itself, which is what lets a search engine show the brand
  * rather than the bare domain above a result.
  */
-export const websiteSchema = {
-  "@context": "https://schema.org",
+const websiteNode = {
   "@type": "WebSite",
+  "@id": `${site.origin}/#website`,
   name: site.name,
-  alternateName: site.person,
-  url: site.origin,
-  inLanguage: "en-GB",
-  publisher: { "@type": "Organization", name: site.name, url: site.origin },
+  url: `${site.origin}/`,
+  inLanguage: "en",
+  publisher: { "@id": BUSINESS_ID },
+};
+
+/** The business and its founder, described together so the ids resolve. */
+export const businessSchema = {
+  "@context": "https://schema.org",
+  "@graph": [businessNode, personNode],
+};
+
+export const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [businessNode, personNode, websiteNode],
 };
 
 export function serviceSchema(service) {
@@ -180,7 +218,7 @@ export function serviceSchema(service) {
     serviceType: service.name,
     url: `${site.origin}/services/${service.slug}`,
     description: service.metaDescription,
-    provider: { "@type": "ProfessionalService", name: site.name, url: site.origin },
+    provider: businessRef,
     areaServed: ["United States", "United Kingdom", "European Union"],
   };
 }
@@ -227,13 +265,10 @@ export function reviewSchema(reviews, summary) {
 export function personSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.person,
+    ...personNode,
     jobTitle: site.role,
     email: site.email,
-    url: `${site.origin}/about`,
-    image: `${site.origin}/assets/brand/portrait-about.png`,
-    worksFor: { "@type": "Organization", name: site.name, url: site.origin },
+    worksFor: businessRef,
     knowsAbout: [
       "Email marketing",
       "SMS marketing",
@@ -241,11 +276,5 @@ export function personSchema() {
       "Marketing automation",
       "Email deliverability",
     ],
-    hasCredential: [
-      "Klaviyo Omnichannel Strategy Certificate",
-      "Klaviyo Product Certificate",
-      "Klaviyo Deliverability Certificate",
-    ],
-    sameAs: professionalService.sameAs,
   };
 }

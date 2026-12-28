@@ -4,7 +4,7 @@ import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
 import { commercialTerms, contactPage } from "../data/content";
 import { business, mailto, site, social } from "../data/site";
-import { Seo, professionalService } from "../lib/seo";
+import { Seo, businessSchema } from "../lib/seo";
 import { submitForm } from "../lib/submitForm";
 import "./Contact.css";
 
@@ -142,7 +142,7 @@ export default function Contact() {
         title={contactPage.metaTitle}
         description={contactPage.metaDescription}
         path="/contact"
-        jsonLd={professionalService}
+        jsonLd={businessSchema}
       />
 
       <PageHero

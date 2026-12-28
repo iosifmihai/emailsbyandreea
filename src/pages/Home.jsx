@@ -11,7 +11,7 @@ import Newsletter from "../components/home/Newsletter";
 import Outcomes from "../components/home/Outcomes";
 import Strategic from "../components/home/Strategic";
 import FinalCTA from "../components/home/FinalCTA";
-import { Seo, professionalService, websiteSchema } from "../lib/seo";
+import { Seo, homeSchema } from "../lib/seo";
 
 // The email card rests in the hero; the first scroll folds it into a plane and
 // flies it to Meet Me. After that it hops one section per scroll, all the way
@@ -37,7 +37,7 @@ export default function Home() {
         title="Ecommerce Email & SMS Marketing"
         description="Email and SMS lifecycle marketing for established e-commerce brands: strategy, automation, deliverability and reporting by Andreea Păcurar."
         path="/"
-        jsonLd={[professionalService, websiteSchema]}
+        jsonLd={homeSchema}
       />
 
       {/* Fixed overlay that owns the email → paper-plane journey. It locates

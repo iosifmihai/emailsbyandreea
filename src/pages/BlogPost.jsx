@@ -4,7 +4,7 @@ import CtaBand from "../components/ui/CtaBand";
 import NotFound from "./NotFound";
 import { Arrow } from "../components/ui/Arrow";
 import { QUERIES, imageAlt, imageUrl, useSanity } from "../lib/sanity";
-import { Seo } from "../lib/seo";
+import { Seo, businessRef, personRef } from "../lib/seo";
 import { site } from "../data/site";
 import "./Blog.css";
 import { ui } from "../data/ui";
@@ -74,8 +74,9 @@ export default function BlogPost() {
     dateModified: post._updatedAt || post.publishedAt,
     description: post.metaDescription || post.excerpt || undefined,
     image: share || undefined,
-    author: { "@type": "Person", name: site.person },
-    publisher: { "@type": "Organization", name: site.name },
+    inLanguage: "en",
+    author: personRef,
+    publisher: businessRef,
     mainEntityOfPage: `${site.origin}/blog/${post.slug}`,
   };
 
