@@ -206,7 +206,9 @@ export const aboutPage = {
   secondary:
     "I manage the full program end-to-end: from data-driven strategy and immaculate technical setup to advanced automations, segmentation, disciplined testing, and conversion copywriting. This ensures your email program is built and managed according to the highest industry standards.",
   portrait: {
-    src: "/assets/brand/portrait-about.png",
+    src: "/assets/brand/portrait-about-900.webp",
+    srcSet:
+      "/assets/brand/portrait-about-480.webp 480w, /assets/brand/portrait-about-900.webp 900w",
     alt: "Portrait of Andreea Păcurar, e-mail and SMS lifecycle specialist.",
   },
   philosophy: {

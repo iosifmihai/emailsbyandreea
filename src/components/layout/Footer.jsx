@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="ftr__top">
           <div className="ftr__ident">
             <img
-              src="/assets/brand/logo.png"
+              src="/assets/brand/logo-400.webp"
               alt="Emails by Andreea"
               width="200"
               height="58"

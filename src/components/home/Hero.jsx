@@ -43,8 +43,12 @@ export default function Hero() {
         <div className="hero__visual">
           <span className="hero__plate" aria-hidden="true" />
           <figure className="mask-img hero__portrait" ref={imgRef}>
+            {/* The square photo is cropped to 4/5 by height, so it draws 1.25x
+                wider than its frame; sizes states that drawn width. */}
             <img
-              src="/assets/brand/portrait-home.png"
+              srcSet="/assets/brand/portrait-home-480.webp 480w, /assets/brand/portrait-home-900.webp 900w"
+              sizes="(max-width: 460px) calc(125vw - 50px), (max-width: 860px) 525px, (max-width: 1080px) 50vw, (max-width: 1359px) 45vw, 608px"
+              src="/assets/brand/portrait-home-900.webp"
               alt="Andreea Păcurar, e-mail and SMS lifecycle specialist, at her desk."
               width="900"
               height="900"

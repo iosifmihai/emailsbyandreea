@@ -19,8 +19,11 @@ export default function MeetMe() {
           <figure className="meet__figure">
             <span className="meet__plate" aria-hidden="true" />
             <div className="mask-img meet__img" ref={imgRef}>
+              {/* sizes is 1.25x the frame: a square photo cropped to 4/5 */}
               <img
-                src="/assets/brand/portrait-seated.png"
+                srcSet="/assets/brand/portrait-seated-480.webp 480w, /assets/brand/portrait-seated-850.webp 850w"
+                sizes="(max-width: 460px) calc(125vw - 50px), (max-width: 900px) 525px, (max-width: 1359px) 45vw, 608px"
+                src="/assets/brand/portrait-seated-850.webp"
                 alt="Andreea Păcurar, e-mail and SMS lifecycle specialist."
                 width="850"
                 height="850"

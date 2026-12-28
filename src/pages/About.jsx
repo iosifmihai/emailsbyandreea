@@ -33,7 +33,10 @@ export default function About() {
         <div className="shell abt__introgrid">
           <div className="abt__figure">
             <div className="mask-img abt__img" ref={imgRef}>
+              {/* sizes is 1.25x the frame: a square photo cropped to 4/5 */}
               <img
+                srcSet={aboutPage.portrait.srcSet}
+                sizes="(max-width: 460px) calc(125vw - 50px), (max-width: 960px) 525px, (max-width: 1359px) 45vw, 608px"
                 src={aboutPage.portrait.src}
                 alt={aboutPage.portrait.alt}
                 width="900"

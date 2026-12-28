@@ -72,7 +72,7 @@ export default function Header() {
       <div className="hdr__inner">
         <Link to="/" className="hdr__brand" aria-label={`Emails by Andreea, home`}>
           <img
-            src="/assets/brand/logo-dark.png"
+            src="/assets/brand/logo-dark-360.webp"
             alt="Emails by Andreea"
             width="180"
             height="52"
