@@ -81,6 +81,15 @@ export const ui = {
     failed: "The articles couldn't be loaded just now. Please try again shortly.",
     empty: "No articles published yet, the first one is coming.",
     postFailed: "This article couldn't be loaded just now.",
+    by: "By",
+    authorLabel: "About the author",
+    // Every fact here is stated on the About page.
+    authorBio:
+      "I am an email and SMS lifecycle specialist for established e-commerce brands, with over 4 years of hands-on experience. I build human-first email systems for brands across the US, UK, and Europe, and I hold specialized certifications in platform utilization, strategy, and deliverability.",
+    authorLink: "More about me",
+    relatedServices: "Related services",
+    otherArticles: "Other articles",
+    fromJournal: "From the journal",
   },
 
   /* ------------------------------------------------------- not found ---- */

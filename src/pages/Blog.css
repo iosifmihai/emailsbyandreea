@@ -227,6 +227,27 @@
   color: var(--muted-soft);
 }
 
+.post__byline {
+  margin-top: clamp(16px, 2vw, 22px);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.post__byline a {
+  color: var(--navy);
+  border-bottom: 1px solid var(--rule-mid);
+}
+.post__byline a:hover {
+  border-bottom-color: var(--navy);
+}
+
+.post__author {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(20px, 2.6vw, 30px);
+}
+.post__author .label {
+  margin-bottom: 14px;
+}
+
 .post__back {
   padding-bottom: clamp(40px, 5vw, 70px);
   border-top: 1px solid var(--rule);

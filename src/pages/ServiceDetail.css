@@ -154,6 +154,9 @@
 .svc__relcard:hover .svc__relgo {
   transform: translateX(5px);
 }
+.svc__relall {
+  margin-top: clamp(16px, 2vw, 28px);
+}
 
 @media (max-width: 980px) {
   .svc__relgrid {

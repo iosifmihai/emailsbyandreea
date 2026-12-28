@@ -1,11 +1,15 @@
 import { Link, useParams } from "react-router-dom";
 import { PortableText } from "@portabletext/react";
 import CtaBand from "../components/ui/CtaBand";
+import JournalLinks from "../components/ui/JournalLinks";
 import NotFound from "./NotFound";
+import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { relatedServicesFor } from "../lib/relatedServices";
 import { QUERIES, imageAlt, imageUrl, useSanity } from "../lib/sanity";
 import { Seo, businessRef, personRef } from "../lib/seo";
 import { site } from "../data/site";
+import "./ServiceDetail.css"; // the .svc__rel* cards
 import "./Blog.css";
 import { ui } from "../data/ui";
 
@@ -35,8 +39,14 @@ const components = {
   },
 };
 
+/* Keyed by slug, so following a link from one article to another starts fresh
+   instead of showing the previous article while the next one loads. */
 export default function BlogPost() {
   const { slug } = useParams();
+  return <Article key={slug} slug={slug} />;
+}
+
+function Article({ slug }) {
   const { data: post, status } = useSanity(QUERIES.postBySlug, { slug });
 
   if (status === "loading" || status === "off") {
@@ -111,6 +121,12 @@ export default function BlogPost() {
             </div>
             <h1 className="post__title">{post.title}</h1>
             {post.excerpt && <p className="post__lead">{post.excerpt}</p>}
+            <p className="post__byline">
+              {ui.blog.by}{" "}
+              <Link to="/about" rel="author">
+                {site.person}
+              </Link>
+            </p>
           </div>
         </header>
 
@@ -131,6 +147,17 @@ export default function BlogPost() {
             <PortableText value={post.body} components={components} />
           </div>
 
+          <aside className="post__author" aria-labelledby="author-h">
+            <h2 id="author-h" className="label">
+              <span>{ui.blog.authorLabel}</span>
+            </h2>
+            <p className="body-copy">{ui.blog.authorBio}</p>
+            <Link to="/about" className="arrow-link">
+              <span>{ui.blog.authorLink}</span>
+              <Arrow />
+            </Link>
+          </aside>
+
           <p className="post__back">
             <Link to="/blog" className="arrow-link">
               <span>{ui.blog.allArticles}</span>
@@ -139,6 +166,31 @@ export default function BlogPost() {
           </p>
         </div>
       </article>
+
+      <section className="section--tight svc__related band-sand" aria-labelledby="rel-h">
+        <div className="shell">
+          <Reveal>
+            <h2 id="rel-h" className="label label--tight svc__relh">
+              <span>{ui.blog.relatedServices}</span>
+            </h2>
+          </Reveal>
+          <ul className="svc__relgrid">
+            {relatedServicesFor(post).map((s, i) => (
+              <Reveal as="li" key={s.slug} delay={i * 70}>
+                <Link to={`/services/${s.slug}`} className="svc__relcard">
+                  <h3>{s.name}</h3>
+                  <p>{s.summary}</p>
+                  <span className="svc__relgo" aria-hidden="true">
+                    <Arrow size={14} />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <JournalLinks title={ui.blog.otherArticles} exclude={post.slug} />
 
       <CtaBand
         title="Data. Strategy. Results."

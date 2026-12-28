@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
 import Faq from "../components/ui/Faq";
 import CtaBand from "../components/ui/CtaBand";
+import JournalLinks from "../components/ui/JournalLinks";
 import NotFound from "./NotFound";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
@@ -208,6 +209,8 @@ export default function ServiceDetail() {
           </div>
         </section>
       )}
+
+      <JournalLinks title={ui.blog.fromJournal} />
 
       <CtaBand
         title={service.closing.title}
