@@ -319,7 +319,7 @@ export const reviewsPage = {
   eyebrow: "Reviews",
   heading: "Trusted by ambitious e-commerce brands.",
   intro:
-    "Every review below comes from a brand I have worked with directly. Nothing here is composed, incentivised or edited.",
+    "Every review below comes from a brand I have worked with directly.",
   closing: {
     heading: "Your brand could be the next one here.",
     copy: "Tell me where your email channel is now and what is getting in the way. I'll tell you honestly whether I can help.",

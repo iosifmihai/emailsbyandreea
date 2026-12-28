@@ -96,7 +96,7 @@ export const reviewsPage = {
   eyebrow: "Recenzii",
   heading: "Branduri de e-commerce ambițioase au încredere în mine.",
   intro:
-    "Fiecare recenzie de mai jos vine de la un brand cu care am lucrat direct. Nimic de aici nu este compus, recompensat sau modificat.",
+    "Fiecare recenzie de mai jos vine de la un brand cu care am lucrat direct.",
   closing: {
     heading: "Brandul tău ar putea fi următorul aici.",
     copy: "Spune-mi unde se află acum canalul tău de email și ce îl ține pe loc. Îți voi spune sincer dacă te pot ajuta.",
