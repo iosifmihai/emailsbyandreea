@@ -48,9 +48,9 @@ export const services = [
     pillar: "01",
     summary:
       "A full-spectrum diagnostic of deliverability, flows, segmentation and content that pinpoints exactly where revenue is leaking.",
-    metaTitle: "Email Marketing Performance Audit",
+    metaTitle: "Ecommerce Email Marketing Audit",
     metaDescription:
-      "A full-spectrum email performance audit for established e-commerce brands: deliverability, flows, segmentation and content analysed to find revenue leaks, with a prioritised 90-day roadmap.",
+      "Audit of your deliverability, flows, segmentation and content, ending in a prioritised 90-day roadmap to fix revenue leaks.",
     headline: "Full-Spectrum Performance Email Audit",
     intro:
       "Most brands lose revenue through hidden inefficiencies. This audit identifies those leaks and provides a clear strategic roadmap to stabilize and scale your performance.",
@@ -125,9 +125,9 @@ export const services = [
     pillar: "01",
     summary:
       "An executive-level roadmap that governs your retention ecosystem for the next 6–12 months, tied directly to your business KPIs.",
-    metaTitle: "Strategic Email Growth Roadmap",
+    metaTitle: "Email Marketing Strategy",
     metaDescription:
-      "A custom 6–12 month email strategy roadmap for e-commerce brands: segmentation, attribution and automation architecture aligned to your core business KPIs.",
+      "A 6 to 12 month email strategy for e-commerce brands covering segmentation, attribution and automation, tied to your business KPIs.",
     headline: "Strategic Email Growth Roadmap",
     intro:
       "Email remains the highest-yielding ROI channel in e-commerce, consistently outperforming paid media. Using a system-first methodology, I build you a custom roadmap that covers intelligent segmentation, precise attribution, and automation built to scale.",
@@ -177,9 +177,9 @@ export const services = [
     pillar: "01",
     summary:
       "The technical architecture for your ESP, configured for peak deliverability and data fidelity from the first send.",
-    metaTitle: "Professional Email Account Setup",
+    metaTitle: "Email Platform Setup & Migration",
     metaDescription:
-      "Strategic Email Service Provider setup and integration for e-commerce brands. Technical architecture configured for deliverability, data fidelity and revenue automation from day one.",
+      "Email platform setup or migration for online stores, with integration, deliverability configuration and clean data from the first send.",
     headline: "Email Marketing Account Setup",
     intro:
       "Secure a high-performing foundation for your e-commerce brand. I provide the strategic architecture for your Email Service Provider (ESP), eliminating technical risks and ensuring your system is configured for peak deliverability and data fidelity from day one.",
@@ -234,7 +234,7 @@ export const services = [
       "System-first flow architecture across the lifecycle: Welcome, Abandoned Cart, Post-Purchase and Winback, engineered to compound retention.",
     metaTitle: "Email & SMS Automation Setup",
     metaDescription:
-      "High-impact email and SMS automation architecture for e-commerce: Welcome, Abandoned Cart, Browse, Post-Purchase and Winback flows built to compound retention and protect deliverability.",
+      "New email and SMS flows for online stores: welcome, abandoned cart, browse, post-purchase and winback, built and tested.",
     headline: "High-Impact Email & SMS Automations",
     intro:
       "Automations are the backbone of a high-growth e-commerce brand, typically driving 30–60% of total email revenue. I design a system-first architecture that covers the essential lifecycle stages, from Welcome and Abandoned Cart to Post-Purchase and Winback, engineered specifically to compound retention and protect your deliverability.",
@@ -292,9 +292,9 @@ export const services = [
     pillar: "02",
     summary:
       "Re-engineering live sequences, timing, logic filters and high-intent copy, to lift Revenue Per Recipient and conversion rate.",
-    metaTitle: "Advanced Email Flow Optimization",
+    metaTitle: "Email Flow Optimization",
     metaDescription:
-      "Data-driven optimization of existing email flows: behavioural analysis, filter logic, timing and copy testing to increase Revenue Per Recipient and accelerate Customer Lifetime Value.",
+      "Optimize the email flows you already run: timing, filters and copy tested on live data, with revenue per recipient and conversion rate as key metrics.",
     headline: "Advanced Email Flow Optimization",
     intro:
       "A basic automation setup is just the starting point; strategic optimization is what separates surviving brands from those that scale. I systematically audit and re-engineer your existing flows to address performance bottlenecks, so you receive automated sequences with refined timing, filter logic, and copy, tested against live data.",
@@ -340,9 +340,9 @@ export const services = [
     pillar: "03",
     summary:
       "The editorial engine, calendar, segmentation, copy, testing and QA for 4–8 high-impact sends a month.",
-    metaTitle: "Strategic Newsletter Management",
+    metaTitle: "Email Campaign Management",
     metaDescription:
-      "End-to-end newsletter and campaign management for e-commerce brands: editorial calendar, segmentation, copywriting, A/B testing and deployment QA that build authority without list fatigue.",
+      "Newsletter and campaign management for e-commerce: calendar, segmentation, copywriting, A/B testing and pre-send QA.",
     headline: "Strategic Newsletter & Campaign Management",
     intro:
       "While automations run 24/7, high-impact campaigns are the pulse of your brand's revenue, typically driving 40–70% of total email income. I manage your entire editorial ecosystem, from segmentation and disciplined testing to full calendar execution, so every send is planned as a strategic touchpoint, with list fatigue in mind, and measured in a monthly report.",
@@ -419,9 +419,9 @@ export const services = [
     pillar: "03",
     summary:
       "Behavioural capture engineered past the 3–8% baseline toward 10–15%, wired straight into onboarding flows.",
-    metaTitle: "High-Conversion Pop-Up Setup",
+    metaTitle: "Email Signup Pop-Up Setup",
     metaDescription:
-      "On-site pop-up and flyout implementation for e-commerce: behavioural triggers, audience segmentation, multi-variant testing and clean data mapping into your onboarding flows.",
+      "Signup pop-ups and flyouts for online stores: triggers, targeting, testing and clean data mapping into your welcome flows.",
     headline: "High-Conversion Pop-Up Implementation",
     intro:
       "On established e-commerce sites, on-site pop-ups and flyouts typically convert ~3–8% view-to-submit, while best-in-class variants reach 10–15%+ depending on offer and timing. When paired with immediate onboarding flows, new-subscriber cohorts often drive meaningful first-purchase revenue within 60–90 days, improving list growth and payback.",
@@ -493,9 +493,9 @@ export const services = [
     pillar: "03",
     summary:
       "A compliant, revenue-positive SMS layer orchestrated with email, often ~10–20% of total lifecycle revenue.",
-    metaTitle: "Revenue-Positive SMS Marketing",
+    metaTitle: "SMS Marketing for Ecommerce",
     metaDescription:
-      "Compliant SMS lifecycle marketing for e-commerce: consent and keyword flows, automations, campaigns, deliverability safeguards and cross-channel attribution alongside email.",
+      "SMS marketing for online stores: consent, keyword flows, automations, campaigns and attribution alongside email.",
     headline: "Revenue-Positive SMS Marketing",
     intro:
       "SMS reaches customers with unmatched speed, messages are typically viewed within minutes, maintaining read rates far above email. In mature ecosystems, SMS often contributes ~10–20% of total lifecycle revenue. You receive a compliant SMS setup that works alongside your email retention campaigns.",
@@ -583,9 +583,9 @@ export const services = [
     pillar: "04",
     summary:
       "Decision-grade readouts on revenue, growth and account health, each cycle closing with a focused 90-day plan.",
-    metaTitle: "Decision-Grade Email Reporting",
+    metaTitle: "Email & SMS Marketing Reporting",
     metaDescription:
-      "Decision-grade email and SMS reporting: flow and campaign revenue attribution, database growth, deliverability health and a focused 90-day plan every cycle.",
+      "Email and SMS reporting: flow and campaign revenue, list growth, deliverability health and a focused 90-day plan each cycle.",
     headline: "Decision-Grade E-mail & SMS Reporting",
     intro:
       "Reporting is not just about looking backward; it is the blueprint for future profit. Every reporting cycle concludes with a focused 90-day plan designed to compound results and drive long-term growth. By monitoring technical account health alongside revenue KPIs, the infrastructure remains optimized to scale without compromising deliverability or list integrity.",

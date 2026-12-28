@@ -127,9 +127,9 @@ export const finalCta = {
 /* ========================================================== services === */
 
 export const servicesPage = {
-  metaTitle: "Email Marketing Services",
+  metaTitle: "Ecommerce Email & SMS Services",
   metaDescription:
-    "System-first email and SMS lifecycle services for established e-commerce brands: audit, strategy, account setup, automation, flow optimization, newsletters, pop-ups, SMS and reporting.",
+    "Email and SMS services for e-commerce: audit, strategy, setup, automation, flow optimization, newsletters, pop-ups, SMS and reporting.",
   heading: "Email Marketing Services",
   intro:
     "Email and SMS give you a direct line to customers who have chosen to hear from you. I architect system-first lifecycle programs that bring together intelligent audience segmentation, precise attribution, and automation, all designed around Customer Lifetime Value.",
@@ -222,9 +222,9 @@ export const commercialTerms = {
 /* ============================================================= about === */
 
 export const aboutPage = {
-  metaTitle: "About Me: Find out who am I",
+  metaTitle: "About Andreea Păcurar",
   metaDescription:
-    "Andreea Păcurar is an e-mail and SMS lifecycle specialist for established e-commerce brands, architecting retention systems that raise Customer Lifetime Value. Klaviyo certified.",
+    "Meet Andreea Păcurar, an email and SMS lifecycle specialist for e-commerce brands with over 4 years of experience and Klaviyo certifications.",
   eyebrow: "About",
   headline: "I am an email and SMS lifecycle specialist for established e-commerce brands.",
   intro:
@@ -308,9 +308,9 @@ export const aboutPage = {
 /* =========================================================== reviews === */
 
 export const reviewsPage = {
-  metaTitle: "My Reviews",
+  metaTitle: "Email Marketing Client Reviews",
   metaDescription:
-    "Verified client reviews for Emails by Andreea from e-commerce brands across the US, UK and EU on flow optimization, retention strategy and Customer Lifetime Value.",
+    "Client reviews of Andreea Păcurar's email marketing work, covering automation, flow optimization, strategy and reporting.",
   eyebrow: "Reviews",
   heading: "Trusted by ambitious e-commerce brands.",
   intro:
@@ -325,9 +325,9 @@ export const reviewsPage = {
 /* =========================================================== contact === */
 
 export const contactPage = {
-  metaTitle: "Contact Me",
+  metaTitle: "Contact Andreea Păcurar",
   metaDescription:
-    "Get in touch with Andreea Păcurar about email and SMS lifecycle marketing for your e-commerce brand. Tell me about your channel and I'll tell you where the opportunity is.",
+    "Contact Andreea Păcurar about email and SMS marketing for your online store. Share where your channel is now and what is in the way.",
   eyebrow: "Contact",
   heading: "Ready to Build a Primary Profit Driver?",
   intro: "Let's discuss how my expertise can transform your email channel.",

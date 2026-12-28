@@ -24,8 +24,8 @@ export default function Blog() {
   return (
     <>
       <Seo
-        title="Journal"
-        description="Notes on email and SMS lifecycle marketing for established e-commerce brands, deliverability, retention, automation and the numbers behind them."
+        title="Email Marketing Blog for Ecommerce"
+        description="Articles on email and SMS marketing for e-commerce brands: deliverability, retention, automation and the metrics behind them."
         path="/blog"
       />
 

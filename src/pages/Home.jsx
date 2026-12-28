@@ -34,8 +34,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Expert E-commerce Email Marketing"
-        description="High-performance email and SMS lifecycle systems for established e-commerce brands. Strategy, automation, deliverability and reporting that turn retention into predictable revenue."
+        title="Ecommerce Email & SMS Marketing"
+        description="Email and SMS lifecycle marketing for established e-commerce brands: strategy, automation, deliverability and reporting by Andreea Păcurar."
         path="/"
         jsonLd={[professionalService, websiteSchema]}
       />
