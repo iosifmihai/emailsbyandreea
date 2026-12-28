@@ -214,6 +214,7 @@ export const legalPages = [
 
   {
     slug: "terms-and-conditions",
+    showBusiness: true,
     title: "Terms and Conditions",
     metaTitle: "Terms and Conditions",
     metaDescription:

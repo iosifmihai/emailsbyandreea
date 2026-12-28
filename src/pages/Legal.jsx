@@ -2,7 +2,7 @@ import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
 import { legalBySlug } from "../data/legal";
-import { site } from "../data/site";
+import { business, site } from "../data/site";
 import { Seo } from "../lib/seo";
 import NotFound from "./NotFound";
 import "./Legal.css";
@@ -101,6 +101,12 @@ export default function Legal({ slug }) {
                 ))}
               </Reveal>
             ))}
+
+            {page.showBusiness && (
+              <p className="lgl__contact">
+                {business.label}: {business.name}, {business.taxId}
+              </p>
+            )}
 
             <p className="lgl__contact">
               Questions about this policy? Email{" "}

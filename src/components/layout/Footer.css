@@ -113,6 +113,11 @@
   color: var(--on-dark-faint);
   text-transform: uppercase;
 }
+.ftr__base-business {
+  flex-basis: 100%;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
 
 @media (max-width: 980px) {
   .ftr__top {

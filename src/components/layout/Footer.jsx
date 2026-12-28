@@ -1,7 +1,7 @@
 /* global __BUILD_YEAR__ */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { legalNav, site, social } from "../../data/site";
+import { business, legalNav, site, social } from "../../data/site";
 import { services } from "../../data/services";
 import NewsletterForm from "../ui/NewsletterForm";
 import { Arrow } from "../ui/Arrow";
@@ -110,6 +110,9 @@ export default function Footer() {
             © {year} {site.name}
           </p>
           <p className="ftr__base-role">{site.role}</p>
+          <p className="ftr__base-business">
+            {business.name}, {business.taxId}
+          </p>
         </div>
       </div>
     </footer>

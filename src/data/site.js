@@ -14,6 +14,16 @@ export const site = {
     "Your email marketing solution to success. Building profitable strategies that drive retention and boost Customer Lifetime Value.",
 };
 
+/**
+ * Registered business identity, shown in the footer, on the contact page and
+ * in the terms. The registered office is left out at the owner's request.
+ */
+export const business = {
+  label: "Business details",
+  name: "Pacurar Andreea Alexandra Persoana Fizica Autorizata",
+  taxId: "CUI 54451514",
+};
+
 export const social = [
   { label: "Instagram", href: "https://www.instagram.com/emailsby.andreea/" },
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61569190987440" },

@@ -3,7 +3,7 @@ import PageHero from "../components/layout/PageHero";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
 import { commercialTerms, contactPage } from "../data/content";
-import { mailto, site, social } from "../data/site";
+import { business, mailto, site, social } from "../data/site";
 import { Seo, professionalService } from "../lib/seo";
 import { submitForm } from "../lib/submitForm";
 import "./Contact.css";
@@ -192,6 +192,13 @@ export default function Contact() {
               {commercialTerms.contact.map((line, i) => (
                 <p key={i}>{line}</p>
               ))}
+            </Reveal>
+
+            <Reveal delay={300} className="ctc__block ctc__how">
+              <p className="label">{business.label}</p>
+              <p>
+                {business.name}, {business.taxId}
+              </p>
             </Reveal>
           </aside>
 
