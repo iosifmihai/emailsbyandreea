@@ -279,11 +279,11 @@ export const aboutPage = {
 export const reviewsPage = {
   metaTitle: "My Reviews",
   metaDescription:
-    "Client reviews for Emails by Andreea from e-commerce brands across the US, UK and EU on flow optimization, retention strategy and Customer Lifetime Value.",
+    "Verified client reviews for Emails by Andreea from e-commerce brands across the US, UK and EU on flow optimization, retention strategy and Customer Lifetime Value.",
   eyebrow: "Reviews",
   heading: "Trusted by ambitious e-commerce brands.",
   intro:
-    "Feedback from e-commerce brands I have worked with on email flows, automation and retention strategy.",
+    "Every review below comes from a brand I have worked with directly. Nothing here is composed, incentivised or edited.",
   closing: {
     heading: "Your brand could be the next one here.",
     copy: "Tell me where your email channel is now and what is getting in the way. I'll tell you honestly whether I can help.",
