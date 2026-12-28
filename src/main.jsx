@@ -2,6 +2,7 @@ import { StrictMode, Suspense, lazy } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { languageOf } from "./data/routeMap";
 import { applyBuiltCopy, loadCopy } from "./lib/copy";
 import { matchRoute } from "./routes";
 import "./styles/global.css";
@@ -19,13 +20,18 @@ const route = matchRoute(pathname);
  * Whether #root holds this address's own markup. The host answers any
  * address without a file, including an article published since the last build,
  * with the 404 file, so the canonical link says which page it really is.
+ * That one file is in English: a wrong address under /ro is rendered afresh,
+ * in Romanian, rather than hydrated over words that differ.
  */
 function hasOwnMarkup() {
   const canonical = document.head.querySelector('link[rel="canonical"][data-seo]');
   if (!container.firstElementChild || !canonical) return false;
   const trim = (path) => path.replace(/\/+$/, "");
   const builtFor = trim(new URL(canonical.href).pathname);
-  return builtFor === trim(pathname) || (builtFor === "/404" && route.path === "*");
+  return (
+    builtFor === trim(pathname) ||
+    (builtFor === "/404" && route.path === "*" && languageOf(pathname) === "en")
+  );
 }
 
 /* Without the editor the app is an only child, as it is in entry-server: an

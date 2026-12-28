@@ -19,7 +19,6 @@ export const site = {
  * in the terms. The registered office is left out at the owner's request.
  */
 export const business = {
-  label: "Business details",
   name: "Pacurar Andreea Alexandra Persoana Fizica Autorizata",
   taxId: "CUI 54451514",
 };

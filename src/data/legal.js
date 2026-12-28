@@ -271,5 +271,3 @@ export const legalPages = [
     ],
   },
 ];
-
-export const legalBySlug = Object.fromEntries(legalPages.map((p) => [p.slug, p]));

@@ -15,9 +15,8 @@
   font-size: 0.78rem;
   color: var(--muted-soft);
 }
-.blog__hint code {
-  font-family: var(--font-mono);
-  color: var(--navy);
+.blog__notice {
+  margin-bottom: clamp(24px, 3vw, 44px);
 }
 
 .blog__list {

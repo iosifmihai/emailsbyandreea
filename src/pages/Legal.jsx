@@ -1,14 +1,15 @@
+import { Link } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
-import { legalBySlug } from "../data/legal";
 import { business, site } from "../data/site";
+import { useI18n } from "../lib/i18n";
 import { Seo } from "../lib/seo";
 import NotFound from "./NotFound";
 import "./Legal.css";
-import { ui } from "../data/ui";
 
 function CookieTable({ group }) {
+  const { ui } = useI18n().copy;
   return (
     <div className="lgl__cookies">
       <h3 className="lgl__cookieh">{group.name}</h3>
@@ -49,7 +50,9 @@ function CookieTable({ group }) {
 }
 
 export default function Legal({ slug }) {
-  const page = legalBySlug[slug];
+  const { copy, path } = useI18n();
+  const { legal, ui } = copy;
+  const page = legal.find((p) => p.slug === slug);
   if (!page) return <NotFound />;
 
   return (
@@ -57,11 +60,11 @@ export default function Legal({ slug }) {
       <Seo
         title={page.metaTitle}
         description={page.metaDescription}
-        path={`/${page.slug}`}
+        path={path(`/${page.slug}`)}
       />
 
       <PageHero
-        eyebrow="Policies"
+        eyebrow={ui.legal.eyebrow}
         title={page.title}
         crumbs={[{ label: page.title }]}
         meta={page.updated && <p className="lgl__updated">{page.updated}</p>}
@@ -70,7 +73,7 @@ export default function Legal({ slug }) {
       <article className="section lgl">
         <div className="shell lgl__grid">
           {/* section index, the policies are long, so they get contents */}
-          <nav className="lgl__toc" aria-label="On this page">
+          <nav className="lgl__toc" aria-label={ui.legal.tocLabel}>
             <p className="label label--tight">{ui.legal.contents}</p>
             <ol>
               {page.sections.map((s, i) => (
@@ -82,6 +85,16 @@ export default function Legal({ slug }) {
           </nav>
 
           <div className="lgl__body">
+            {ui.legal.translationNote && (
+              <p className="lgl__translation">
+                {ui.legal.translationNote}{" "}
+                <Link to={`/${page.slug}`} hrefLang="en">
+                  {ui.legal.translationLink}
+                </Link>
+                .
+              </p>
+            )}
+
             {page.intro?.map((p) => (
               <Reveal key={p.slice(0, 26)}>
                 <p className="lgl__intro">{p}</p>
@@ -104,12 +117,12 @@ export default function Legal({ slug }) {
 
             {page.showBusiness && (
               <p className="lgl__contact">
-                {business.label}: {business.name}, {business.taxId}
+                {ui.global.businessDetails}: {business.name}, {business.taxId}
               </p>
             )}
 
             <p className="lgl__contact">
-              Questions about this policy? Email{" "}
+              {ui.legal.questionsNote}{" "}
               <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
           </div>
@@ -117,9 +130,9 @@ export default function Legal({ slug }) {
       </article>
 
       <CtaBand
-        title="Still want to talk about email?"
-        copy="The policies are the boring part. The interesting part is what your retention channel could be doing."
-        cta={{ label: "Contact Me", to: "/contact" }}
+        title={ui.legal.closingTitle}
+        copy={ui.legal.closingCopy}
+        cta={{ label: ui.legal.closingCta, to: "/contact" }}
         tone="paper"
       />
     </>

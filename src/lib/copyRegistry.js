@@ -39,9 +39,9 @@ const SKIP_PROPS = new Set([
   "portrait",
 ]);
 
-/* Only these roots are registered. `legalBySlug`, `serviceBySlug` and
-   `allTestimonials` are lookups over the very same objects, so walking them
-   too would list every policy and service twice under a second name. */
+/* Only these roots are registered. `serviceBySlug` and `allTestimonials` are
+   lookups over the very same objects, so walking them too would list every
+   service and review twice under a second name. */
 const ROOTS = {
   ui,
   site: siteData.site,

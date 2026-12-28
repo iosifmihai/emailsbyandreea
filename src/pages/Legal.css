@@ -43,6 +43,20 @@
   min-width: 0;
   max-width: 72ch;
 }
+.lgl__translation {
+  margin-bottom: clamp(20px, 2.6vw, 28px);
+  padding-left: 16px;
+  border-left: 1px solid var(--rule-mid);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lgl__translation a {
+  color: var(--navy);
+  border-bottom: 1px solid var(--rule-mid);
+}
+.lgl__translation a:hover {
+  border-bottom-color: var(--navy);
+}
 .lgl__intro {
   font-size: var(--fs-lead);
   line-height: 1.55;

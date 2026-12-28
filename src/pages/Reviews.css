@@ -39,6 +39,11 @@
 }
 
 /* ---- the archive ---- */
+.rvw__lang {
+  margin-bottom: clamp(20px, 2.6vw, 30px);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
 .rvw__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -4,6 +4,7 @@ import { Reveal } from "../components/ui/Reveal";
 import { miniAudit as page } from "../data/miniAudit";
 import { site } from "../data/site";
 import { gaEvent } from "../lib/googleTag";
+import { useI18n } from "../lib/i18n";
 import { track } from "../lib/metaPixel";
 import { Seo } from "../lib/seo";
 import "../components/ui/CtaBand.css";
@@ -35,6 +36,7 @@ function SignupAction({ onDark = false }) {
 }
 
 export default function MiniAudit() {
+  const { path } = useI18n();
   return (
     <div className="mna-dark">
       <Seo
@@ -174,7 +176,7 @@ export default function MiniAudit() {
                 </section>
               ))}
               <p className="mna__rulelink">
-                <a href="/privacy-policy">Politica de confidențialitate</a>
+                <a href={path("/privacy-policy")}>Politica de confidențialitate</a>
               </p>
             </div>
           </div>

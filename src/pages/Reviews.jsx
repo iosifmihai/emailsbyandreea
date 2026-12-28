@@ -1,16 +1,18 @@
 import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
-import { reviewsPage } from "../data/content";
 import { homeTestimonials, ratingSummary, reviewArchive } from "../data/testimonials";
+import { fill, formatDate, useI18n } from "../lib/i18n";
 import { useReviews } from "../lib/sanity";
 import { Seo, reviewSchema } from "../lib/seo";
 import "./Reviews.css";
 
-function Stars({ count }) {
+function Stars({ count, outOf }) {
   return (
     <span className="rvw__stars">
-      <span className="visually-hidden">{count} out of 5 stars</span>
+      <span className="visually-hidden">
+        {count} {outOf}
+      </span>
       {Array.from({ length: count }, (_, i) => (
         <svg key={i} width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
           <path
@@ -31,6 +33,11 @@ const fallbackEntries = [
 ];
 
 export default function Reviews() {
+  const { lang, copy, path } = useI18n();
+  const { reviewsPage, ui } = copy;
+  const { starsOutOf } = ui.home;
+  // Quoted verbatim, so on the Romanian page the reviews stay in English.
+  const quoteLang = lang === "en" ? undefined : "en";
   const entries = useReviews(fallbackEntries);
   const summary = { ...ratingSummary, count: entries.length || ratingSummary.count };
 
@@ -39,7 +46,7 @@ export default function Reviews() {
       <Seo
         title={reviewsPage.metaTitle}
         description={reviewsPage.metaDescription}
-        path="/reviews"
+        path={path("/reviews")}
         jsonLd={reviewSchema(entries.filter((e) => e.date), summary)}
       />
 
@@ -47,7 +54,7 @@ export default function Reviews() {
         eyebrow={reviewsPage.eyebrow}
         title={reviewsPage.heading}
         lead={reviewsPage.intro}
-        crumbs={[{ label: "Reviews" }]}
+        crumbs={[{ label: ui.reviews.crumb }]}
         meta={
           <div className="rvw__summary">
             <p className="rvw__score">
@@ -55,34 +62,34 @@ export default function Reviews() {
               <span className="rvw__scoreof">/ {summary.best}</span>
             </p>
             <div className="rvw__summeta">
-              <Stars count={5} />
-              <p>
-                Rated {summary.value} out of {summary.best} across{" "}
-                {summary.count} published reviews.
-              </p>
+              <Stars count={5} outOf={starsOutOf} />
+              <p>{fill(ui.reviews.summary, summary)}</p>
             </div>
           </div>
         }
       />
 
-      <section className="section rvw" aria-label="Client reviews">
+      <section className="section rvw" aria-label={ui.reviews.listLabel}>
         <div className="shell">
+          {ui.reviews.originalLanguage && (
+            <p className="rvw__lang">{ui.reviews.originalLanguage}</p>
+          )}
           <ol className="rvw__list">
             {entries.map((e, i) => (
               <Reveal as="li" key={e.id} className="rvw__item" delay={(i % 3) * 70}>
                 <figure>
                   <div className="rvw__head">
-                    <Stars count={e.rating} />
+                    <Stars count={e.rating} outOf={starsOutOf} />
                   </div>
-                  <blockquote className="rvw__quote">
+                  <blockquote className="rvw__quote" lang={quoteLang}>
                     <p>{e.quote}</p>
                   </blockquote>
                   <figcaption className="rvw__cite">
                     <span className="rvw__name">{e.name}</span>
-                    <span className="rvw__meta">{e.meta}</span>
+                    <span className="rvw__meta" lang={quoteLang}>{e.meta}</span>
                     {e.sub && (
                       <time className="rvw__date" dateTime={e.date}>
-                        {e.sub}
+                        {lang === "en" ? e.sub : formatDate(e.date, lang)}
                       </time>
                     )}
                   </figcaption>
@@ -92,11 +99,7 @@ export default function Reviews() {
           </ol>
 
           <Reveal className="rvw__note">
-            <p>
-              {entries.length} published reviews from brands across the US, UK and EU. Nothing on
-              this page is composed or incentivised, each one was given by a client
-              Andreea worked with directly.
-            </p>
+            <p>{fill(ui.reviews.note, { count: entries.length })}</p>
           </Reveal>
         </div>
       </section>

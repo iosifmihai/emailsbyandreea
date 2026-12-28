@@ -10,6 +10,7 @@
 import { useLocation } from "react-router-dom";
 import * as content from "../data/content";
 import { metrics } from "../data/credentials";
+import { legalPages } from "../data/legal";
 import { ro } from "../data/ro";
 import { languageOf, localizedPath } from "../data/routeMap";
 import { pillars, services } from "../data/services";
@@ -26,6 +27,10 @@ const COPY = {
     pillars,
     servicesPage: content.servicesPage,
     commercialTerms: content.commercialTerms,
+    aboutPage: content.aboutPage,
+    reviewsPage: content.reviewsPage,
+    contactPage: content.contactPage,
+    legal: legalPages,
     metrics,
     hero: content.hero,
     meetMe: content.meetMe,
@@ -47,3 +52,19 @@ export function useI18n() {
   const lang = languageOf(pathname);
   return { lang, copy: COPY[lang], path: (to) => localizedPath(to, lang) };
 }
+
+/** Puts values into a sentence: fill("Rated {value}", { value: 5 }). */
+export const fill = (text, values) =>
+  text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
+const DATE_LOCALE = { en: "en-GB", ro: "ro-RO" };
+
+export const formatDate = (iso, lang) =>
+  iso
+    ? new Date(iso).toLocaleDateString(DATE_LOCALE[lang], {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC", // the same day at build time and in every browser
+      })
+    : null;

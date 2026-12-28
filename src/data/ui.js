@@ -19,6 +19,7 @@ export const ui = {
     questions: "Questions",
     breadcrumb: "Breadcrumb",
     language: "Language",
+    businessDetails: "Business details",
   },
 
   /* --------------------------------------------------------- header ----- */
@@ -150,10 +151,69 @@ export const ui = {
     howLabel: "How I work",
     credentialsLabel: "Credentials",
     credentialsHeading: "Verified expertise",
+    crumb: "About Me",
+    storyLines: ["From junior", "to expert."],
+    certificateAlt: "{name} awarded to Andreea Păcurar",
+    platformsLabel: "Certified and fluent across",
+  },
+
+  /* -------------------------------------------------------- reviews ----- */
+  /* Words in {braces}, here and below, are filled in by the page. */
+  reviews: {
+    crumb: "Reviews",
+    listLabel: "Client reviews",
+    summary: "Rated {value} out of {best} across {count} published reviews.",
+    note: "{count} published reviews from brands across the US, UK and EU. Nothing on this page is composed or incentivised, each one was given by a client Andreea worked with directly.",
+  },
+
+  /* -------------------------------------------------------- contact ----- */
+  contact: {
+    crumb: "Contact Me",
+    directLabel: "Direct",
+    elsewhereLabel: "Elsewhere",
+    howLabel: "How this works",
+    how: "Your message goes straight to {email}. Andreea replies to the address you give, usually with a question or two about where your email channel is now.",
+    aboutLegend: "About you",
+    interestsLegend: "What you're interested in",
+    messageLegend: "Your message",
+    name: "Contact name",
+    email: "Your company's email",
+    company: "Company",
+    website: "Your company's website",
+    phone: "Contact phone / WhatsApp",
+    message: "Where is your email channel now, and what's getting in the way?",
+    consent:
+      "I'm happy for Andreea to use these details to reply to my enquiry, as described in the",
+    consentPolicy: "Privacy Policy",
+    nameMissing: "Please tell me your name.",
+    emailMissing: "Please add an email address so I can reply.",
+    emailInvalid: "That doesn't look like a valid email address.",
+    messageMissing: "Please add a short message.",
+    consentMissing: "Please confirm you're happy for me to reply.",
+    submit: "Send enquiry",
+    sending: "Sending…",
+    sent: "Sent, thank you. Your enquiry is in Andreea's inbox and she'll reply to the address you gave.",
+    drafted:
+      "Your mail app should have opened with everything filled in, press send and it's on its way.",
+    failed: "The message couldn't be sent just now.",
+    leaveEmpty: "Leave this field empty",
+    draftSubject: "Enquiry from",
+    draftName: "Name",
+    draftCompany: "Company",
+    draftWebsite: "Website",
+    draftEmail: "Email",
+    draftPhone: "Phone / WhatsApp",
+    draftInterests: "Services of interest",
   },
 
   /* ---------------------------------------------------------- legal ----- */
   legal: {
+    eyebrow: "Policies",
+    tocLabel: "On this page",
+    closingTitle: "Still want to talk about email?",
+    closingCopy:
+      "The policies are the boring part. The interesting part is what your retention channel could be doing.",
+    closingCta: "Contact Me",
     contents: "Contents",
     colName: "Name",
     colPurpose: "Purpose",
@@ -165,6 +225,17 @@ export const ui = {
 
   /* --------------------------------------------------------- journal ---- */
   blog: {
+    metaTitle: "Email Marketing Blog for Ecommerce",
+    metaDescription:
+      "Articles on email and SMS marketing for e-commerce brands: deliverability, retention, automation and the metrics behind them.",
+    eyebrow: "Journal",
+    heading: "Notes from inside the inbox.",
+    lead: "Working notes on retention, deliverability and the systems that make email a predictable revenue line.",
+    closingTitle: "Rather talk than read?",
+    closingCopy: "Tell me where your email channel is now and what's getting in the way.",
+    closingCta: "Contact Me",
+    off: "The journal isn't connected to the content platform yet. Once the CMS project id is set, articles published there appear here automatically.",
+    offHint: "Set VITE_SANITY_PROJECT_ID in .env and redeploy.",
     allArticles: "All articles",
     loading: "Loading articles…",
     failed: "The articles couldn't be loaded just now. Please try again shortly.",
@@ -183,6 +254,8 @@ export const ui = {
 
   /* ------------------------------------------------------- not found ---- */
   notFound: {
+    metaTitle: "Page not found",
+    metaDescription: "That page doesn't exist. Head back to the homepage or pick a service.",
     label: "Undeliverable",
     heading: "This one bounced.",
     copy: "The page you were after doesn't exist. Here's the rest of the site.",

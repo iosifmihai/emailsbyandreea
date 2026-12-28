@@ -2,8 +2,8 @@ import { useId, useState } from "react";
 import PageHero from "../components/layout/PageHero";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
-import { commercialTerms, contactPage } from "../data/content";
 import { business, mailto, site, social } from "../data/site";
+import { fill, useI18n } from "../lib/i18n";
 import { Seo, businessSchema } from "../lib/seo";
 import { submitForm } from "../lib/submitForm";
 import "./Contact.css";
@@ -22,12 +22,16 @@ const EMPTY = {
 
 export default function Contact() {
   const uid = useId();
+  const { copy, path } = useI18n();
+  const { commercialTerms, contactPage, ui } = copy;
+  const t = ui.contact;
   const [values, setValues] = useState(EMPTY);
+  // Positions in contactPage.interests, so choices follow a language switch.
   const [interests, setInterests] = useState([]);
+  // field -> name of its message in `t`, for the same reason
   const [errors, setErrors] = useState({});
   // idle | sending | sent | drafted | error
   const [state, setState] = useState("idle");
-  const [sendError, setSendError] = useState("");
   const [botField, setBotField] = useState("");
 
   const set = (k) => (e) => {
@@ -36,19 +40,18 @@ export default function Contact() {
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
   };
 
-  const toggleInterest = (label) =>
+  const toggleInterest = (index) =>
     setInterests((list) =>
-      list.includes(label) ? list.filter((l) => l !== label) : [...list, label],
+      list.includes(index) ? list.filter((i) => i !== index) : [...list, index],
     );
 
   const validate = () => {
     const e = {};
-    if (!values.name.trim()) e.name = "Please tell me your name.";
-    if (!values.email.trim()) e.email = "Please add an email address so I can reply.";
-    else if (!EMAIL_RE.test(values.email.trim()))
-      e.email = "That doesn't look like a valid email address.";
-    if (!values.message.trim()) e.message = "Please add a short message.";
-    if (!values.consent) e.consent = "Please confirm you're happy for me to reply.";
+    if (!values.name.trim()) e.name = "nameMissing";
+    if (!values.email.trim()) e.email = "emailMissing";
+    else if (!EMAIL_RE.test(values.email.trim())) e.email = "emailInvalid";
+    if (!values.message.trim()) e.message = "messageMissing";
+    if (!values.consent) e.consent = "consentMissing";
     return e;
   };
 
@@ -63,21 +66,21 @@ export default function Contact() {
     }
 
     setState("sending");
-    setSendError("");
 
+    const chosen = interests.map((i) => contactPage.interests[i]);
     const lines = [
-      `Name: ${values.name.trim()}`,
-      values.company.trim() && `Company: ${values.company.trim()}`,
-      values.website.trim() && `Website: ${values.website.trim()}`,
-      `Email: ${values.email.trim()}`,
-      values.phone.trim() && `Phone / WhatsApp: ${values.phone.trim()}`,
-      interests.length && `Services of interest: ${interests.join(", ")}`,
+      `${t.draftName}: ${values.name.trim()}`,
+      values.company.trim() && `${t.draftCompany}: ${values.company.trim()}`,
+      values.website.trim() && `${t.draftWebsite}: ${values.website.trim()}`,
+      `${t.draftEmail}: ${values.email.trim()}`,
+      values.phone.trim() && `${t.draftPhone}: ${values.phone.trim()}`,
+      chosen.length && `${t.draftInterests}: ${chosen.join(", ")}`,
       "",
       values.message.trim(),
     ].filter(Boolean);
 
     const draft = mailto({
-      subject: `Enquiry from ${values.name.trim()}${
+      subject: `${t.draftSubject} ${values.name.trim()}${
         values.company.trim() ? `, ${values.company.trim()}` : ""
       }`,
       body: lines.join("\n"),
@@ -91,7 +94,7 @@ export default function Contact() {
         company: values.company.trim(),
         website: values.website.trim(),
         phone: values.phone.trim(),
-        interests,
+        interests: chosen,
         message: values.message.trim(),
         botField,
       },
@@ -99,7 +102,6 @@ export default function Contact() {
     );
 
     if (!result.ok) {
-      setSendError(result.error);
       setState("error");
       return;
     }
@@ -130,7 +132,7 @@ export default function Contact() {
       />
       {errors[key] && (
         <p className="cf__err" id={`${uid}-${key}-err`}>
-          {errors[key]}
+          {t[errors[key]]}
         </p>
       )}
     </div>
@@ -141,7 +143,7 @@ export default function Contact() {
       <Seo
         title={contactPage.metaTitle}
         description={contactPage.metaDescription}
-        path="/contact"
+        path={path("/contact")}
         jsonLd={businessSchema}
       />
 
@@ -149,7 +151,7 @@ export default function Contact() {
         eyebrow={contactPage.eyebrow}
         title={contactPage.heading}
         lead={contactPage.intro}
-        crumbs={[{ label: "Contact Me" }]}
+        crumbs={[{ label: t.crumb }]}
       />
 
       <section className="section ctc">
@@ -157,7 +159,7 @@ export default function Contact() {
           {/* ---- aside ---- */}
           <aside className="ctc__aside">
             <Reveal>
-              <p className="label">Direct</p>
+              <p className="label">{t.directLabel}</p>
               <a className="ctc__mail" href={`mailto:${site.email}`}>
                 {site.email}
                 <Arrow size={13} />
@@ -165,7 +167,7 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={90} className="ctc__block">
-              <p className="label">Elsewhere</p>
+              <p className="label">{t.elsewhereLabel}</p>
               <ul className="ctc__social">
                 {social.map((s) => (
                   <li key={s.label}>
@@ -179,12 +181,8 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={160} className="ctc__block ctc__how">
-              <p className="label">How this works</p>
-              <p>
-                Your message goes straight to {site.email}. Andreea replies to the
-                address you give, usually with a question or two about where your
-                email channel is now.
-              </p>
+              <p className="label">{t.howLabel}</p>
+              <p>{fill(t.how, { email: site.email })}</p>
             </Reveal>
 
             <Reveal delay={230} className="ctc__block ctc__how">
@@ -195,7 +193,7 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={300} className="ctc__block ctc__how">
-              <p className="label">{business.label}</p>
+              <p className="label">{ui.global.businessDetails}</p>
               <p>
                 {business.name}, {business.taxId}
               </p>
@@ -206,15 +204,14 @@ export default function Contact() {
           <div className="ctc__formwrap">
             <form className="cf" onSubmit={onSubmit} noValidate>
               <fieldset className="cf__set">
-                <legend className="cf__legend">About you
-                </legend>
+                <legend className="cf__legend">{t.aboutLegend}</legend>
                 <div className="cf__row">
-                  {field("name", "Contact name", {
+                  {field("name", t.name, {
                     required: true,
                     autoComplete: "name",
                     type: "text",
                   })}
-                  {field("email", "Your company's email", {
+                  {field("email", t.email, {
                     required: true,
                     autoComplete: "email",
                     type: "email",
@@ -222,18 +219,18 @@ export default function Contact() {
                   })}
                 </div>
                 <div className="cf__row">
-                  {field("company", "Company", {
+                  {field("company", t.company, {
                     autoComplete: "organization",
                     type: "text",
                   })}
-                  {field("website", "Your company's website", {
+                  {field("website", t.website, {
                     autoComplete: "url",
                     type: "url",
                     placeholder: "https://",
                   })}
                 </div>
                 <div className="cf__row cf__row--single">
-                  {field("phone", "Contact phone / WhatsApp", {
+                  {field("phone", t.phone, {
                     autoComplete: "tel",
                     type: "tel",
                     inputMode: "tel",
@@ -242,12 +239,11 @@ export default function Contact() {
               </fieldset>
 
               <fieldset className="cf__set">
-                <legend className="cf__legend">What you're interested in
-                </legend>
+                <legend className="cf__legend">{t.interestsLegend}</legend>
                 <ul className="cf__interests">
-                  {contactPage.interests.map((label) => {
-                    const id = `${uid}-int-${label.replace(/\W+/g, "-")}`;
-                    const checked = interests.includes(label);
+                  {contactPage.interests.map((label, i) => {
+                    const id = `${uid}-int-${i}`;
+                    const checked = interests.includes(i);
                     return (
                       <li key={label}>
                         <input
@@ -255,7 +251,7 @@ export default function Contact() {
                           id={id}
                           className="cf__chk visually-hidden"
                           checked={checked}
-                          onChange={() => toggleInterest(label)}
+                          onChange={() => toggleInterest(i)}
                         />
                         <label htmlFor={id} className="cf__chip">
                           <span className="cf__chipbox" aria-hidden="true" />
@@ -268,11 +264,10 @@ export default function Contact() {
               </fieldset>
 
               <fieldset className="cf__set">
-                <legend className="cf__legend">Your message
-                </legend>
+                <legend className="cf__legend">{t.messageLegend}</legend>
                 <div className="cf__field">
                   <label htmlFor={`${uid}-message`} className="cf__label">
-                    Where is your email channel now, and what's getting in the way?
+                    {t.message}
                     <span aria-hidden="true"> *</span>
                   </label>
                   <textarea
@@ -287,14 +282,14 @@ export default function Contact() {
                   />
                   {errors.message && (
                     <p className="cf__err" id={`${uid}-message-err`}>
-                      {errors.message}
+                      {t[errors.message]}
                     </p>
                   )}
                 </div>
 
                 {/* Honeypot: hidden from people, catnip for bots. */}
                 <div className="cf__bot" aria-hidden="true">
-                  <label htmlFor={`${uid}-hp`}>Leave this field empty</label>
+                  <label htmlFor={`${uid}-hp`}>{t.leaveEmpty}</label>
                   <input
                     id={`${uid}-hp`}
                     type="text"
@@ -318,14 +313,13 @@ export default function Contact() {
                   <label htmlFor={`${uid}-consent`} className="cf__chip cf__chip--consent">
                     <span className="cf__chipbox" aria-hidden="true" />
                     <span>
-                      I'm happy for Andreea to use these details to reply to my
-                      enquiry, as described in the{" "}
-                      <a href="/privacy-policy">Privacy Policy</a>.
+                      {t.consent}{" "}
+                      <a href={path("/privacy-policy")}>{t.consentPolicy}</a>.
                     </span>
                   </label>
                   {errors.consent && (
                     <p className="cf__err" id={`${uid}-consent-err`}>
-                      {errors.consent}
+                      {t[errors.consent]}
                     </p>
                   )}
                 </div>
@@ -333,18 +327,16 @@ export default function Contact() {
 
               <div className="cf__foot">
                 <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
-                  <span>{state === "sending" ? "Sending…" : "Send enquiry"}</span>
+                  <span>{state === "sending" ? t.sending : t.submit}</span>
                   <Arrow className="btn__arrow" />
                 </button>
                 <p
                   className={`cf__status${state === "error" ? " cf__status--error" : ""}`}
                   role="status"
                 >
-                  {state === "sent" &&
-                    "Sent, thank you. Your enquiry is in Andreea's inbox and she'll reply to the address you gave."}
-                  {state === "drafted" &&
-                    "Your mail app should have opened with everything filled in, press send and it's on its way."}
-                  {state === "error" && sendError}
+                  {state === "sent" && t.sent}
+                  {state === "drafted" && t.drafted}
+                  {state === "error" && t.failed}
                 </p>
               </div>
             </form>

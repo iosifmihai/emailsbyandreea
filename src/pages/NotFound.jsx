@@ -1,17 +1,19 @@
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/ui/Arrow";
-import { services } from "../data/services";
+import { useI18n } from "../lib/i18n";
 import { Seo } from "../lib/seo";
 import "./NotFound.css";
-import { ui } from "../data/ui";
 
 export default function NotFound() {
+  const { lang, copy, path } = useI18n();
+  const { services, ui } = copy;
+
   return (
     <>
       <Seo
-        title="Page not found"
-        description="That page doesn't exist. Head back to the homepage or pick a service."
-        path="/404"
+        title={ui.notFound.metaTitle}
+        description={ui.notFound.metaDescription}
+        path={lang === "ro" ? "/ro/404" : "/404"}
         noindex
       />
 
@@ -26,11 +28,11 @@ export default function NotFound() {
           </p>
 
           <div className="btn-row nf__actions">
-            <Link to="/" className="btn btn--solid">
+            <Link to={path("/")} className="btn btn--solid">
               <span>{ui.notFound.back}</span>
               <Arrow className="btn__arrow" />
             </Link>
-            <Link to="/contact" className="arrow-link">
+            <Link to={path("/contact")} className="arrow-link">
               <span>{ui.global.contactMe}</span>
               <Arrow />
             </Link>
@@ -41,7 +43,7 @@ export default function NotFound() {
             <ul>
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`}>
+                  <Link to={path(`/services/${s.slug}`)}>
                     {s.name}
                   </Link>
                 </li>

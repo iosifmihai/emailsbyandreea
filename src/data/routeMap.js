@@ -40,14 +40,14 @@ export const routeMap = [
   },
   { en: "/services/sms-marketing", ro: "/ro/servicii/sms-marketing", published: true },
   { en: "/services/reporting", ro: "/ro/servicii/raportare-email-marketing", published: true },
-  { en: "/about", ro: "/ro/despre", published: false },
-  { en: "/blog", ro: "/ro/jurnal", published: false },
-  { en: "/reviews", ro: "/ro/recenzii", published: false },
-  { en: "/contact", ro: "/ro/contact", published: false },
-  { en: "/privacy-policy", ro: "/ro/politica-de-confidentialitate", published: false },
-  { en: "/cookie-policy", ro: "/ro/politica-de-cookie-uri", published: false },
-  { en: "/disclaimer", ro: "/ro/limitarea-raspunderii", published: false },
-  { en: "/terms-and-conditions", ro: "/ro/termeni-si-conditii", published: false },
+  { en: "/about", ro: "/ro/despre", published: true },
+  { en: "/blog", ro: "/ro/jurnal", published: true },
+  { en: "/reviews", ro: "/ro/recenzii", published: true },
+  { en: "/contact", ro: "/ro/contact", published: true },
+  { en: "/privacy-policy", ro: "/ro/politica-de-confidentialitate", published: true },
+  { en: "/cookie-policy", ro: "/ro/politica-de-cookie-uri", published: true },
+  { en: "/disclaimer", ro: "/ro/limitarea-raspunderii", published: true },
+  { en: "/terms-and-conditions", ro: "/ro/termeni-si-conditii", published: true },
 
   // Written in Romanian only, at an address that predates /ro.
   { en: null, ro: "/mini-audit-black-friday", published: true },
@@ -59,11 +59,12 @@ export const publishedPairs = routeMap.filter((r) => r.published && r.en && r.ro
 const normalize = (path) => path.replace(/\/+$/, "").toLowerCase() || "/";
 
 /**
- * The language a page is written in. Only a published Romanian address counts:
- * anything else under /ro is a 404, and the 404 page is English.
+ * The language a page is written in. Everything under /ro is Romanian,
+ * including the 404 page a wrong address there leads to.
  */
 export function languageOf(path) {
   const here = normalize(path);
+  if (here === "/ro" || here.startsWith("/ro/")) return "ro";
   return routeMap.some((r) => r.published && r.ro === here) ? "ro" : "en";
 }
 

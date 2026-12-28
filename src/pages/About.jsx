@@ -2,13 +2,14 @@ import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal, SplitLines } from "../components/ui/Reveal";
 import { useReveal } from "../hooks/useReveal";
-import { aboutPage } from "../data/content";
 import { certificates, platforms } from "../data/credentials";
+import { fill, useI18n } from "../lib/i18n";
 import { Seo, personSchema } from "../lib/seo";
 import "./About.css";
-import { ui } from "../data/ui";
 
 export default function About() {
+  const { copy, path } = useI18n();
+  const { aboutPage, ui } = copy;
   const imgRef = useReveal({ threshold: 0.2 });
 
   return (
@@ -16,16 +17,16 @@ export default function About() {
       <Seo
         title={aboutPage.metaTitle}
         description={aboutPage.metaDescription}
-        path="/about"
+        path={path("/about")}
         type="profile"
-        jsonLd={personSchema()}
+        jsonLd={personSchema(copy.site.role)}
       />
 
       <PageHero
         eyebrow={aboutPage.eyebrow}
         title={aboutPage.headline}
         lead={aboutPage.intro}
-        crumbs={[{ label: "About Me" }]}
+        crumbs={[{ label: ui.about.crumb }]}
       />
 
       {/* portrait + the second half of the opening statement */}
@@ -73,7 +74,7 @@ export default function About() {
               as="h2"
               id="story-h"
               className="abt__h2"
-              lines={["From junior", "to expert."]}
+              lines={ui.about.storyLines}
             />
             <div className="abt__storycopy">
               {aboutPage.story.paragraphs.map((p, i) => (
@@ -98,7 +99,7 @@ export default function About() {
             <div className="sec-head__body">
               <Reveal>
                 <h2 id="exp-h" className="abt__h2">
-                  Proven expertise in global e-commerce
+                  {aboutPage.expertise.label}
                 </h2>
               </Reveal>
               <Reveal delay={90}>
@@ -141,7 +142,7 @@ export default function About() {
               <Reveal as="li" key={c.name} className="abt__cert" delay={i * 80}>
                 <img
                   src={c.image}
-                  alt={`${c.name} awarded to Andreea Păcurar`}
+                  alt={fill(ui.about.certificateAlt, { name: c.name })}
                   width="300"
                   height="232"
                   loading="lazy"
@@ -152,7 +153,7 @@ export default function About() {
           </ul>
 
           <Reveal className="abt__platforms">
-            <p className="label">Certified and fluent across</p>
+            <p className="label">{ui.about.platformsLabel}</p>
             <ul className="abt__platlist">
               {platforms.map((p) => (
                 <li key={p.name}>{p.name}</li>

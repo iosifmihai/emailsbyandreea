@@ -311,11 +311,12 @@ export function reviewSchema(reviews, summary) {
   };
 }
 
-export function personSchema() {
+/** `role` is the job title in the language of the page. */
+export function personSchema(role) {
   return {
     "@context": "https://schema.org",
     ...personNode,
-    jobTitle: site.role,
+    jobTitle: role,
     email: site.email,
     worksFor: businessRef,
     knowsAbout: [

@@ -5,8 +5,8 @@
  * Same shapes as services.js and content.js, with the English slugs: routeMap.js
  * holds the Romanian addresses. Every fact mirrors the English copy.
  *
- * “Free audit” stays in English because that is what the contact form shows.
- * Translate it here once the Romanian contact page is published.
+ * „Audit gratuit” names an option of the contact form (roPages.js): keep the
+ * two the same.
  */
 
 export const pillars = [
@@ -116,12 +116,16 @@ export const commercialTerms = {
     },
     {
       title: "Audit mai simplu: gratuit",
-      copy: "Nu ești încă în punctul în care ai nevoie de auditul avansat? Poți aplica pentru unul mai simplu, gratuit. Alege „Free audit” în formularul de contact și povestește-mi despre contul tău de email.",
+      copy: "Nu ești încă în punctul în care ai nevoie de auditul avansat? Poți aplica pentru unul mai simplu, gratuit. Alege „Audit gratuit” în formularul de contact și povestește-mi despre contul tău de email.",
     },
     {
       title: "Colaborare: de la 1 lună",
       copy: "Dacă mergem mai departe cu o colaborare continuă, durata minimă este de 1 lună.",
     },
+  ],
+  contact: [
+    "Auditul avansat costă 200 €. Pentru cel mai simplu, gratuit, alege „Audit gratuit” în formular.",
+    "Pentru o colaborare continuă, durata minimă este de 1 lună.",
   ],
 };
 
@@ -159,7 +163,7 @@ export const services = [
     faqs: [
       {
         q: "Cât costă auditul?",
-        a: "Auditul avansat descris pe această pagină costă 200 €. Dacă vrei să începi cu ceva mai simplu, poți aplica pentru un audit gratuit: alege „Free audit” în formularul de contact.",
+        a: "Auditul avansat descris pe această pagină costă 200 €. Dacă vrei să începi cu ceva mai simplu, poți aplica pentru un audit gratuit: alege „Audit gratuit” în formularul de contact.",
       },
       {
         q: "Ce este un audit de email marketing?",

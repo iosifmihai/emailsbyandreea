@@ -1,8 +1,11 @@
+import { legal } from "./roLegal.js";
+import { aboutPage, contactPage, reviewsPage } from "./roPages.js";
 import { commercialTerms, pillars, services, servicesPage } from "./roServices.js";
 
 /**
  * The Romanian words: the homepage and the layout around every Romanian page.
- * The service pages are in roServices.js and join the rest here.
+ * The service pages (roServices.js), About, Reviews and Contact (roPages.js)
+ * and the policies (roLegal.js) join the rest here.
  *
  * Same names and shapes as the English modules, so a component reads either
  * without knowing which. Every fact mirrors the English copy: change a claim
@@ -38,10 +41,12 @@ export const ro = {
       allServices: "Toate serviciile",
       emailServices: "Servicii de email",
       home: "Acasă",
+      contactMe: "Contactează-mă",
       sendEmail: "Trimite-mi un email",
       questions: "Întrebări",
       breadcrumb: "Fir de navigare",
       language: "Limba",
+      businessDetails: "Datele firmei",
     },
 
     header: {
@@ -162,10 +167,112 @@ export const ro = {
       indexFaqTitle: "Email marketing, întrebări și răspunsuri",
     },
 
+    about: {
+      howLabel: "Cum lucrez",
+      credentialsLabel: "Certificări",
+      credentialsHeading: "Expertiză verificată",
+      crumb: "Despre mine",
+      storyLines: ["De la junior", "la expert."],
+      certificateAlt: "{name}, certificat acordat Andreei Păcurar",
+      platformsLabel: "Certificări și experiență cu",
+    },
+
+    reviews: {
+      crumb: "Recenzii",
+      listLabel: "Recenziile clienților",
+      summary: "Nota {value} din {best}. Recenzii publicate: {count}.",
+      note: "Recenzii publicate: {count}, de la branduri din SUA, Marea Britanie și UE. Nimic de pe această pagină nu este compus sau recompensat: fiecare recenzie vine de la un client cu care Andreea a lucrat direct.",
+      // Romanian only: the quotes are never translated.
+      originalLanguage: "Recenziile sunt păstrate în limba originală, engleza.",
+    },
+
+    contact: {
+      crumb: "Contact",
+      directLabel: "Direct",
+      elsewhereLabel: "Mă găsești și pe",
+      howLabel: "Cum funcționează",
+      how: "Mesajul tău ajunge direct la {email}. Andreea îți răspunde la adresa pe care o lași, de obicei cu una sau două întrebări despre unde se află acum canalul tău de email.",
+      aboutLegend: "Despre tine",
+      interestsLegend: "Ce te interesează",
+      messageLegend: "Mesajul tău",
+      name: "Persoana de contact",
+      email: "Emailul firmei",
+      company: "Firma",
+      website: "Site-ul firmei",
+      phone: "Telefon de contact / WhatsApp",
+      message: "Unde se află acum canalul tău de email și ce îl ține pe loc?",
+      consent:
+        "Sunt de acord ca Andreea să folosească aceste date pentru a-mi răspunde la solicitare, conform documentului",
+      consentPolicy: "Politica de confidențialitate",
+      nameMissing: "Te rog să îmi spui cum te numești.",
+      emailMissing: "Te rog să adaugi o adresă de email la care să îți pot răspunde.",
+      emailInvalid: "Adresa de email nu pare validă.",
+      messageMissing: "Te rog să adaugi un mesaj scurt.",
+      consentMissing: "Te rog să confirmi că ești de acord să îți răspund.",
+      submit: "Trimite mesajul",
+      sending: "Se trimite…",
+      sent: "Mesajul a fost trimis, mulțumesc. A ajuns la Andreea, care îți va răspunde la adresa pe care ai lăsat-o.",
+      drafted:
+        "Aplicația ta de email ar trebui să se fi deschis cu totul completat. Mai trebuie doar să trimiți mesajul.",
+      failed: "Mesajul nu a putut fi trimis acum.",
+      leaveEmpty: "Lasă acest câmp gol",
+      draftSubject: "Solicitare de la",
+      draftName: "Nume",
+      draftCompany: "Firma",
+      draftWebsite: "Site",
+      draftEmail: "Email",
+      draftPhone: "Telefon / WhatsApp",
+      draftInterests: "Servicii de interes",
+    },
+
+    legal: {
+      eyebrow: "Politici",
+      tocLabel: "Pe această pagină",
+      closingTitle: "Vrei totuși să vorbim despre email?",
+      closingCopy:
+        "Politicile sunt partea plictisitoare. Partea interesantă este ce ar putea face canalul tău de retenție.",
+      closingCta: "Contactează-mă",
+      contents: "Cuprins",
+      colName: "Nume",
+      colPurpose: "Scop",
+      colProvider: "Furnizor",
+      colType: "Tip",
+      colExpires: "Expiră",
+      questionsNote: "Ai întrebări despre acest document? Scrie-mi la",
+      // Romanian only: the policies were written in English.
+      translationNote: "Acest text este o traducere din limba engleză.",
+      translationLink: "Vezi textul original în engleză",
+    },
+
     // The articles themselves are written in English.
     blog: {
+      metaTitle: "Jurnal de email marketing",
+      metaDescription:
+        "Articole despre email și SMS marketing pentru branduri de e-commerce: livrabilitate, retenție, automatizări și indicatori. Articolele sunt în engleză.",
+      eyebrow: "Jurnal",
+      heading: "Note din interiorul inboxului.",
+      lead: "Note de lucru despre retenție, livrabilitate și sistemele care fac din email o sursă predictibilă de venit.",
+      notice: "Deocamdată, articolele sunt disponibile doar în engleză.",
+      closingTitle: "Preferi să vorbim în loc să citești?",
+      closingCopy: "Spune-mi unde se află acum canalul tău de email și ce îl ține pe loc.",
+      closingCta: "Contactează-mă",
+      off: "Jurnalul nu este conectat încă la platforma de conținut. După ce este setat id-ul proiectului CMS, articolele publicate acolo apar automat aici.",
+      offHint: "Setează VITE_SANITY_PROJECT_ID în .env și publică din nou site-ul.",
+      loading: "Se încarcă articolele…",
+      failed: "Articolele nu au putut fi încărcate acum. Te rog să încerci din nou în scurt timp.",
+      empty: "Nu există încă articole publicate, primul este pe drum.",
       allArticles: "Toate articolele",
       fromJournal: "Din jurnal (articole în engleză)",
+    },
+
+    notFound: {
+      metaTitle: "Pagina nu a fost găsită",
+      metaDescription:
+        "Pagina aceasta nu există. Întoarce-te la pagina principală sau alege un serviciu.",
+      label: "Nelivrat",
+      heading: "Mesajul acesta s-a întors.",
+      copy: "Pagina pe care o căutai nu există. Iată restul site-ului.",
+      back: "Înapoi la pagina principală",
     },
   },
 
@@ -202,6 +309,11 @@ export const ro = {
   pillars,
   servicesPage,
   commercialTerms,
+
+  aboutPage,
+  reviewsPage,
+  contactPage,
+  legal,
 
   newsletter: {
     label: "Abonează-te la newsletter",

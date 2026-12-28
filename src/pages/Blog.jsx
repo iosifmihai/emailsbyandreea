@@ -3,52 +3,43 @@ import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { formatDate, useI18n } from "../lib/i18n";
 import { QUERIES, imageAlt, imageUrl, useSanity } from "../lib/sanity";
 import { Seo } from "../lib/seo";
 import "./Blog.css";
-import { ui } from "../data/ui";
-
-const formatDate = (iso) =>
-  iso
-    ? new Date(iso).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC", // the same day at build time and in every browser
-      })
-    : null;
 
 export default function Blog() {
+  const { lang, copy, path } = useI18n();
+  const { ui } = copy;
   const { data: posts, status } = useSanity(QUERIES.postList);
+  // The articles are in English only, and the Romanian index marks them so.
+  const postLang = lang === "en" ? undefined : "en";
 
   return (
     <>
       <Seo
-        title="Email Marketing Blog for Ecommerce"
-        description="Articles on email and SMS marketing for e-commerce brands: deliverability, retention, automation and the metrics behind them."
-        path="/blog"
+        title={ui.blog.metaTitle}
+        description={ui.blog.metaDescription}
+        path={path("/blog")}
       />
 
       <PageHero
-        eyebrow="Journal"
-        title="Notes from inside the inbox."
-        lead="Working notes on retention, deliverability and the systems that make email a predictable revenue line."
-        crumbs={[{ label: "Journal" }]}
+        eyebrow={ui.blog.eyebrow}
+        title={ui.blog.heading}
+        lead={ui.blog.lead}
+        crumbs={[{ label: ui.blog.eyebrow }]}
       />
 
       <section className="section blog">
         <div className="shell">
+          {ui.blog.notice && <p className="blog__state blog__notice">{ui.blog.notice}</p>}
+
           {status === "loading" && <p className="blog__state">{ui.blog.loading}</p>}
 
           {status === "off" && (
             <div className="blog__state blog__state--setup">
-              <p>
-                The journal isn't connected to the content platform yet. Once the CMS
-                project id is set, articles published there appear here automatically.
-              </p>
-              <p className="blog__hint">
-                Set <code>VITE_SANITY_PROJECT_ID</code> in <code>.env</code> and redeploy.
-              </p>
+              <p>{ui.blog.off}</p>
+              <p className="blog__hint">{ui.blog.offHint}</p>
             </div>
           )}
 
@@ -69,7 +60,7 @@ export default function Blog() {
                 const src = imageUrl(post.thumbnail, { width: 800 });
                 return (
                   <Reveal as="li" key={post._id} className="blog__item" delay={(i % 3) * 70}>
-                    <Link to={`/blog/${post.slug}`} className="blog__card">
+                    <Link to={`/blog/${post.slug}`} className="blog__card" hrefLang={postLang}>
                       {src && (
                         <div className="blog__thumb">
                           <img
@@ -81,12 +72,18 @@ export default function Blog() {
                       )}
                       <div className="blog__meta">
                         {post.publishedAt && (
-                          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                          <time dateTime={post.publishedAt}>
+                            {formatDate(post.publishedAt, lang)}
+                          </time>
                         )}
-                        {post.tags?.[0] && <span className="blog__tag">{post.tags[0]}</span>}
+                        {post.tags?.[0] && (
+                          <span className="blog__tag" lang={postLang}>{post.tags[0]}</span>
+                        )}
                       </div>
-                      <h2 className="blog__title">{post.title}</h2>
-                      {post.excerpt && <p className="blog__excerpt">{post.excerpt}</p>}
+                      <h2 className="blog__title" lang={postLang}>{post.title}</h2>
+                      {post.excerpt && (
+                        <p className="blog__excerpt" lang={postLang}>{post.excerpt}</p>
+                      )}
                       <span className="blog__go" aria-hidden="true">
                         <Arrow size={14} />
                       </span>
@@ -100,9 +97,9 @@ export default function Blog() {
       </section>
 
       <CtaBand
-        title="Rather talk than read?"
-        copy="Tell me where your email channel is now and what's getting in the way."
-        cta={{ label: "Contact Me", to: "/contact" }}
+        title={ui.blog.closingTitle}
+        copy={ui.blog.closingCopy}
+        cta={{ label: ui.blog.closingCta, to: "/contact" }}
         tone="navy"
       />
     </>
