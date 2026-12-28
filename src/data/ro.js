@@ -245,15 +245,15 @@ export const ro = {
       translationLink: "Vezi textul original în engleză",
     },
 
-    // The articles themselves are written in English.
+    // Articles written in Romanian are in roArticles.js; the CMS ones are English.
     blog: {
       metaTitle: "Jurnal de email marketing",
       metaDescription:
-        "Articole despre email și SMS marketing pentru branduri de e-commerce: livrabilitate, retenție, automatizări și indicatori. Articolele sunt în engleză.",
+        "Articole despre email și SMS marketing pentru branduri de e-commerce: livrabilitate, retenție, automatizări și indicatori. În română și engleză.",
       eyebrow: "Jurnal",
       heading: "Note din interiorul inboxului.",
       lead: "Note de lucru despre retenție, livrabilitate și sistemele care fac din email o sursă predictibilă de venit.",
-      notice: "Deocamdată, articolele sunt disponibile doar în engleză.",
+      notice: "Articolele în română apar primele. Celelalte sunt disponibile în engleză.",
       closingTitle: "Preferi să vorbim în loc să citești?",
       closingCopy: "Spune-mi unde se află acum canalul tău de email și ce îl ține pe loc.",
       closingCta: "Contactează-mă",
@@ -263,6 +263,12 @@ export const ro = {
       failed: "Articolele nu au putut fi încărcate acum. Te rog să încerci din nou în scurt timp.",
       empty: "Nu există încă articole publicate, primul este pe drum.",
       allArticles: "Toate articolele",
+      by: "De",
+      authorLabel: "Despre autoare",
+      authorBio:
+        "Sunt specialistă în lifecycle email și SMS pentru branduri de e-commerce consacrate, cu peste 4 ani de experiență practică. Construiesc sisteme de email cu omul pe primul loc pentru branduri din SUA, Marea Britanie și Europa și am certificări de specialitate în utilizarea platformelor, strategie și livrabilitate.",
+      authorLink: "Mai multe despre mine",
+      relatedServices: "Servicii potrivite",
       fromJournal: "Din jurnal (articole în engleză)",
     },
 

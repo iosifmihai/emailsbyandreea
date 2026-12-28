@@ -3,6 +3,7 @@ import PageHero from "../components/layout/PageHero";
 import CtaBand from "../components/ui/CtaBand";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { roArticlePath, roArticles } from "../data/roArticles";
 import { formatDate, useI18n } from "../lib/i18n";
 import { QUERIES, imageAlt, imageUrl, useSanity } from "../lib/sanity";
 import { Seo } from "../lib/seo";
@@ -12,8 +13,18 @@ export default function Blog() {
   const { lang, copy, path } = useI18n();
   const { ui } = copy;
   const { data: posts, status } = useSanity(QUERIES.postList);
-  // The articles are in English only, and the Romanian index marks them so.
-  const postLang = lang === "en" ? undefined : "en";
+  // The Romanian index opens with the articles written in Romanian.
+  const romanian =
+    lang === "ro"
+      ? roArticles.map((a) => ({
+          ...a,
+          _id: a.slug,
+          to: roArticlePath(a),
+          excerpt: a.metaDescription,
+          publishedAt: a.date,
+        }))
+      : [];
+  const articles = [...romanian, ...(posts ?? [])];
 
   return (
     <>
@@ -49,18 +60,24 @@ export default function Blog() {
             </p>
           )}
 
-          {status === "ready" && (!posts || posts.length === 0) && (
+          {status === "ready" && articles.length === 0 && (
             <p className="blog__state">{ui.blog.empty}</p>
           )}
 
-          {status === "ready" && posts?.length > 0 && (
+          {articles.length > 0 && (
             <ol className="blog__list">
-              {posts.map((post, i) => {
+              {articles.map((post, i) => {
+                // The CMS articles are in English, and the Romanian index marks them so.
+                const postLang = lang === "en" || post.to ? undefined : "en";
                 // width only: adding a height would make the CDN crop the artwork
                 const src = imageUrl(post.thumbnail, { width: 800 });
                 return (
                   <Reveal as="li" key={post._id} className="blog__item" delay={(i % 3) * 70}>
-                    <Link to={`/blog/${post.slug}`} className="blog__card" hrefLang={postLang}>
+                    <Link
+                      to={post.to ?? `/blog/${post.slug}`}
+                      className="blog__card"
+                      hrefLang={postLang}
+                    >
                       {src && (
                         <div className="blog__thumb">
                           <img

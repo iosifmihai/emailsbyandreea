@@ -9,6 +9,7 @@
 import { services } from "../src/data/services.js";
 import { legalPages } from "../src/data/legal.js";
 import { miniAudit } from "../src/data/miniAudit.js";
+import { roArticlePath, roArticles } from "../src/data/roArticles.js";
 import { publishedPairs } from "../src/data/routeMap.js";
 
 export const ORIGIN = "https://emailsbyandreea.com";
@@ -46,13 +47,24 @@ const pages = [
   })),
 ];
 
-/* A published Romanian page is listed with the settings of its English pair. */
-const romanianPages = publishedPairs.map(({ en, ro }) => ({
-  ...pages.find((p) => p.path === en),
-  path: ro,
+/* Romanian articles are in the code, not in the CMS. */
+const romanianArticles = roArticles.map((a) => ({
+  path: roArticlePath(a),
+  priority: "0.6",
+  changefreq: "monthly",
+  lastmod: a.date,
 }));
 
-export const staticRoutes = [...pages, ...romanianPages];
+/* Any other published Romanian page is listed with the settings of its English
+   pair. */
+const romanianPages = publishedPairs
+  .filter(({ ro }) => !romanianArticles.some((a) => a.path === ro))
+  .map(({ en, ro }) => ({
+    ...pages.find((p) => p.path === en),
+    path: ro,
+  }));
+
+export const staticRoutes = [...pages, ...romanianPages, ...romanianArticles];
 
 /**
  * Published articles, straight from the CMS. Those marked noindex are built

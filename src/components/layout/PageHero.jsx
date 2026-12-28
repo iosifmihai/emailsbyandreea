@@ -1,30 +1,16 @@
 import { Link } from "react-router-dom";
 import "./PageHero.css";
-import { site } from "../../data/site";
 import { useI18n } from "../../lib/i18n";
-
-/**
- * Search results show the trail to a page rather than its bare address when
- * the page says what that trail is. The visible breadcrumb already knows, so
- * it describes itself and nothing has to be kept in step by hand.
- */
-function breadcrumbSchema(items) {
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: c.label,
-      ...(c.to ? { item: `${site.origin}${c.to}` } : {}),
-    })),
-  });
-}
+import { breadcrumbSchema } from "../../lib/seo";
 
 /**
  * The opening block for every interior page. Breadcrumb and eyebrow sit in a
  * narrow rail above an oversized, left-aligned headline — the same rhythm as
  * the homepage hero, at a lower amplitude.
+ *
+ * Search results show the trail to a page rather than its bare address when
+ * the page says what that trail is. The visible breadcrumb already knows, so
+ * it describes itself and nothing has to be kept in step by hand.
  */
 export default function PageHero({
   eyebrow,
@@ -46,7 +32,7 @@ export default function PageHero({
             <script
               type="application/ld+json"
               // eslint-disable-next-line react/no-danger
-              dangerouslySetInnerHTML={{ __html: breadcrumbSchema([home, ...crumbs]) }}
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([home, ...crumbs])) }}
             />
             <ol>
               <li>

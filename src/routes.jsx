@@ -35,6 +35,7 @@ const pages = [
   { path: "/contact", Page: page(() => import("./pages/Contact")) },
   { path: "/blog", Page: page(() => import("./pages/Blog")) },
   { path: "/blog/:slug", Page: page(() => import("./pages/BlogPost")) },
+  { path: "/ro/jurnal/:slug", Page: page(() => import("./pages/RoArticle")) },
   { path: "/mini-audit-black-friday", Page: page(() => import("./pages/MiniAudit")) },
   { path: "/ro/specialist-themarketer", Page: page(() => import("./pages/Specialist")) },
   ...legalNav.map((p) => ({
@@ -46,15 +47,18 @@ const pages = [
 
 /* A Romanian address renders the same page component as its English pair; the
    component picks its words from the address (see lib/i18n.js). What the
-   English address carries as a parameter, the slug, arrives as a prop. */
-const romanianPages = publishedPairs.map(({ en, ro }) => {
-  const english = pages.find((r) => matchPath(r.path, en));
-  return {
-    ...english,
-    path: ro,
-    props: { ...english.props, ...matchPath(english.path, en).params },
-  };
-});
+   English address carries as a parameter, the slug, arrives as a prop.
+   Romanian articles are left out: they have a route of their own above. */
+const romanianPages = publishedPairs
+  .filter(({ ro }) => !pages.some((r) => matchPath(r.path, ro)))
+  .map(({ en, ro }) => {
+    const english = pages.find((r) => matchPath(r.path, en));
+    return {
+      ...english,
+      path: ro,
+      props: { ...english.props, ...matchPath(english.path, en).params },
+    };
+  });
 
 export const routes = [
   ...pages,

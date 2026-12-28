@@ -5,6 +5,7 @@ import JournalLinks from "../components/ui/JournalLinks";
 import NotFound from "./NotFound";
 import { Reveal } from "../components/ui/Reveal";
 import { Arrow } from "../components/ui/Arrow";
+import { formatDate, useI18n } from "../lib/i18n";
 import { relatedServicesFor } from "../lib/relatedServices";
 import { QUERIES, imageAlt, imageUrl, useSanity } from "../lib/sanity";
 import { Seo, businessRef, personRef } from "../lib/seo";
@@ -12,16 +13,6 @@ import { site } from "../data/site";
 import "./ServiceDetail.css"; // the .svc__rel* cards
 import "./Blog.css";
 import { ui } from "../data/ui";
-
-const formatDate = (iso) =>
-  iso
-    ? new Date(iso).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC", // the same day at build time and in every browser
-      })
-    : null;
 
 /** Images inside the article body render through the same CDN helper. */
 const components = {
@@ -71,6 +62,31 @@ function Article({ slug }) {
     );
   }
 
+  return (
+    <ArticleView
+      post={post}
+      here={`/blog/${post.slug}`}
+      body={<PortableText value={post.body} components={components} />}
+      services={relatedServicesFor(post)}
+      journal={{ title: ui.blog.otherArticles, exclude: post.slug }}
+      closing={{
+        title: "Data. Strategy. Results.",
+        copy: "Let's discuss how to integrate high-performance email architecture into your brand's ecosystem.",
+        cta: { label: "Contact Me", to: "/contact" },
+      }}
+    />
+  );
+}
+
+/**
+ * The layout of an article in either language; RoArticle.jsx uses it too.
+ * `here` is the article's address, `body` its rendered text and `breadcrumb`
+ * the optional structured data for its place in the site.
+ */
+export function ArticleView({ post, here, body, services, breadcrumb, journal, closing }) {
+  const { lang, copy, path } = useI18n();
+  const { ui } = copy;
+
   // width only, so the banner is never cropped; the share image keeps its
   // 1200x630 crop because social platforms expect that ratio
   const hero = imageUrl(post.thumbnail, { width: 1600 });
@@ -84,10 +100,10 @@ function Article({ slug }) {
     dateModified: post._updatedAt || post.publishedAt,
     description: post.metaDescription || post.excerpt || undefined,
     image: share || undefined,
-    inLanguage: "en",
+    inLanguage: lang,
     author: personRef,
     publisher: businessRef,
-    mainEntityOfPage: `${site.origin}/blog/${post.slug}`,
+    mainEntityOfPage: `${site.origin}${here}`,
   };
 
   return (
@@ -95,23 +111,23 @@ function Article({ slug }) {
       <Seo
         title={post.metaTitle || post.title}
         description={post.metaDescription || post.excerpt || ""}
-        path={`/blog/${post.slug}`}
+        path={here}
         image={share || undefined}
         type="article"
         noindex={post.noindex}
-        jsonLd={articleSchema}
+        jsonLd={breadcrumb ? [articleSchema, breadcrumb] : articleSchema}
         article={{ published: post.publishedAt, modified: post._updatedAt }}
       />
 
       <article className="post">
         <header className="post__head">
           <div className="shell">
-            <nav className="post__crumbs" aria-label="Breadcrumb">
-              <Link to="/blog">Journal</Link>
+            <nav className="post__crumbs" aria-label={ui.global.breadcrumb}>
+              <Link to={path("/blog")}>{ui.blog.eyebrow}</Link>
             </nav>
             <div className="post__meta">
               {post.publishedAt && (
-                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, lang)}</time>
               )}
               {post.tags?.map((t) => (
                 <span key={t} className="blog__tag">
@@ -123,7 +139,7 @@ function Article({ slug }) {
             {post.excerpt && <p className="post__lead">{post.excerpt}</p>}
             <p className="post__byline">
               {ui.blog.by}{" "}
-              <Link to="/about" rel="author">
+              <Link to={path("/about")} rel="author">
                 {site.person}
               </Link>
             </p>
@@ -143,23 +159,21 @@ function Article({ slug }) {
         )}
 
         <div className="shell">
-          <div className="post__body">
-            <PortableText value={post.body} components={components} />
-          </div>
+          <div className="post__body">{body}</div>
 
           <aside className="post__author" aria-labelledby="author-h">
             <h2 id="author-h" className="label">
               <span>{ui.blog.authorLabel}</span>
             </h2>
             <p className="body-copy">{ui.blog.authorBio}</p>
-            <Link to="/about" className="arrow-link">
+            <Link to={path("/about")} className="arrow-link">
               <span>{ui.blog.authorLink}</span>
               <Arrow />
             </Link>
           </aside>
 
           <p className="post__back">
-            <Link to="/blog" className="arrow-link">
+            <Link to={path("/blog")} className="arrow-link">
               <span>{ui.blog.allArticles}</span>
               <Arrow />
             </Link>
@@ -175,9 +189,9 @@ function Article({ slug }) {
             </h2>
           </Reveal>
           <ul className="svc__relgrid">
-            {relatedServicesFor(post).map((s, i) => (
+            {services.map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 70}>
-                <Link to={`/services/${s.slug}`} className="svc__relcard">
+                <Link to={path(`/services/${s.slug}`)} className="svc__relcard">
                   <h3>{s.name}</h3>
                   <p>{s.summary}</p>
                   <span className="svc__relgo" aria-hidden="true">
@@ -190,14 +204,9 @@ function Article({ slug }) {
         </div>
       </section>
 
-      <JournalLinks title={ui.blog.otherArticles} exclude={post.slug} />
+      <JournalLinks {...journal} />
 
-      <CtaBand
-        title="Data. Strategy. Results."
-        copy="Let's discuss how to integrate high-performance email architecture into your brand's ecosystem."
-        cta={{ label: "Contact Me", to: "/contact" }}
-        tone="navy"
-      />
+      <CtaBand {...closing} tone="navy" />
     </>
   );
 }

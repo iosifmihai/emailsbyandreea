@@ -54,6 +54,9 @@ is in `src/data/ro.js` (the service pages in `roServices.js`, About, Reviews and
 Contact in `roPages.js`, the policies in `roLegal.js`) and is edited on the site like the rest, under keys that start with `ro.`. To publish another Romanian page: make the page read its words
 through `useI18n()`, add them to `ro.js`, then set `published: true` in the map.
 
+Journal articles written in Romanian are entries in `src/data/roArticles.js`,
+published at `/ro/jurnal/<slug>`; pair one with its English version in the map.
+
 ## Design system
 
 Palette sampled from the live brand: warm off-white ground `#F5F5F0`, near-black

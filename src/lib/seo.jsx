@@ -271,6 +271,20 @@ export function serviceSchema(service, path) {
   };
 }
 
+/** The trail to a page: `items` are { label, to }, the last one without `to`. */
+export function breadcrumbSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.to ? { item: `${site.origin}${c.to}` } : {}),
+    })),
+  };
+}
+
 export function faqSchema(faqs, lang) {
   if (!faqs?.length) return null;
   return {

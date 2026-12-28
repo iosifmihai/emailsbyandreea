@@ -9,8 +9,8 @@
  * page. Set it to true only once the page reads its words through useI18n and
  * has its Romanian copy in ro.js.
  *
- * English pages missing from the list (the articles) have no Romanian version
- * planned. Plain Node scripts import this file, so it must not import others.
+ * English pages missing from the list (most articles) have no Romanian version
+ * planned. The words of a Romanian article are in roArticles.js. Plain Node scripts import this file, so it must not import others.
  */
 export const routeMap = [
   { en: "/", ro: "/ro", published: true },
@@ -42,6 +42,11 @@ export const routeMap = [
   { en: "/services/reporting", ro: "/ro/servicii/raportare-email-marketing", published: true },
   { en: "/about", ro: "/ro/despre", published: true },
   { en: "/blog", ro: "/ro/jurnal", published: true },
+  {
+    en: "/blog/complete-guide-to-email-marketing-how-to-grow-sales-through-automation",
+    ro: "/ro/jurnal/ghid-email-marketing-klaviyo",
+    published: true,
+  },
   { en: "/reviews", ro: "/ro/recenzii", published: true },
   { en: "/contact", ro: "/ro/contact", published: true },
   { en: "/privacy-policy", ro: "/ro/politica-de-confidentialitate", published: true },

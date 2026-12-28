@@ -8,7 +8,12 @@
     { "source": "/disclaimer-and-limitation-of-liability", "destination": "/disclaimer", "permanent": true },
     {
       "source": "/ghid-complet-email-marketing-cu-klaviyo-cum-sa-cresca-vanzarile-prin-automatizare",
-      "destination": "/blog/ghid-complet-email-marketing-cu-klaviyo-cum-sa-cresca-vanzarile-prin-automatizare",
+      "destination": "/ro/jurnal/ghid-email-marketing-klaviyo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ghid-complet-email-marketing-cu-klaviyo-cum-sa-cresca-vanzarile-prin-automatizare",
+      "destination": "/ro/jurnal/ghid-email-marketing-klaviyo",
       "permanent": true
     },
     { "source": "/blog/uncategorized/:path*", "destination": "/blog", "permanent": true },
