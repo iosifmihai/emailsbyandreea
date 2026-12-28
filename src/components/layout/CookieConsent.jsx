@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { gaPageView, loadGoogleTag } from "../../lib/googleTag";
+import { useI18n } from "../../lib/i18n";
 import { getConsent, loadPixel, setConsent, track } from "../../lib/metaPixel";
 import "./CookieConsent.css";
 
@@ -11,6 +12,8 @@ import "./CookieConsent.css";
  */
 export default function CookieConsent() {
   const { pathname } = useLocation();
+  const { copy, path } = useI18n();
+  const { cookie } = copy.ui;
   const [choice, setChoice] = useState(null);
   const [ready, setReady] = useState(false);
 
@@ -42,17 +45,16 @@ export default function CookieConsent() {
   };
 
   return (
-    <div className="cookie" role="dialog" aria-label="Cookie consent">
+    <div className="cookie" role="dialog" aria-label={cookie.label}>
       <p className="cookie__text">
-        We use analytics and marketing cookies (Google Analytics, Meta Pixel) to measure our
-        campaigns. See the <Link to="/cookie-policy">Cookie Policy</Link>.
+        {cookie.text} <Link to={path("/cookie-policy")}>{cookie.policy}</Link>.
       </p>
       <div className="cookie__actions">
         <button type="button" className="btn btn--ghost" onClick={() => decide("denied")}>
-          Decline
+          {cookie.decline}
         </button>
         <button type="button" className="btn btn--solid" onClick={() => decide("granted")}>
-          Accept
+          {cookie.accept}
         </button>
       </div>
     </div>

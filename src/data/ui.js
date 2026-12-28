@@ -17,30 +17,115 @@ export const ui = {
     contactMe: "Contact me",
     sendEmail: "Send me an email",
     questions: "Questions",
+    breadcrumb: "Breadcrumb",
+    language: "Language",
+  },
+
+  /* --------------------------------------------------------- header ----- */
+  header: {
+    brandLabel: "Emails by Andreea, home",
+    primaryNav: "Primary",
+    mobileNav: "Mobile",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    showServices: "Show all services",
+    hideServices: "Hide services",
   },
 
   /* ---------------------------------------------------------- home ------ */
+  /* The *Lines arrays are headings with authored breaks: one entry per line. */
   home: {
+    metaTitle: "Ecommerce Email & SMS Marketing",
+    metaDescription:
+      "Email and SMS lifecycle marketing for established e-commerce brands: strategy, automation, deliverability and reporting by Andreea Păcurar.",
+    heroLines: ["High-Performance", "Email Marketing", "for E-commerce", "Brands"],
+    heroAlt: "Andreea Păcurar, e-mail and SMS lifecycle specialist, at her desk.",
     scroll: "Scroll",
     metricsLabel: "Work to date",
+    // The vocabulary of the discipline, drawn from the services themselves.
+    marquee: [
+      "Lifecycle",
+      "Retention",
+      "Deliverability",
+      "Automation",
+      "Segmentation",
+      "Customer Lifetime Value",
+    ],
     brandsLabel: "Brands Managed",
     platformsLabel: "Certified Platforms",
     platformsNote: "Certified and fluent across the stack your brand already runs on.",
+    servicesLines: ["Specialized email solutions", "for brands ready to", "dominate their niche."],
     outcomesLabel: "What it produces",
+    outcomesLines: ["Three outcomes the channel", "is accountable for."],
     testimonialsLabel: "What my clients say",
+    testimonialsLines: ["Trusted with the part of", "marketing brands actually own."],
     testimonialsLink: "Read all the testimonials",
+    testimonialsChoose: "Choose a testimonial",
+    testimonialsPrev: "Previous testimonial",
+    testimonialsNext: "Next testimonial",
+    starsOutOf: "out of 5 stars",
+    newsletterLines: ["Notes from", "inside the inbox."],
+    strategicLines: ["The Strategic Importance", "of Email Marketing"],
+    chaptersLabel: "Chapters",
     finalLabel: "Next step",
+    finalWords: ["Data.", "Strategy.", "Results."],
+    meetLines: ["I architect the", "retention system,", "not just the", "campaigns."],
+    meetAlt: "Andreea Păcurar, e-mail and SMS lifecycle specialist.",
     meetName: "Andreea Păcurar",
     meetRole: "E-mail & SMS Lifecycle Specialist",
+    planeNew: "New message",
+    planeTo: "To",
+    planeSubject: "Let's talk about your email channel",
+    planeSend: "Send",
   },
 
   /* --------------------------------------------------------- footer ----- */
   footer: {
+    navLabel: "Footer",
+    statement:
+      "Email and SMS lifecycle systems for established e-commerce brands, built so retention becomes the most predictable line in the business.",
     newsletterLabel: "Subscribe to my newsletter",
+    signupCopy: "Noteworthy news and fresh e-commerce insights, a few times a year.",
     colServices: "Email Services",
     colDiscover: "Discover",
     colPolicies: "Policies",
     colElsewhere: "Elsewhere",
+    discover: [
+      { label: "Journal", to: "/blog" },
+      { label: "About Me", to: "/about" },
+      { label: "Reviews", to: "/reviews" },
+      { label: "Contact Me", to: "/contact" },
+    ],
+  },
+
+  /* ------------------------------------------------ newsletter form ----- */
+  form: {
+    name: "Name",
+    namePlaceholder: "Your name",
+    email: "Email",
+    emailPlaceholder: "you@brand.com",
+    nameMissing: "Please add your name.",
+    emailMissing: "Please add your email address.",
+    emailInvalid: "That doesn't look like a valid email address.",
+    submit: "Subscribe",
+    sending: "Sending…",
+    sent: "You are on the list, thank you.",
+    drafted: "Your mail app should have opened with the message ready, press send.",
+    failed: "The message couldn't be sent just now.",
+    leaveEmpty: "Leave this field empty",
+    noteBefore: "Your details go straight to Andreea at",
+    noteAfter: "and are never shared.",
+    draftSubject: "Newsletter subscription",
+    draftBody: "Please add me to the Emails by Andreea newsletter.",
+  },
+
+  /* -------------------------------------------------- cookie banner ----- */
+  cookie: {
+    label: "Cookie consent",
+    text: "We use analytics and marketing cookies (Google Analytics, Meta Pixel) to measure our campaigns. See the",
+    policy: "Cookie Policy",
+    decline: "Decline",
+    accept: "Accept",
   },
 
   /* ------------------------------------------------------- services ----- */

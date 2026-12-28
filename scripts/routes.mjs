@@ -9,6 +9,7 @@
 import { services } from "../src/data/services.js";
 import { legalPages } from "../src/data/legal.js";
 import { miniAudit } from "../src/data/miniAudit.js";
+import { publishedPairs } from "../src/data/routeMap.js";
 
 export const ORIGIN = "https://emailsbyandreea.com";
 
@@ -23,7 +24,7 @@ try {
 const PROJECT_ID = process.env.VITE_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID || "";
 const DATASET = process.env.VITE_SANITY_DATASET || process.env.SANITY_DATASET || "production";
 
-export const staticRoutes = [
+const pages = [
   { path: "/", priority: "1.0", changefreq: "monthly" },
   { path: "/services", priority: "0.9", changefreq: "monthly" },
   ...services.map((s) => ({
@@ -42,6 +43,14 @@ export const staticRoutes = [
     changefreq: "yearly",
   })),
 ];
+
+/* A published Romanian page is listed with the settings of its English pair. */
+const romanianPages = publishedPairs.map(({ en, ro }) => ({
+  ...pages.find((p) => p.path === en),
+  path: ro,
+}));
+
+export const staticRoutes = [...pages, ...romanianPages];
 
 /**
  * Published articles, straight from the CMS. Those marked noindex are built

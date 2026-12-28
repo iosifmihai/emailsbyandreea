@@ -1,15 +1,12 @@
 import { Link } from "react-router-dom";
-import { hero } from "../../data/content";
 import { Arrow } from "../ui/Arrow";
 import { useReveal } from "../../hooks/useReveal";
+import { useI18n } from "../../lib/i18n";
 import "./Hero.css";
-import { ui } from "../../data/ui";
-
-// Breaks are authored, not left to the browser — the line lengths are part of
-// the composition.
-const LINES = ["High-Performance", "Email Marketing", "for E-commerce", "Brands"];
 
 export default function Hero() {
+  const { copy, path } = useI18n();
+  const { hero, ui } = copy;
   const imgRef = useReveal({ threshold: 0.05 });
 
   return (
@@ -19,7 +16,9 @@ export default function Hero() {
           <p className="label hero__eyebrow">{hero.eyebrow}</p>
 
           <h1 className="hero__h1">
-            {LINES.map((line, i) => (
+            {/* Breaks are authored, not left to the browser: the line lengths
+                are part of the composition. */}
+            {ui.home.heroLines.map((line, i) => (
               <span key={line} className="hero__line">
                 <span style={{ "--i": i }}>{line}</span>
               </span>
@@ -29,11 +28,11 @@ export default function Hero() {
           <p className="lead hero__lead">{hero.sub}</p>
 
           <div className="btn-row hero__actions">
-            <Link to={hero.cta.to} className="btn btn--solid">
+            <Link to={path(hero.cta.to)} className="btn btn--solid">
               <span>{hero.cta.label}</span>
               <Arrow className="btn__arrow" />
             </Link>
-            <Link to={hero.secondary.to} className="arrow-link">
+            <Link to={path(hero.secondary.to)} className="arrow-link">
               <span>{hero.secondary.label}</span>
               <Arrow />
             </Link>
@@ -49,7 +48,7 @@ export default function Hero() {
               srcSet="/assets/brand/portrait-home-480.webp 480w, /assets/brand/portrait-home-900.webp 900w"
               sizes="(max-width: 460px) calc(125vw - 50px), (max-width: 860px) 525px, (max-width: 1080px) 50vw, (max-width: 1359px) 45vw, 608px"
               src="/assets/brand/portrait-home-900.webp"
-              alt="Andreea Păcurar, e-mail and SMS lifecycle specialist, at her desk."
+              alt={ui.home.heroAlt}
               width="900"
               height="900"
               fetchPriority="high"

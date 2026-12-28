@@ -1,10 +1,11 @@
 import { brands as fallbackBrands } from "../../data/credentials";
+import { useI18n } from "../../lib/i18n";
 import { useBrands } from "../../lib/sanity";
 import { Reveal } from "../ui/Reveal";
 import "./Brands.css";
-import { ui } from "../../data/ui";
 
 export default function Brands() {
+  const { ui } = useI18n().copy;
   const brands = useBrands(fallbackBrands);
 
   return (

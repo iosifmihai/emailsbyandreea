@@ -104,6 +104,9 @@ export default function PaperPlaneScroll({
   refoldSpan = 0.16,
   emailTo = "contact@emailsbyandreea.com",
   emailSubject = "Let's talk about your email channel",
+  newLabel = "New message",
+  toLabel = "To",
+  sendLabel = "Send",
   zIndex = 40,
 }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -543,7 +546,7 @@ export default function PaperPlaneScroll({
                 color: muted,
               }}
             >
-              New message
+              {newLabel}
             </span>
             <span style={{ display: "flex", gap: 5 }}>
               <i style={dot} />
@@ -571,7 +574,7 @@ export default function PaperPlaneScroll({
                   textTransform: "uppercase",
                 }}
               >
-                To
+                {toLabel}
               </span>
               <span style={{ color: text }}>{emailTo}</span>
             </div>
@@ -613,7 +616,7 @@ export default function PaperPlaneScroll({
                   textTransform: "uppercase",
                 }}
               >
-                Send
+                {sendLabel}
               </span>
               <span style={{ fontFamily: mono, fontSize: 10, color: muted }}>⌘⏎</span>
             </div>

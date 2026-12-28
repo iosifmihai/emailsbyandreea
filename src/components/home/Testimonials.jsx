@@ -1,16 +1,18 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { homeTestimonials as fallbackTestimonials } from "../../data/testimonials";
+import { useI18n } from "../../lib/i18n";
 import { useReviews } from "../../lib/sanity";
 import { Reveal, SplitLines } from "../ui/Reveal";
 import { Arrow } from "../ui/Arrow";
 import "./Testimonials.css";
-import { ui } from "../../data/ui";
 
-function Stars({ count }) {
+function Stars({ count, outOf }) {
   return (
     <span className="tst__stars">
-      <span className="visually-hidden">{count} out of 5 stars</span>
+      <span className="visually-hidden">
+        {count} {outOf}
+      </span>
       {Array.from({ length: count }, (_, i) => (
         <svg key={i} width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
           <path
@@ -24,6 +26,11 @@ function Stars({ count }) {
 }
 
 export default function Testimonials() {
+  const { lang, copy, path } = useI18n();
+  const { home } = copy.ui;
+  // Reviews are quoted verbatim, so on a Romanian page they stay in English
+  // and say so to screen readers.
+  const quoteLang = lang === "en" ? undefined : "en";
   const homeTestimonials = useReviews(fallbackTestimonials, { onlyHome: true });
   const [active, setActive] = useState(0);
   const total = homeTestimonials.length;
@@ -56,21 +63,21 @@ export default function Testimonials() {
         <div className="sec-head tst__head">
           <Reveal>
             <p className="label">
-              <span>{ui.home.testimonialsLabel}</span>
+              <span>{home.testimonialsLabel}</span>
             </p>
           </Reveal>
           <div className="sec-head__body">
             <SplitLines
               as="h2"
               id="tst-h"
-              lines={["Trusted with the part of", "marketing brands actually own."]}
+              lines={home.testimonialsLines}
             />
           </div>
         </div>
 
         <div className="tst__body">
           {/* index rail, also the control surface */}
-          <div className="tst__index" role="group" aria-label="Choose a testimonial">
+          <div className="tst__index" role="group" aria-label={home.testimonialsChoose}>
             {homeTestimonials.map((t, i) => (
               <button
                 key={t.id}
@@ -81,7 +88,7 @@ export default function Testimonials() {
               >
                 <span className="tst__tab-meta">
                   <span className="tst__tab-name">{t.name}</span>
-                  <span className="tst__tab-ind">{t.industry}</span>
+                  <span className="tst__tab-ind" lang={quoteLang}>{t.industry}</span>
                 </span>
               </button>
             ))}
@@ -89,13 +96,13 @@ export default function Testimonials() {
 
           <figure className="tst__figure">
             <div aria-live="polite" className="tst__live">
-              <blockquote key={item.id} className="tst__quote">
+              <blockquote key={item.id} className="tst__quote" lang={quoteLang}>
                 <p>{item.quote}</p>
               </blockquote>
               <figcaption className="tst__cite">
-                <Stars count={item.rating} />
+                <Stars count={item.rating} outOf={home.starsOutOf} />
                 <span className="tst__cite-name">{item.name}</span>
-                <span className="tst__cite-ind">{item.industry}</span>
+                <span className="tst__cite-ind" lang={quoteLang}>{item.industry}</span>
               </figcaption>
             </div>
 
@@ -105,7 +112,7 @@ export default function Testimonials() {
                   type="button"
                   className="tst__btn"
                   onClick={() => go(-1)}
-                  aria-label="Previous testimonial"
+                  aria-label={home.testimonialsPrev}
                 >
                   <Arrow size={15} className="tst__btn-icon tst__btn-icon--prev" />
                 </button>
@@ -113,7 +120,7 @@ export default function Testimonials() {
                   type="button"
                   className="tst__btn"
                   onClick={() => go(1)}
-                  aria-label="Next testimonial"
+                  aria-label={home.testimonialsNext}
                 >
                   <Arrow size={15} className="tst__btn-icon" />
                 </button>
@@ -128,8 +135,8 @@ export default function Testimonials() {
         </div>
 
         <Reveal className="tst__foot">
-          <Link to="/reviews" className="arrow-link">
-            <span>{ui.home.testimonialsLink}</span>
+          <Link to={path("/reviews")} className="arrow-link">
+            <span>{home.testimonialsLink}</span>
             <Arrow />
           </Link>
         </Reveal>

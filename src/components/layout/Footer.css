@@ -104,6 +104,7 @@
 .ftr__base {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px 32px;
   padding-top: clamp(24px, 3vw, 34px);
@@ -112,6 +113,9 @@
   letter-spacing: 0.1em;
   color: var(--on-dark-faint);
   text-transform: uppercase;
+}
+.ftr__lang {
+  margin-inline: -8px; /* lines the letters up with the text around them */
 }
 .ftr__base-business {
   flex-basis: 100%;

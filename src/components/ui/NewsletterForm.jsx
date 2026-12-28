@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { mailto, site } from "../../data/site";
+import { useI18n } from "../../lib/i18n";
 import { submitForm } from "../../lib/submitForm";
 import { Arrow } from "./Arrow";
 import "./NewsletterForm.css";
@@ -16,11 +17,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  */
 export default function NewsletterForm({ tone = "light", compact = false }) {
   const uid = useId();
+  const { form } = useI18n().copy.ui;
   const [values, setValues] = useState({ name: "", email: "" });
+  // field -> name of its message in `form`, so it follows a language switch
   const [errors, setErrors] = useState({});
   // idle | sending | sent | drafted | error
   const [state, setState] = useState("idle");
-  const [sendError, setSendError] = useState("");
   const [botField, setBotField] = useState("");
 
   const set = (k) => (e) => {
@@ -30,10 +32,9 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
 
   const validate = () => {
     const next = {};
-    if (!values.name.trim()) next.name = "Please add your name.";
-    if (!values.email.trim()) next.email = "Please add your email address.";
-    else if (!EMAIL_RE.test(values.email.trim()))
-      next.email = "That doesn't look like a valid email address.";
+    if (!values.name.trim()) next.name = "nameMissing";
+    if (!values.email.trim()) next.email = "emailMissing";
+    else if (!EMAIL_RE.test(values.email.trim())) next.email = "emailInvalid";
     return next;
   };
 
@@ -47,11 +48,10 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
       return;
     }
     setState("sending");
-    setSendError("");
 
     const draft = mailto({
-      subject: "Newsletter subscription",
-      body: `Please add me to the Emails by Andreea newsletter.\n\nName: ${values.name.trim()}\nEmail: ${values.email.trim()}\n`,
+      subject: form.draftSubject,
+      body: `${form.draftBody}\n\n${form.name}: ${values.name.trim()}\n${form.email}: ${values.email.trim()}\n`,
     });
 
     const result = await submitForm(
@@ -65,7 +65,6 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
     );
 
     if (!result.ok) {
-      setSendError(result.error);
       setState("error");
       return;
     }
@@ -86,7 +85,7 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
       <div className="nl__fields">
         <div className="nl__field">
           <label htmlFor={`${uid}-name`} className="nl__label">
-            Name
+            {form.name}
           </label>
           <input
             id={`${uid}-name`}
@@ -98,18 +97,18 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
             onChange={set("name")}
             aria-invalid={errors.name ? "true" : undefined}
             aria-describedby={errors.name ? `${uid}-name-err` : undefined}
-            placeholder="Your name"
+            placeholder={form.namePlaceholder}
           />
           {errors.name && (
             <p className="nl__err" id={`${uid}-name-err`}>
-              {errors.name}
+              {form[errors.name]}
             </p>
           )}
         </div>
 
         <div className="nl__field">
           <label htmlFor={`${uid}-email`} className="nl__label">
-            Email
+            {form.email}
           </label>
           <input
             id={`${uid}-email`}
@@ -122,23 +121,23 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
             onChange={set("email")}
             aria-invalid={errors.email ? "true" : undefined}
             aria-describedby={errors.email ? `${uid}-email-err` : undefined}
-            placeholder="you@brand.com"
+            placeholder={form.emailPlaceholder}
           />
           {errors.email && (
             <p className="nl__err" id={`${uid}-email-err`}>
-              {errors.email}
+              {form[errors.email]}
             </p>
           )}
         </div>
 
         <button type="submit" className="nl__submit" disabled={state === "sending"}>
-          <span>{state === "sending" ? "Sending…" : "Subscribe"}</span>
+          <span>{state === "sending" ? form.sending : form.submit}</span>
           <Arrow className="btn__arrow" />
         </button>
       </div>
 
       <div className="nl__bot" aria-hidden="true">
-        <label htmlFor={`${uid}-hp`}>Leave this field empty</label>
+        <label htmlFor={`${uid}-hp`}>{form.leaveEmpty}</label>
         <input
           id={`${uid}-hp`}
           type="text"
@@ -153,14 +152,13 @@ export default function NewsletterForm({ tone = "light", compact = false }) {
         className={`nl__status${state === "error" ? " nl__status--error" : ""}`}
         role="status"
       >
-        {state === "sent" && "You are on the list, thank you."}
-        {state === "drafted" &&
-          "Your mail app should have opened with the message ready, press send."}
-        {state === "error" && sendError}
+        {state === "sent" && form.sent}
+        {state === "drafted" && form.drafted}
+        {state === "error" && form.failed}
       </p>
 
       <p className="nl__note">
-        Your details go straight to Andreea at {site.email} and are never shared.
+        {form.noteBefore} {site.email} {form.noteAfter}
       </p>
     </form>
   );

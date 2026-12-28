@@ -1,0 +1,46 @@
+/**
+ * Language selection. The address alone decides: nothing is stored, and the
+ * browser's own language is never consulted, so the build and the first render
+ * in the browser always agree.
+ *
+ * Both sets hold the very objects copyRegistry.js writes saved text into, not
+ * copies of them, which is what keeps the on-site editor working in either
+ * language. Romanian text is registered under its own "ro." keys.
+ */
+import { useLocation } from "react-router-dom";
+import * as content from "../data/content";
+import { metrics } from "../data/credentials";
+import { ro } from "../data/ro";
+import { languageOf, localizedPath } from "../data/routeMap";
+import { services } from "../data/services";
+import { legalNav, primaryNav, site } from "../data/site";
+import { ui } from "../data/ui";
+
+const COPY = {
+  en: {
+    ui,
+    site,
+    primaryNav,
+    legalNav,
+    services,
+    metrics,
+    hero: content.hero,
+    meetMe: content.meetMe,
+    servicesIntro: content.servicesIntro,
+    newsletter: content.newsletter,
+    outcomes: content.outcomes,
+    strategic: content.strategic,
+    finalCta: content.finalCta,
+  },
+  ro,
+};
+
+/**
+ * The current page's language, its words, and `path`, which turns an English
+ * address into the one a reader of this language should be sent to.
+ */
+export function useI18n() {
+  const { pathname } = useLocation();
+  const lang = languageOf(pathname);
+  return { lang, copy: COPY[lang], path: (to) => localizedPath(to, lang) };
+}

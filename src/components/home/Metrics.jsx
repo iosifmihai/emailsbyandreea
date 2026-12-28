@@ -1,8 +1,8 @@
 import { metrics } from "../../data/credentials";
 import { useCountUp } from "../../hooks/useCountUp";
+import { useI18n } from "../../lib/i18n";
 import { Reveal } from "../ui/Reveal";
 import "./Metrics.css";
-import { ui } from "../../data/ui";
 
 function Metric({ value, suffix, label }) {
   const [ref, current] = useCountUp(value);
@@ -18,6 +18,9 @@ function Metric({ value, suffix, label }) {
 }
 
 export default function Metrics() {
+  const { copy } = useI18n();
+  const { ui } = copy;
+
   return (
     <section className="metrics" aria-labelledby="metrics-h">
       <div className="shell">
@@ -26,8 +29,9 @@ export default function Metrics() {
         </h2>
 
         <Reveal className="metrics__row">
-          {metrics.map((m) => (
-            <Metric key={m.label} {...m} />
+          {/* one set of numbers for both languages; only the label is translated */}
+          {metrics.map((m, i) => (
+            <Metric key={m.label} {...m} label={copy.metrics[i].label} />
           ))}
         </Reveal>
       </div>

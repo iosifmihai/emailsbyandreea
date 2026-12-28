@@ -36,12 +36,18 @@ function headTags(meta) {
     noindex,
     ld,
     article,
+    locale,
+    alternates,
   } = meta;
 
   const tags = [
     `<meta name="description" content="${esc(description)}" />`,
     `<meta name="robots" content="${noindex ? "noindex, nofollow" : "index, follow"}" />`,
     `<link rel="canonical" data-seo href="${esc(url)}" />`,
+    ...alternates.map(
+      (a) =>
+        `<link rel="alternate" data-seo hreflang="${esc(a.hreflang)}" href="${esc(a.href)}" />`,
+    ),
 
     `<meta property="og:title" content="${esc(fullTitle)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
@@ -52,7 +58,7 @@ function headTags(meta) {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(fullTitle)}" />`,
     `<meta property="og:site_name" content="Emails by Andreea" />`,
-    `<meta property="og:locale" content="en_GB" />`,
+    `<meta property="og:locale" content="${esc(locale)}" />`,
 
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
@@ -93,7 +99,7 @@ let failed = 0;
 
 for (const route of routes) {
   try {
-    const { html, head, preload, copy } = await render(route.path);
+    const { html, head, preload, copy, lang } = await render(route.path);
 
     /* Hands the page's own CMS data, and the saved wording it was built with,
        to the browser so React's first render matches the HTML it hydrates,
@@ -106,6 +112,7 @@ for (const route of routes) {
       (Object.keys(copy).length ? dataTag("__COPY__", copy) : "");
 
     let page = template
+      .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
       // the shell's own title and description are the fallback; each page
       // states its own
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(head[0]?.fullTitle ?? "")}</title>`)

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { primaryNav } from "../../data/site";
-import { services } from "../../data/services";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { Arrow } from "../ui/Arrow";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
+import { useI18n } from "../../lib/i18n";
 import "./Header.css";
-import { ui } from "../../data/ui";
 
 export default function Header() {
+  const { copy, path } = useI18n();
+  const { primaryNav, services, ui } = copy;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -65,12 +66,12 @@ export default function Header() {
     };
   }, [servicesOpen]);
 
-  const isServices = pathname.startsWith("/services");
+  const isServices = pathname.startsWith(path("/services"));
 
   return (
     <header className={`hdr${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="hdr__inner">
-        <Link to="/" className="hdr__brand" aria-label={`Emails by Andreea, home`}>
+        <Link to={path("/")} className="hdr__brand" aria-label={ui.header.brandLabel}>
           <img
             src="/assets/brand/logo-dark-360.webp"
             alt="Emails by Andreea"
@@ -80,7 +81,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hdr__nav" aria-label="Primary">
+        <nav className="hdr__nav" aria-label={ui.header.primaryNav}>
           <ul className="hdr__list">
             {primaryNav.map((item) =>
               item.to === "/services" ? (
@@ -122,14 +123,14 @@ export default function Header() {
                   >
                     <div className="svc-panel__head">
                       <span className="label label--tight">{ui.global.emailServices}</span>
-                      <Link to="/services" className="svc-panel__all">
+                      <Link to={path("/services")} className="svc-panel__all">
                         {ui.global.allServices} <Arrow size={11} />
                       </Link>
                     </div>
                     <ul className="svc-panel__grid">
                       {services.map((s) => (
                         <li key={s.slug}>
-                          <Link to={`/services/${s.slug}`} className="svc-panel__link">
+                          <Link to={path(`/services/${s.slug}`)} className="svc-panel__link">
                             <span className="svc-panel__name">{s.name}</span>
                           </Link>
                         </li>
@@ -140,7 +141,7 @@ export default function Header() {
               ) : (
                 <li key={item.to} className="hdr__item">
                   <NavLink
-                    to={item.to}
+                    to={path(item.to)}
                     end={item.to === "/"}
                     className={({ isActive }) =>
                       `hdr__link${isActive ? " is-active" : ""}`
@@ -154,7 +155,9 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Link to="/contact" className="hdr__cta">
+        <LanguageSwitcher className="hdr__lang" />
+
+        <Link to={path("/contact")} className="hdr__cta">
           <span>{ui.global.workWithMe}</span>
           <Arrow size={12} />
         </Link>
@@ -167,7 +170,9 @@ export default function Header() {
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((v) => !v)}
         >
-          <span className="visually-hidden">{menuOpen ? "Close menu" : "Open menu"}</span>
+          <span className="visually-hidden">
+            {menuOpen ? ui.header.closeMenu : ui.header.openMenu}
+          </span>
           <span className="hdr__burger-box" aria-hidden="true">
             <i />
             <i />
@@ -177,15 +182,15 @@ export default function Header() {
 
       {/* ---- mobile panel ---- */}
       <div id="mobile-menu" className="mmenu" hidden={!menuOpen}>
-        <nav className="mmenu__inner" aria-label="Mobile">
+        <nav className="mmenu__inner" aria-label={ui.header.mobileNav}>
           <ul className="mmenu__list">
             {primaryNav.map((item, i) => (
               <li key={item.to} style={{ "--i": i }}>
                 {item.to === "/services" ? (
                   <>
                     <div className="mmenu__row">
-                      <NavLink to="/services" className="mmenu__link">
-                        Services
+                      <NavLink to={path(item.to)} className="mmenu__link">
+                        {item.label}
                       </NavLink>
                       <button
                         type="button"
@@ -195,7 +200,7 @@ export default function Header() {
                         onClick={() => setMobileServicesOpen((v) => !v)}
                       >
                         <span className="visually-hidden">
-                          {mobileServicesOpen ? "Hide services" : "Show all services"}
+                          {mobileServicesOpen ? ui.header.hideServices : ui.header.showServices}
                         </span>
                         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                           <path
@@ -210,7 +215,7 @@ export default function Header() {
                     <ul id="mobile-services" className="mmenu__sub" hidden={!mobileServicesOpen}>
                       {services.map((s) => (
                         <li key={s.slug}>
-                          <NavLink to={`/services/${s.slug}`} className="mmenu__sublink">
+                          <NavLink to={path(`/services/${s.slug}`)} className="mmenu__sublink">
                             {s.name}
                           </NavLink>
                         </li>
@@ -219,7 +224,7 @@ export default function Header() {
                   </>
                 ) : (
                   <NavLink
-                    to={item.to}
+                    to={path(item.to)}
                     end={item.to === "/"}
                     className="mmenu__link"
                   >
@@ -231,7 +236,7 @@ export default function Header() {
           </ul>
 
           <div className="mmenu__foot">
-            <Link to="/contact" className="btn btn--solid mmenu__cta">
+            <Link to={path("/contact")} className="btn btn--solid mmenu__cta">
               <span>{ui.global.workWithMe}</span>
               <Arrow className="btn__arrow" />
             </Link>

@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { services } from "../../data/services";
-import { servicesIntro } from "../../data/content";
+import { useI18n } from "../../lib/i18n";
 import { Reveal, SplitLines } from "../ui/Reveal";
 import { Arrow } from "../ui/Arrow";
 import "./Services.css";
 
 export default function Services() {
+  const { copy, path } = useI18n();
+  const { services, servicesIntro, ui } = copy;
+
   return (
     <section className="svcs section" aria-labelledby="svcs-h">
       <div className="shell">
@@ -21,7 +23,7 @@ export default function Services() {
             <SplitLines
               as="h2"
               id="svcs-h"
-              lines={["Specialized email solutions", "for brands ready to", "dominate their niche."]}
+              lines={ui.home.servicesLines}
             />
             <Reveal delay={120} className="svcs__intro">
               <p className="lead">{servicesIntro.copy}</p>
@@ -35,7 +37,7 @@ export default function Services() {
         <ol className="svcs__list">
           {services.map((s, i) => (
             <Reveal as="li" key={s.slug} className="svcs__item" delay={i * 40}>
-              <Link to={`/services/${s.slug}`} className="svcs__row">
+              <Link to={path(`/services/${s.slug}`)} className="svcs__row">
                 <span className="svcs__main">
                   <span className="svcs__name">{s.name}</span>
                   <span className="svcs__reveal">
@@ -51,7 +53,7 @@ export default function Services() {
         </ol>
 
         <Reveal className="svcs__foot">
-          <Link to={servicesIntro.cta.to} className="btn btn--solid">
+          <Link to={path(servicesIntro.cta.to)} className="btn btn--solid">
             <span>{servicesIntro.cta.label}</span>
             <Arrow className="btn__arrow" />
           </Link>

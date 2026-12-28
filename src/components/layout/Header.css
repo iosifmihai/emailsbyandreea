@@ -373,8 +373,12 @@
   .hdr__cta {
     display: none;
   }
+  .hdr__lang {
+    margin-left: auto;
+  }
   .hdr__burger {
     display: flex;
+    margin-left: 0;
   }
 }
 @media (min-width: 1081px) {

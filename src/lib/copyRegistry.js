@@ -16,6 +16,7 @@
 import * as content from "../data/content";
 import * as credentials from "../data/credentials";
 import * as legal from "../data/legal";
+import { ro } from "../data/ro";
 import * as services from "../data/services";
 import * as siteData from "../data/site";
 import * as testimonials from "../data/testimonials";
@@ -67,6 +68,8 @@ const ROOTS = {
   testimonials: testimonials.homeTestimonials,
   reviews: testimonials.reviewArchive,
   rating: testimonials.ratingSummary,
+  // Every Romanian string, under "ro.": the English keys above are untouched.
+  ro,
 };
 
 /** Turns a name or slug into a key fragment: "Welcome Flows" -> "welcome-flows". */

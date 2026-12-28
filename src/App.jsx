@@ -3,7 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import CookieConsent from "./components/layout/CookieConsent";
-import { ui } from "./data/ui";
+import { useI18n } from "./lib/i18n";
 import { routes } from "./routes";
 
 /** Sends every navigation back to the top, unless it targets an anchor. */
@@ -26,10 +26,17 @@ function PageReady({ onReady }) {
 }
 
 export default function App({ onReady }) {
+  const { lang, copy } = useI18n();
+
+  // The HTML file already states its language; this follows later navigation.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
     <>
       <a href="#main" className="skip-link">
-        {ui.global.skipLink}
+        {copy.ui.global.skipLink}
       </a>
 
       <ScrollToTop />

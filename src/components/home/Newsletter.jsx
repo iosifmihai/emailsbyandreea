@@ -1,9 +1,11 @@
-import { newsletter } from "../../data/content";
+import { useI18n } from "../../lib/i18n";
 import NewsletterForm from "../ui/NewsletterForm";
 import { Reveal, SplitLines } from "../ui/Reveal";
 import "./Newsletter.css";
 
 export default function Newsletter() {
+  const { newsletter, ui } = useI18n().copy;
+
   return (
     <section className="nlsec section band-sand" aria-labelledby="nl-h">
       <div className="shell nlsec__inner">
@@ -20,7 +22,7 @@ export default function Newsletter() {
             as="h2"
             id="nl-h"
             className="nlsec__h"
-            lines={["Notes from", "inside the inbox."]}
+            lines={ui.home.newsletterLines}
           />
         </div>
 

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import PageHero from "../components/layout/PageHero";
 import { Button } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
@@ -36,16 +35,6 @@ function SignupAction({ onDark = false }) {
 }
 
 export default function MiniAudit() {
-  // The page is Romanian; the rest of the site is English.
-  useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.lang;
-    root.lang = "ro";
-    return () => {
-      root.lang = previous;
-    };
-  }, []);
-
   return (
     <div className="mna-dark">
       <Seo

@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
-import { finalCta } from "../../data/content";
 import { site } from "../../data/site";
+import { useI18n } from "../../lib/i18n";
 import { Reveal } from "../ui/Reveal";
 import { Arrow } from "../ui/Arrow";
 import "./FinalCTA.css";
-import { ui } from "../../data/ui";
 
 export default function FinalCTA() {
+  const { copy, path } = useI18n();
+  const { finalCta, ui } = copy;
+
   return (
     <section className="fcta band-navy on-dark" aria-labelledby="fcta-h">
       <div className="shell fcta__inner">
@@ -18,7 +20,7 @@ export default function FinalCTA() {
         </Reveal>
 
         <h2 id="fcta-h" className="fcta__h">
-          {["Data.", "Strategy.", "Results."].map((w, i) => (
+          {ui.home.finalWords.map((w, i) => (
             <span key={w} className="fcta__word">
               <span style={{ "--i": i }}>{w}</span>
             </span>
@@ -28,7 +30,7 @@ export default function FinalCTA() {
         <Reveal delay={140} className="fcta__body">
           <p className="fcta__copy">{finalCta.copy}</p>
           <div className="btn-row fcta__actions">
-            <Link to={finalCta.cta.to} className="btn btn--solid">
+            <Link to={path(finalCta.cta.to)} className="btn btn--solid">
               <span>{finalCta.cta.label}</span>
               <Arrow className="btn__arrow" />
             </Link>

@@ -1,8 +1,10 @@
 import { useEffect } from "react";
+import { alternatesFor, languageOf } from "../data/routeMap";
 import { site } from "../data/site";
 import { gaPageView } from "./googleTag";
 
 const SUFFIX = site.name;
+const OG_LOCALE = { en: "en_GB", ro: "ro_RO" };
 
 /** Creates or updates a <meta>, tagging it so it can be cleaned up later. */
 function setMeta(selector, attrs) {
@@ -26,6 +28,29 @@ function setLink(rel, href) {
   el.setAttribute("href", href);
 }
 
+/** The page's language versions. Replaced whole: most pages have none. */
+function setAlternates(alternates) {
+  document.head
+    .querySelectorAll('link[rel="alternate"][data-seo]')
+    .forEach((node) => node.remove());
+  alternates.forEach(({ hreflang, href }) => {
+    const el = document.createElement("link");
+    el.setAttribute("rel", "alternate");
+    el.setAttribute("data-seo", "");
+    el.setAttribute("hreflang", hreflang);
+    el.setAttribute("href", href);
+    document.head.appendChild(el);
+  });
+}
+
+const alternateLinks = (path, noindex) =>
+  noindex
+    ? []
+    : alternatesFor(path).map((a) => ({
+        hreflang: a.hreflang,
+        href: `${site.origin}${a.path}`,
+      }));
+
 /* ------------------------------------------------- build-time capture -- */
 
 /* At build time there is no document to write into, so each route's tags are
@@ -45,7 +70,7 @@ export function collectHead() {
 
 /**
  * Head manager. Every route renders exactly one <Seo>, which owns the title,
- * description, canonical, social cards and structured data.
+ * description, canonical, language versions, social cards and structured data.
  *
  * The same description serves twice: at build time it is written into the
  * page's HTML, so link-preview scrapers and crawlers that do not run
@@ -68,9 +93,21 @@ export function Seo({
   /* An array is valid JSON-LD too, so a page can describe itself in more than
      one way — a service and its place in the site, say — from one tag. */
   const ld = jsonLd ? JSON.stringify(jsonLd) : null;
+  const locale = OG_LOCALE[languageOf(path)];
 
   if (SSR && sink) {
-    sink.push({ fullTitle, description, url, imageUrl, type, noindex, ld, article });
+    sink.push({
+      fullTitle,
+      description,
+      url,
+      imageUrl,
+      type,
+      noindex,
+      ld,
+      article,
+      locale,
+      alternates: alternateLinks(path, noindex),
+    });
   }
 
   useEffect(() => {
@@ -82,6 +119,7 @@ export function Seo({
       content: noindex ? "noindex, nofollow" : "index, follow",
     });
     setLink("canonical", url);
+    setAlternates(alternateLinks(path, noindex));
 
     setMeta('meta[property="og:title"]', { property: "og:title", content: fullTitle });
     setMeta('meta[property="og:description"]', {
@@ -92,7 +130,7 @@ export function Seo({
     setMeta('meta[property="og:url"]', { property: "og:url", content: url });
     setMeta('meta[property="og:image"]', { property: "og:image", content: imageUrl });
     setMeta('meta[property="og:site_name"]', { property: "og:site_name", content: SUFFIX });
-    setMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_GB" });
+    setMeta('meta[property="og:locale"]', { property: "og:locale", content: locale });
 
     setMeta('meta[name="twitter:card"]', {
       name: "twitter:card",
@@ -104,7 +142,7 @@ export function Seo({
       content: description ?? "",
     });
     setMeta('meta[name="twitter:image"]', { name: "twitter:image", content: imageUrl });
-  }, [fullTitle, description, url, imageUrl, type, noindex]);
+  }, [fullTitle, description, path, url, imageUrl, type, noindex, locale]);
 
   // Runs after the title effect above, so GA records this page's title.
   useEffect(() => {
@@ -195,7 +233,7 @@ const websiteNode = {
   "@id": `${site.origin}/#website`,
   name: site.name,
   url: `${site.origin}/`,
-  inLanguage: "en",
+  inLanguage: ["en", "ro"],
   publisher: { "@id": BUSINESS_ID },
 };
 

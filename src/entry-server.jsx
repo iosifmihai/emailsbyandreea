@@ -17,6 +17,7 @@
 import { prerender } from "react-dom/static";
 import { StaticRouter } from "react-router";
 import App from "./App";
+import { languageOf } from "./data/routeMap";
 import { getOverrides, loadCopy } from "./lib/copy";
 import {
   QUERIES,
@@ -83,5 +84,6 @@ export async function render(path) {
     head: collectHead(),
     preload: takePreloadsUsed(),
     copy: Object.fromEntries(getOverrides()),
+    lang: languageOf(path),
   };
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { strategic } from "../../data/content";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useI18n } from "../../lib/i18n";
 import { Reveal, SplitLines } from "../ui/Reveal";
 import "./Strategic.css";
 
@@ -19,6 +19,7 @@ function Points({ points }) {
 }
 
 export default function Strategic() {
+  const { strategic, ui } = useI18n().copy;
   const [active, setActive] = useState(strategic.chapters[0].id);
   const isNarrow = useMediaQuery("(max-width: 900px)");
 
@@ -42,7 +43,7 @@ export default function Strategic() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isNarrow]);
+  }, [isNarrow, strategic]);
 
   return (
     <section className="strat section band-paper-deep" aria-labelledby="strat-h">
@@ -58,7 +59,7 @@ export default function Strategic() {
             <SplitLines
               as="h2"
               id="strat-h"
-              lines={["The Strategic Importance", "of Email Marketing"]}
+              lines={ui.home.strategicLines}
             />
             <Reveal delay={100}>
               <p className="lead strat__intro">{strategic.intro}</p>
@@ -68,7 +69,7 @@ export default function Strategic() {
 
         <div className="strat__body">
           {!isNarrow && (
-            <nav className="strat__nav" aria-label="Chapters">
+            <nav className="strat__nav" aria-label={ui.home.chaptersLabel}>
               <ol>
                 {strategic.chapters.map((c) => (
                   <li key={c.id}>

@@ -1,8 +1,8 @@
 /**
  * The pre-Black Friday mini-audit campaign page (/mini-audit-black-friday).
  *
- * Romanian, unlike the rest of the site: the campaign is for Romanian online
- * stores. Sign-ups go to a Google Form, so `formUrl` must be filled in before
+ * Romanian only, with no English pair in routeMap.js: the campaign is for
+ * Romanian online stores. Sign-ups go to a Google Form, so `formUrl` must be filled in before
  * the page is linked anywhere. While `open` is false the page swaps its buttons
  * for a closed notice, is served noindex and is left out of the sitemap. The
  * copy below is worded for the closed campaign: rewrite it before reopening.

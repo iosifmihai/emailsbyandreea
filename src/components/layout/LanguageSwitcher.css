@@ -1,0 +1,47 @@
+.lang {
+  flex: none;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.lang__item {
+  position: relative; /* contains the visually hidden language name */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  transition: color var(--dur-fast) var(--ease);
+}
+.lang__item + .lang__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1em;
+  background: var(--rule-mid);
+}
+.lang__item.is-active,
+.lang a.lang__item:hover {
+  color: var(--ink);
+}
+.lang__item.is-active {
+  font-weight: 500;
+}
+.lang a.lang__item:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.on-dark .lang {
+  color: var(--on-dark-muted);
+}
+.on-dark .lang__item + .lang__item::before {
+  background: var(--rule-invert-mid);
+}
+.on-dark .lang__item.is-active,
+.on-dark .lang a.lang__item:hover {
+  color: var(--on-dark);
+}

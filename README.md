@@ -41,6 +41,19 @@ confirmed by the owner.
 
 Logos, certificates and portraits in `public/assets/` are the brand's own files.
 
+### Languages
+
+English lives at the root, Romanian under `/ro` with Romanian slugs.
+`src/data/routeMap.js` pairs the addresses and says which Romanian pages are
+published; routes, prerendering, hreflang, the sitemap, navigation and the
+EN / RO switcher all follow it. The address alone decides the language: nobody
+is redirected by browser language.
+
+Components take their words from `useI18n()` (`src/lib/i18n.js`). Romanian copy
+is in `src/data/ro.js` and is edited on the site like the rest, under keys that
+start with `ro.`. To publish another Romanian page: make the page read its words
+through `useI18n()`, add them to `ro.js`, then set `published: true` in the map.
+
 ## Design system
 
 Palette sampled from the live brand: warm off-white ground `#F5F5F0`, near-black

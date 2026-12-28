@@ -1,21 +1,16 @@
 /* global __BUILD_YEAR__ */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { business, legalNav, site, social } from "../../data/site";
-import { services } from "../../data/services";
+import { business, site, social } from "../../data/site";
+import { useI18n } from "../../lib/i18n";
+import LanguageSwitcher from "./LanguageSwitcher";
 import NewsletterForm from "../ui/NewsletterForm";
 import { Arrow } from "../ui/Arrow";
 import "./Footer.css";
-import { ui } from "../../data/ui";
-
-const discover = [
-  { label: "Journal", to: "/blog" },
-  { label: "About Me", to: "/about" },
-  { label: "Reviews", to: "/reviews" },
-  { label: "Contact Me", to: "/contact" },
-];
 
 export default function Footer() {
+  const { copy, path } = useI18n();
+  const { legalNav, services, ui } = copy;
   // Starts from the year in the prerendered HTML, which a page built last
   // December still carries in January, then moves to the current one.
   const [year, setYear] = useState(__BUILD_YEAR__);
@@ -36,10 +31,7 @@ export default function Footer() {
               className="ftr__logo"
               loading="lazy"
             />
-            <p className="ftr__statement">
-              Email and SMS lifecycle systems for established e-commerce brands, 
-              built so retention becomes the most predictable line in the business.
-            </p>
+            <p className="ftr__statement">{ui.footer.statement}</p>
             <a className="ftr__mail" href={`mailto:${site.email}`}>
               {site.email}
               <Arrow size={12} />
@@ -48,20 +40,18 @@ export default function Footer() {
 
           <div className="ftr__signup">
             <p className="label">{ui.footer.newsletterLabel}</p>
-            <p className="ftr__signup-copy">
-              Noteworthy news and fresh e-commerce insights, a few times a year.
-            </p>
+            <p className="ftr__signup-copy">{ui.footer.signupCopy}</p>
             <NewsletterForm tone="dark" compact />
           </div>
         </div>
 
-        <nav className="ftr__cols" aria-label="Footer">
+        <nav className="ftr__cols" aria-label={ui.footer.navLabel}>
           <div className="ftr__col ftr__col--wide">
             <h2 className="ftr__h">{ui.footer.colServices}</h2>
             <ul className="ftr__links ftr__links--split">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`}>
+                  <Link to={path(`/services/${s.slug}`)}>
                     {s.name}
                   </Link>
                 </li>
@@ -72,9 +62,9 @@ export default function Footer() {
           <div className="ftr__col">
             <h2 className="ftr__h">{ui.footer.colDiscover}</h2>
             <ul className="ftr__links">
-              {discover.map((l) => (
+              {ui.footer.discover.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to}>{l.label}</Link>
+                  <Link to={path(l.to)}>{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -85,7 +75,7 @@ export default function Footer() {
             <ul className="ftr__links">
               {legalNav.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to}>{l.label}</Link>
+                  <Link to={path(l.to)}>{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -109,7 +99,8 @@ export default function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          <p className="ftr__base-role">{site.role}</p>
+          <p className="ftr__base-role">{copy.site.role}</p>
+          <LanguageSwitcher className="ftr__lang" />
           <p className="ftr__base-business">
             {business.name}, {business.taxId}
           </p>

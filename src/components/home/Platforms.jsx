@@ -1,9 +1,9 @@
 import { platforms as fallbackPlatforms } from "../../data/credentials";
+import { useI18n } from "../../lib/i18n";
 import { usePlatforms } from "../../lib/sanity";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { Reveal } from "../ui/Reveal";
 import "./Platforms.css";
-import { ui } from "../../data/ui";
 
 function Logo({ name, logo }) {
   return (
@@ -22,6 +22,7 @@ function Logo({ name, logo }) {
 }
 
 export default function Platforms() {
+  const { ui } = useI18n().copy;
   const reduced = usePrefersReducedMotion();
   const platforms = usePlatforms(fallbackPlatforms);
 

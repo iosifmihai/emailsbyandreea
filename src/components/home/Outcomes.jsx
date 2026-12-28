@@ -1,9 +1,10 @@
-import { outcomes } from "../../data/content";
+import { useI18n } from "../../lib/i18n";
 import { Reveal, SplitLines } from "../ui/Reveal";
 import "./Outcomes.css";
-import { ui } from "../../data/ui";
 
 export default function Outcomes() {
+  const { outcomes, ui } = useI18n().copy;
+
   return (
     <section className="out section" aria-labelledby="out-h">
       <div className="shell">
@@ -18,7 +19,7 @@ export default function Outcomes() {
             <SplitLines
               as="h2"
               id="out-h"
-              lines={["Three outcomes the channel", "is accountable for."]}
+              lines={ui.home.outcomesLines}
             />
           </div>
         </div>

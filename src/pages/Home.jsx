@@ -11,6 +11,7 @@ import Newsletter from "../components/home/Newsletter";
 import Outcomes from "../components/home/Outcomes";
 import Strategic from "../components/home/Strategic";
 import FinalCTA from "../components/home/FinalCTA";
+import { useI18n } from "../lib/i18n";
 import { Seo, homeSchema } from "../lib/seo";
 
 // The email card rests in the hero; the first scroll folds it into a plane and
@@ -30,13 +31,17 @@ const PLANE_ROUTE = [
   "#plane-cta",
 ];
 
+/** The homepage in either language: "/" and "/ro". */
 export default function Home() {
+  const { copy, path } = useI18n();
+  const { home } = copy.ui;
+
   return (
     <>
       <Seo
-        title="Ecommerce Email & SMS Marketing"
-        description="Email and SMS lifecycle marketing for established e-commerce brands: strategy, automation, deliverability and reporting by Andreea Păcurar."
-        path="/"
+        title={home.metaTitle}
+        description={home.metaDescription}
+        path={path("/")}
         jsonLd={homeSchema}
       />
 
@@ -46,6 +51,10 @@ export default function Home() {
       <PaperPlaneScroll
         dropSelector={PLANE_DROP}
         waypointSelectors={PLANE_ROUTE}
+        emailSubject={home.planeSubject}
+        newLabel={home.planeNew}
+        toLabel={home.planeTo}
+        sendLabel={home.planeSend}
       />
 
       <Hero />

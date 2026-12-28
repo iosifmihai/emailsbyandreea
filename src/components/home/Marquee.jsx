@@ -1,20 +1,11 @@
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { useI18n } from "../../lib/i18n";
 import "./Marquee.css";
 
-// The vocabulary of the discipline, drawn from the services themselves.
-const TERMS = [
-  "Lifecycle",
-  "Retention",
-  "Deliverability",
-  "Automation",
-  "Segmentation",
-  "Customer Lifetime Value",
-];
-
-function Track({ hidden = false }) {
+function Track({ terms, hidden = false }) {
   return (
     <div className="mq__track" aria-hidden={hidden || undefined}>
-      {TERMS.map((t) => (
+      {terms.map((t) => (
         <span key={t} className="mq__item">
           <span className="mq__word">{t}</span>
           <span className="mq__dot" aria-hidden="true" />
@@ -30,10 +21,11 @@ function Track({ hidden = false }) {
  */
 export default function Marquee() {
   const reduced = usePrefersReducedMotion();
+  const terms = useI18n().copy.ui.home.marquee;
   return (
     <div className={`mq${reduced ? " mq--static" : ""}`} role="presentation">
-      <Track />
-      {!reduced && <Track hidden />}
+      <Track terms={terms} />
+      {!reduced && <Track terms={terms} hidden />}
     </div>
   );
 }
