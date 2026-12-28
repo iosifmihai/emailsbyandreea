@@ -129,17 +129,6 @@
   margin-left: auto;
 }
 
-.rvw__note {
-  margin-top: clamp(28px, 3.4vw, 40px);
-}
-.rvw__note p {
-  font-size: var(--fs-small);
-  color: var(--muted);
-  max-width: 62ch;
-  border-left: 1px solid var(--rule-mid);
-  padding-left: 16px;
-}
-
 @media (max-width: 760px) {
   .rvw__list {
     grid-template-columns: 1fr;

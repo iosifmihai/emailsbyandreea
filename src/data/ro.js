@@ -183,7 +183,6 @@ export const ro = {
       crumb: "Recenzii",
       listLabel: "Recenziile clienților",
       summary: "Nota {value} din {best}. Recenzii publicate: {count}.",
-      note: "Recenzii publicate: {count}, de la branduri din SUA, Marea Britanie și UE. Nimic de pe această pagină nu este compus sau recompensat: fiecare recenzie vine de la un client cu care Andreea a lucrat direct.",
       // Romanian only: the quotes are never translated.
       originalLanguage: "Recenziile sunt păstrate în limba originală, engleza.",
     },

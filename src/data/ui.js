@@ -163,7 +163,6 @@ export const ui = {
     crumb: "Reviews",
     listLabel: "Client reviews",
     summary: "Rated {value} out of {best} across {count} published reviews.",
-    note: "{count} published reviews from brands across the US, UK and EU. Nothing on this page is composed or incentivised, each one was given by a client Andreea worked with directly.",
   },
 
   /* -------------------------------------------------------- contact ----- */

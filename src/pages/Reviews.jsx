@@ -97,10 +97,6 @@ export default function Reviews() {
               </Reveal>
             ))}
           </ol>
-
-          <Reveal className="rvw__note">
-            <p>{fill(ui.reviews.note, { count: entries.length })}</p>
-          </Reveal>
         </div>
       </section>
 
