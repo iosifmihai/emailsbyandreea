@@ -23,9 +23,14 @@
     { "source": "/category-sitemap.xml", "destination": "/sitemap.xml", "permanent": true }
   ],
 
-  "rewrites": [{ "source": "/blog/(.*)", "destination": "/index.html" }],
-
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],

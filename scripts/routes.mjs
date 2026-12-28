@@ -44,17 +44,19 @@ export const staticRoutes = [
 ];
 
 /**
- * Published articles, straight from the CMS.
+ * Published articles, straight from the CMS. Those marked noindex are built
+ * too, since an address without a file is a 404, but stay out of the sitemap.
  *
- * A build with no network, or before the CMS exists, simply gets none: the
- * pages still work, they are just left out of this run's sitemap and rendered
- * in the browser like any other unknown address.
+ * A build with no network, or before the CMS exists, simply gets none: they
+ * are left out of this run's sitemap, and their addresses answer 404 until a
+ * build that can reach the CMS. An article published after the build needs a
+ * new one for the same reason (see "A note on freshness" in the README).
  */
 export async function blogRoutes() {
   if (!PROJECT_ID) return [];
 
-  const query = `*[_type == "blogPost" && !(_id in path("drafts.**")) && !noindex]
-    | order(publishedAt desc){ "slug": slug.current, publishedAt, _updatedAt }`;
+  const query = `*[_type == "blogPost" && !(_id in path("drafts.**"))]
+    | order(publishedAt desc){ "slug": slug.current, publishedAt, _updatedAt, noindex }`;
 
   try {
     const url =
@@ -71,6 +73,7 @@ export async function blogRoutes() {
         priority: "0.6",
         changefreq: "monthly",
         lastmod: (p._updatedAt || p.publishedAt || "").slice(0, 10) || undefined,
+        sitemap: !p.noindex,
       }));
   } catch (err) {
     console.warn(`  articles skipped: ${err.message}`);

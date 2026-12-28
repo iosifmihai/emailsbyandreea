@@ -16,9 +16,9 @@ const { pathname } = window.location;
 const route = matchRoute(pathname);
 
 /**
- * Whether #root holds this address's own markup. The host answers an article
- * published since the last build with the homepage's file, and an unknown
- * address with the 404 file, so the canonical link says which page it really is.
+ * Whether #root holds this address's own markup. The host answers any
+ * address without a file, including an article published since the last build,
+ * with the 404 file, so the canonical link says which page it really is.
  */
 function hasOwnMarkup() {
   const canonical = document.head.querySelector('link[rel="canonical"][data-seo]');

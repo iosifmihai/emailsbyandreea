@@ -132,10 +132,13 @@ Static output in `dist/`, one real HTML file per page.
 
 `npm run build` runs four things: the browser bundle, the same app compiled for
 Node, then `scripts/prerender.mjs`, which renders every address to its own file.
-`vercel.json` therefore only needs a rewrite for `/blog/*`, so an article
-published since the last build still resolves. Everything else is a file on
-disk, and an address that matches nothing gets a real 404 from `404.html`
-instead of the soft 200 a catch-all rewrite returns.
+`vercel.json` therefore needs no rewrites. Every page, articles included, is a
+file on disk, and an address that matches nothing gets a real 404 from
+`404.html` instead of the soft 200 a catch-all rewrite returns.
+
+A newly published article therefore needs a rebuild before its address stops
+answering 404. A Sanity webhook to a Vercel deploy hook does that on every
+publish: see "A note on freshness" below.
 
 # SEO
 
@@ -252,7 +255,8 @@ repo, and confirm:
 - Output directory: `dist`
 - Environment variables: add `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET`
 
-`vercel.json` already handles the SPA rewrite and long-lived caching for assets.
+`vercel.json` already handles the redirects, the security headers and long-lived
+caching for assets.
 
 # Editing text on the site itself
 
@@ -311,15 +315,25 @@ To try it on `localhost`, put the same two values in `.env` (git ignores it).
   keeps the built-in wording.
 - **Add a review or a brand** — studio → Reviews / Brands → Create.
 
-Content changes appear on the site as soon as they are published; only code
-changes need a redeploy.
+Content changes appear on the site as soon as they are published; code changes
+and new articles need a redeploy.
 
 ## A note on freshness
 
-Content published or edited in the CMS reaches visitors immediately: the browser
-fetches it on load. What a crawler sees is the copy captured at the last build,
-since that is what is written into the HTML files. A redeploy brings the two
-back in step, and Vercel redeploys on every push.
+Content edited in the CMS reaches visitors immediately: the browser fetches it
+on load. What a crawler sees is the copy captured at the last build, since that
+is what is written into the HTML files. A redeploy brings the two back in step,
+and Vercel redeploys on every push.
 
-If that gap ever matters, a Sanity webhook pointed at a Vercel deploy hook would
-rebuild the site whenever something is published.
+A new article, or one whose URL changed, has no file until the next build. Its
+address answers 404 until then, so search engines and link previews do not see
+it, even though the browser can still load the text from the CMS.
+
+To rebuild whenever something is published, point a Sanity webhook at a Vercel
+deploy hook:
+
+1. Vercel → Settings → Git → Deploy Hooks: create one for the `main` branch and
+   copy its address.
+2. sanity.io/manage → the project → API → Webhooks: create one with that
+   address, dataset `production`, triggered on create, update and delete, with
+   the filter `_type == "blogPost"`.
